@@ -46,7 +46,6 @@ export function Landing({ onLogin, onSignup }: { onLogin: () => void; onSignup: 
             <Text style={{ fontFamily: F.title, fontSize: wide ? 68 : 40, lineHeight: wide ? 68 : 42, letterSpacing: -1.2, color: C.ink }}>{t('Les pronos cyclo-cross entre potes')}</Text>
             <Text style={{ fontFamily: F.semi, fontSize: 17, lineHeight: 25, color: '#1F2A17', maxWidth: 460 }}>{t('Crée ta ligue, pronostique chaque cross, chambre tes potes au classement.')}</Text>
             <Cta label={t('Je prends le départ')} onPress={onSignup} icon={<Flame />} />
-            <Pressable onPress={onLogin} accessibilityRole="link" hitSlop={8}><Text style={{ fontFamily: F.semi, fontSize: 14, color: '#1F2A17', textDecorationLine: 'underline' }}>{t("J'ai déjà un compte")}</Text></Pressable>
             <Text style={{ fontFamily: F.bold, fontSize: 13, color: '#1F2A17' }}>{t('Gratuit · Sans pub · Sans argent en jeu')}</Text>
           </View>
           <View style={{ alignItems: 'center' }}>
