@@ -1,6 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import { loadLang, t, useLang } from './src/i18n';
 import { SIDEBAR, useLayout } from './src/layout';
+import { InstallHint } from './src/components/InstallHint';
 import { useCallback, useEffect, useState, type ReactElement } from 'react';
 import { ActivityIndicator, Alert, Image, Pressable, Text, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -97,7 +98,9 @@ function Shell({ session, league, name, onLeague }: { session: Session; league: 
 
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>
-      {screen}
+      {/* barre « installer l'app » en haut de tous les écrans (navigateur du téléphone, fermable) */}
+      <InstallHint bar style={{ paddingTop: insets.top + 8 }} />
+      <View style={{ flex: 1 }}>{screen}</View>
 
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', justifyContent: 'space-around', backgroundColor: C.card, borderTopWidth: BORDER, borderTopColor: C.ink, paddingTop: 8, paddingBottom: insets.bottom + 6 }}>
         {tabs.map(([k, label, Icon]) => {

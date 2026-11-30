@@ -9,7 +9,6 @@ import { Pill, PressCard } from '../components/ui';
 import { raceAccessible, supabase, type Race } from '../lib';
 import { flagUrl } from '../flags';
 import { Mud } from '../components/Mud';
-import { InstallHint } from '../components/InstallHint';
 import { ContactButton } from '../components/Contact';
 import { Image as XImage } from 'expo-image';
 import { C, F } from '../theme';
@@ -95,7 +94,6 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
           <ContactButton name={name} />
         </View>
       )}
-      <InstallHint style={{ marginBottom: 16 }} />
       <View style={[s.row, { gap: 8, flexWrap: 'wrap' }]}>
         <IconWave size={28} />
         <Text style={{ fontFamily: F.title, fontSize: 22, color: C.ink }}>{t('Salut {name}', { name })}</Text>

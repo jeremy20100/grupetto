@@ -19,9 +19,12 @@ if (web) {
   window.addEventListener('appinstalled', () => { deferred = null; subs.forEach((f) => f()); });
 }
 
-let hiddenThisVisit = false;   // « plus tard » : caché jusqu'à la prochaine ouverture du site
+// Croix : caché pour toute la session du navigateur (revient à la prochaine ouverture de l'app)
+const KEY = 'grupetto.installHidden';
+let hiddenThisVisit = web && (() => { try { return sessionStorage.getItem(KEY) === '1'; } catch { return false; } })();
+const hideForSession = () => { hiddenThisVisit = true; try { sessionStorage.setItem(KEY, '1'); } catch {} };
 
-export function InstallHint({ style }: { style?: any }) {
+export function InstallHint({ style, bar }: { style?: any; bar?: boolean }) {
   const [, force] = useState(0);
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(hiddenThisVisit);
@@ -35,7 +38,9 @@ export function InstallHint({ style }: { style?: any }) {
 
   return (
     <>
-      <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: C.card, borderWidth: BORDER, borderColor: C.ink, borderRadius: 14, paddingVertical: 10, paddingLeft: 12, paddingRight: 8 }, style]}>
+      <View style={[bar
+        ? { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: C.card, borderBottomWidth: BORDER, borderBottomColor: C.ink, paddingVertical: 8, paddingLeft: 14, paddingRight: 10 }
+        : { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: C.card, borderWidth: BORDER, borderColor: C.ink, borderRadius: 14, paddingVertical: 10, paddingLeft: 12, paddingRight: 8 }, style]}>
         <PhoneIcon />
         <View style={{ flex: 1 }}>
           <Text style={{ fontFamily: F.bold, fontSize: 14, color: C.ink }}>{t('Installe Grupetto sur ton téléphone')}</Text>
@@ -44,7 +49,7 @@ export function InstallHint({ style }: { style?: any }) {
         <Pressable onPress={install} accessibilityRole="button" style={{ height: 36, paddingHorizontal: 12, borderRadius: 10, borderWidth: BORDER, borderColor: C.ink, backgroundColor: '#FFD84D', justifyContent: 'center' }}>
           <Text style={{ fontFamily: F.bold, fontSize: 13, color: C.ink }}>{deferred ? t('Installer') : t('Comment ?')}</Text>
         </Pressable>
-        <Pressable onPress={() => { hiddenThisVisit = true; setHidden(true); }} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('Plus tard')} style={{ width: 24, alignItems: 'center' }}>
+        <Pressable onPress={() => { hideForSession(); setHidden(true); }} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('Plus tard')} style={{ width: 24, alignItems: 'center' }}>
           <Text style={{ fontFamily: F.bold, fontSize: 18, color: C.muted }}>×</Text>
         </Pressable>
       </View>
