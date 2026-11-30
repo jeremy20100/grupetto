@@ -19,6 +19,11 @@ export const EN: Record<string, string> = {
   'Android, avec Chrome': 'Android, with Chrome', 'iPhone, avec Safari': 'iPhone, with Safari',
   "Ouvre le lien, touche le menu ⋮, puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».": 'Open the link, tap the ⋮ menu, then "Add to Home screen" or "Install app".',
   "Ouvre le lien, touche le bouton Partager (carré avec flèche), puis « Sur l'écran d'accueil ».": 'Open the link, tap the Share button (square with an arrow), then "Add to Home Screen".',
+  // Contact
+  'Contact': 'Contact', 'Nous contacter': 'Contact us', 'Un bug, une idée, une question ? Écris-moi.': 'A bug, an idea, a question? Write to me.',
+  'PRÉNOM': 'FIRST NAME', 'Ton prénom': 'Your first name', 'EMAIL': 'EMAIL', 'MESSAGE': 'MESSAGE', 'Explique-moi ce qui se passe…': 'Tell me what is going on…',
+  'Envoyer': 'Send', 'Envoi impossible, réessaie dans un instant.': 'Could not send, try again in a moment.',
+  'Merci ! Ton message est bien parti, je te réponds par mail.': 'Thanks! Your message is on its way, I will reply by email.',
   // Accueil
   'Ouvre le {d}': 'Opens {d}', 'Terminé': 'Finished', 'Ouvert': 'Open', 'Salut {name}': 'Hi {name}', '{n} pts': '{n} pts',
   '{r} sur {n}': '{r} of {n}', '{n}er': '{n}st', '{n}e': '{n}th', 'PROCHAINE COURSE': 'NEXT RACE', 'Voir et pronostiquer': 'View and pick', 'Pronostiquer': 'Make my pick', 'Prono': 'Pick',

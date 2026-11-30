@@ -10,6 +10,7 @@ import { raceAccessible, supabase, type Race } from '../lib';
 import { flagUrl } from '../flags';
 import { Mud } from '../components/Mud';
 import { InstallHint } from '../components/InstallHint';
+import { ContactButton } from '../components/Contact';
 import { Image as XImage } from 'expo-image';
 import { C, F } from '../theme';
 import { s } from '../styles';
@@ -86,12 +87,12 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
     <ScrollView style={s.screen} contentContainerStyle={[CENTER, { paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 120 }]}
       refreshControl={<RefreshControl refreshing={loading} onRefresh={onRefresh} tintColor={C.ink} />}>
       {/* sur ordi, le logo est déjà dans le menu latéral */}
-      {!wide && (
-        <View style={[s.row, { gap: 6, marginBottom: 14 }]}>
-          <Image source={require('../../assets/logo-mark.png')} style={{ width: 44, height: 44 }} resizeMode="contain" />
-          <Text style={[s.h1, { fontSize: 30, flexShrink: 1 }]}>Grupetto</Text>
-        </View>
-      )}
+      <View style={[s.row, { gap: 6, marginBottom: 14, minHeight: 44 }]}>
+        {!wide && <Image source={require('../../assets/logo-mark.png')} style={{ width: 44, height: 44 }} resizeMode="contain" />}
+        {!wide && <Text style={[s.h1, { fontSize: 30, flexShrink: 1 }]}>Grupetto</Text>}
+        <View style={{ flex: 1 }} />
+        <ContactButton name={name} />
+      </View>
       <InstallHint style={{ marginBottom: 16 }} />
       <View style={[s.row, { gap: 8, flexWrap: 'wrap' }]}>
         <IconWave size={22} />
