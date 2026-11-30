@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { locale, t } from '../i18n';
-import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { clearLang, t } from '../i18n';
+import { BackHandler, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { supabase } from '../lib';
-import { C, F } from '../theme';
+import { BORDER, C, F } from '../theme';
 import { s } from '../styles';
 import { Brut, Button } from '../components/ui';
 import { CheckeredFlag, MudAll } from '../components/Mud';
@@ -32,9 +32,18 @@ export function Login() {
     if (error) setErr(t('Code invalide ou expiré'));
   };
 
+  // Retour : code → email → choix de la langue (flèche ou bouton retour du téléphone)
+  const back = useCallback(() => { if (sent) { setSent(false); setCode(''); setErr(null); } else clearLang(); return true; }, [sent]);
+  useEffect(() => { const h = BackHandler.addEventListener('hardwareBackPress', back); return () => h.remove(); }, [back]);
+
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={s.screen}>
       <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24 }} keyboardShouldPersistTaps="handled">
+        <Pressable onPress={back} hitSlop={12} accessibilityRole="button" accessibilityLabel={t('Retour')}
+          style={{ position: 'absolute', top: 24, left: 20, flexDirection: 'row', alignItems: 'center', gap: 6, height: 40, paddingHorizontal: 12, borderRadius: 999, borderWidth: BORDER, borderColor: C.ink, backgroundColor: C.card }}>
+          <Text style={{ fontFamily: F.bold, fontSize: 18, color: C.ink, marginTop: -2 }}>←</Text>
+          <Text style={{ fontFamily: F.semi, fontSize: 13, color: C.ink }}>{sent ? t('Retour') : t('Langue')}</Text>
+        </Pressable>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Image source={require('../../assets/logo-mark.png')} style={{ width: 64, height: 64 }} resizeMode="contain" />
           <Text style={{ fontFamily: F.title, fontSize: 40, color: C.ink, letterSpacing: -1 }}>Grupetto</Text>

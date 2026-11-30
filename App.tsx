@@ -1,8 +1,9 @@
 import { StatusBar } from 'expo-status-bar';
 import { hasChosenLang, loadLang, t, useLang } from './src/i18n';
 import { LanguagePick } from './src/screens/LanguagePick';
+import { CONTENT_MAX, SIDEBAR, useLayout } from './src/layout';
 import { useCallback, useEffect, useState, type ReactElement } from 'react';
-import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Pressable, Text, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFonts } from 'expo-font';
 import { ArchivoBlack_400Regular } from '@expo-google-fonts/archivo-black';
@@ -43,20 +44,69 @@ function Shell({ session, league, name, onLeague }: { session: Session; league: 
     ['courses', t('Courses'), IconBike], ['pronos', t('Pronos'), IconCheckBox], ['ligue', t('Ligue'), IconTrophy], ['profil', t('Profil'), IconUser],
   ];
 
-  return (
-    <View style={{ flex: 1, backgroundColor: C.bg }}>
+  const { wide } = useLayout();
+  const go = (k: Tab) => { if (k === 'courses' && tab === k) setRace(null); setTab(k); };
+
+  const screen = (
+    <>
       {tab === 'courses' && (race
         ? <RaceScreen race={race} leagueId={league.id} userId={session.user.id} onBack={() => setRace(null)} />
         : <Home races={races} name={name} onOpen={setRace} loading={loading} onRefresh={loadRaces} leagueId={league.id} userId={session.user.id} ready={ready} />)}
       {tab === 'pronos' && <MyBets races={races} userId={session.user.id} leagueId={league.id} />}
       {tab === 'ligue' && <LeagueScreen league={league} userId={session.user.id} onRenamed={(n) => onLeague({ ...league, name: n })} />}
       {tab === 'profil' && <Profile name={name} email={session.user.email} league={league} />}
+    </>
+  );
+
+  // Ordi : menu à gauche, contenu centré
+  if (wide) return (
+    <View style={{ flex: 1, flexDirection: 'row', backgroundColor: C.bg }}>
+      <View style={{ width: SIDEBAR, backgroundColor: C.brandSoft, borderRightWidth: BORDER, borderRightColor: C.ink, paddingHorizontal: 16, paddingTop: 24, paddingBottom: 20 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 30, paddingHorizontal: 4 }}>
+          <Image source={require('./assets/logo-mark.png')} style={{ width: 36, height: 36 }} resizeMode="contain" />
+          <Text style={{ fontFamily: F.title, fontSize: 22, color: C.ink, letterSpacing: -0.5 }}>Grupetto</Text>
+        </View>
+        <View style={{ gap: 8 }}>
+          {tabs.map(([k, label, Icon]) => {
+            const on = tab === k;
+            return (
+              <Pressable key={k} onPress={() => go(k)} accessibilityRole="tab" accessibilityState={{ selected: on }}
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 12, height: 50, paddingHorizontal: 12, borderRadius: 12, borderWidth: BORDER, borderColor: on ? C.ink : 'transparent', backgroundColor: on ? '#FFD84D' : 'transparent',
+                  shadowColor: C.ink, shadowOffset: { width: 3, height: 3 }, shadowOpacity: on ? 1 : 0, shadowRadius: 0 }}>
+                <View style={{ width: 32, height: 32, borderRadius: 16, borderWidth: 1.5, borderColor: C.ink, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center' }}>
+                  <Icon color={C.ink} />
+                </View>
+                <Text style={{ fontFamily: on ? F.bold : F.semi, fontSize: 15, color: C.ink }}>{label}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+        <View style={{ flex: 1 }} />
+        <Pressable onPress={() => go('profil')} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 4 }}>
+          <View style={{ width: 38, height: 38, borderRadius: 19, borderWidth: BORDER, borderColor: C.ink, backgroundColor: '#FFD84D', alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontFamily: F.title, fontSize: 14, color: C.ink }}>{name.slice(0, 2).toUpperCase()}</Text>
+          </View>
+          <Text style={{ fontFamily: F.semi, fontSize: 14, color: C.ink, flexShrink: 1 }} numberOfLines={1}>{name}</Text>
+        </Pressable>
+        <View style={{ alignSelf: 'flex-start', marginTop: 12, marginLeft: 4, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8, borderWidth: BORDER, borderColor: C.ink, backgroundColor: C.card }}>
+          <Text style={{ fontFamily: F.title, fontSize: 10, letterSpacing: 1, color: C.ink }} numberOfLines={1}>{league.name.toUpperCase()}</Text>
+        </View>
+      </View>
+      <View style={{ flex: 1, alignItems: 'center' }}>
+        <View style={{ flex: 1, width: '100%', maxWidth: CONTENT_MAX }}>{screen}</View>
+      </View>
+    </View>
+  );
+
+  return (
+    <View style={{ flex: 1, backgroundColor: C.bg }}>
+      {screen}
 
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', justifyContent: 'space-around', backgroundColor: C.card, borderTopWidth: BORDER, borderTopColor: C.ink, paddingTop: 8, paddingBottom: insets.bottom + 6 }}>
         {tabs.map(([k, label, Icon]) => {
           const on = tab === k;
           return (
-            <Pressable key={k} onPress={() => { if (k === 'courses' && on) setRace(null); setTab(k); }} accessibilityRole="tab" accessibilityState={{ selected: on }}
+            <Pressable key={k} onPress={() => go(k)} accessibilityRole="tab" accessibilityState={{ selected: on }}
               style={{ alignItems: 'center', gap: 3, minWidth: 64, minHeight: 48, justifyContent: 'center' }}>
               <View style={{ width: 46, height: 30, borderRadius: 999, borderWidth: on ? BORDER : 0, borderColor: C.ink, backgroundColor: on ? accent : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
                 <Icon color={on ? C.ink : C.muted} />
@@ -75,6 +125,7 @@ export default function App() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
   const [member, setMember] = useState<{ league: League; name: string } | null | undefined>(undefined);
   const lang = useLang();
+  const { wide } = useLayout();
   const [langLoaded, setLangLoaded] = useState(false);
   useEffect(() => { loadLang().then(() => setLangLoaded(true)); }, []);
 
@@ -105,7 +156,7 @@ export default function App() {
     <SafeAreaProvider>
       <StatusBar style="dark" />
       {/* changer de langue redessine toute l'app */}
-      <View style={{ flex: 1, backgroundColor: C.bg }}><View key={lang} style={{ flex: 1, width: '100%', maxWidth: 520, alignSelf: 'center' }}>{body}</View></View>
+      <View style={{ flex: 1, backgroundColor: C.bg }}><View key={lang} style={{ flex: 1, width: '100%', maxWidth: wide && session && member ? undefined : 520, alignSelf: 'center' }}>{body}</View></View>
     </SafeAreaProvider>
   );
 }

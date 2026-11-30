@@ -19,6 +19,11 @@ export async function setLang(l: Lang) {
   lang = l; emit();
   try { await AsyncStorage.setItem(KEY, l); } catch {}
 }
+// Revenir à l'écran de choix de langue
+export async function clearLang() {
+  lang = null; emit();
+  try { await AsyncStorage.removeItem(KEY); } catch {}
+}
 export const getLang = (): Lang => lang ?? 'fr';
 export const hasChosenLang = () => lang !== null;
 

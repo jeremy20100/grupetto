@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLayout } from '../layout';
 import { getLang, locale, t } from '../i18n';
-import { Linking, Pressable, RefreshControl, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { Linking, Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { flagUrl } from '../flags';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -48,7 +49,7 @@ export function RaceScreen({ race, leagueId, userId, onBack }: { race: Race; lea
       setExtra(Object.fromEntries((data ?? []).map((r: any) => [`${r.first_name} ${r.last_name}`.toLowerCase(), r])));
     });
   }, [race.id]);
-  const { width: screenW } = useWindowDimensions();
+  const { contentW: screenW } = useLayout();
   const [pick, setPick] = useState<{ target: string; title: string; subtitle: string; win: WindowState; youngOnly?: boolean } | null>(null);
   const carousel = useRef<any>(null);
   const year = new Date(race.first_start).getFullYear();

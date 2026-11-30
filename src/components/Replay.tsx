@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { t } from '../i18n';
-import { Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { YouTubePlayer } from './YouTubePlayer';
 import Svg, { Path } from 'react-native-svg';
@@ -18,8 +18,6 @@ const IconVideo = () => (
 // « Découvrir le parcours » : vignette collée aux bords du cadre → lecteur intégré au tap
 export function Replay({ id, year, accent }: { id: string; title?: string | null; year: number; accent: string }) {
   const [play, setPlay] = useState(false);
-  const w = useWindowDimensions().width - 40 - 4 - BORDER * 2;   // largeur intérieure du cadre
-  const h = Math.round((w * 9) / 16);
   return (
     <Brut style={{ marginTop: 16 }} inner={{ padding: 0, overflow: 'hidden' }}>
       <View style={[s.row, { gap: 8, padding: 14 }]}>
@@ -28,7 +26,7 @@ export function Replay({ id, year, accent }: { id: string; title?: string | null
           <Text style={s.h3}>{t('Découvrir le parcours')}</Text>
         </View>
       </View>
-      <View style={{ width: '100%', height: h, backgroundColor: '#000', borderTopWidth: BORDER, borderTopColor: C.ink }}>
+      <View style={{ width: '100%', aspectRatio: 16 / 9, backgroundColor: '#000', borderTopWidth: BORDER, borderTopColor: C.ink }}>
         {play ? (
           <YouTubePlayer id={id} />
         ) : (
