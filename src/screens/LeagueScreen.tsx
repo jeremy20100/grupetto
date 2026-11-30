@@ -7,7 +7,8 @@ import { BikeLoader } from '../components/BikeLoader';
 import { IconArrow, IconEdit, IconShare } from '../components/Icons';
 import { MemberBets } from './MemberBets';
 import { Brut, Button, PressCard } from '../components/ui';
-import { SCALE, supabase, type League } from '../lib';
+import { supabase, type League } from '../lib';
+import { ScoringExplainer } from '../components/Scoring';
 import { MudAll } from '../components/Mud';
 import { BORDER, C, F } from '../theme';
 import { s } from '../styles';
@@ -125,21 +126,7 @@ export function LeagueScreen({ league, userId, onRenamed }: { league: League; us
         <Text style={[s.txt, { marginTop: 4, lineHeight: 21 }]}>{t('Trouve le vainqueur de la course élite hommes. Un prono par course, rien si tu te plantes.')}</Text>
         <Text style={[s.txt, { marginTop: 8, lineHeight: 21, fontFamily: F.semi }]}>{t('Bonus rareté : jusqu\'à 40 pts si tu es presque seul de la ligue à l\'avoir choisi.')}</Text>
       </Brut>
-      <Brut style={{ marginTop: 18 }}>
-        <Text style={[s.h3, { marginBottom: 4 }]}>{t('Barème des points')}</Text>
-        <Text style={[s.muted, { lineHeight: 19, color: '#444' }]}>{t('Bonus rareté sur chaque bon prono : points × (2 − part de la ligue qui a choisi le même coureur). Exemple avec 20 pts : 24 pts si 4 joueurs sur 5 l\'ont pris, 36 pts si tu es le seul sur 5.')}</Text>
-        {SCALE.map((g) => (
-          <View key={g.cat} style={{ marginTop: 10 }}>
-            <Text style={{ fontFamily: F.bold, fontSize: 14, color: C.ink }}>{t(g.label)}</Text>
-            {g.items.map((it) => (
-              <View key={it} style={[s.row, { alignItems: 'flex-start', gap: 8, marginTop: 4 }]}>
-                <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: C.ink, marginTop: 8 }} />
-                <Text style={[s.txt, { flex: 1, fontSize: 14 }]}>{t(it)}</Text>
-              </View>
-            ))}
-          </View>
-        ))}
-      </Brut>
+      <ScoringExplainer />
       <MemberBets member={openMember} me={openMember?.user_id === userId} onClose={() => setOpenMember(null)} leagueId={league.id} />
       <Modal visible={renaming} transparent animationType="fade" onRequestClose={() => setRenaming(false)} statusBarTranslucent>
         <Pressable onPress={() => setRenaming(false)} style={{ flex: 1, backgroundColor: 'rgba(17,17,17,0.45)', justifyContent: 'center', padding: 28 }}>

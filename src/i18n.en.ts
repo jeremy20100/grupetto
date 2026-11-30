@@ -86,6 +86,13 @@ export const EN: Record<string, string> = {
   'Autres maillots (points, montagne, jeune) : 30 pts': 'Other jerseys (points, mountains, young): 30 pts', "Vainqueur d'étape : 5 pts": 'Stage winner: 5 pts',
   'Classement général : 25 pts': 'General classification: 25 pts', 'Vainqueur : 30 pts': 'Winner: 30 pts', 'Vainqueur : 20 pts': 'Winner: 20 pts', 'Vainqueur : 10 pts': 'Winner: 10 pts',
   'Renommer la ligue': 'Rename the league', 'Enregistrer': 'Save',
+  // Barème expliqué
+  'Comment marquer des points': 'How to score points', 'Un prono par course': 'One pick per race', 'Choisis le vainqueur de la course élite hommes avant le départ.': 'Pick the winner of the elite men race before the start.',
+  'Il gagne : 20 pts': 'He wins: 20 pts', 'Raté : 0 pt. Seul le vainqueur compte.': 'Wrong: 0 pts. Only the winner counts.',
+  "Bonus rareté : jusqu'à ×2": 'Rarity bonus: up to ×2', 'Moins ta ligue a choisi le même coureur que toi, plus tu gagnes.': 'The fewer people in your league picked the same rider, the more you score.',
+  "20 pts × (2 − part de la ligue qui l'a choisi)": '20 pts × (2 − share of the league who picked him)', 'EXEMPLE · LIGUE DE 5, TON COUREUR GAGNE': 'EXAMPLE · LEAGUE OF 5, YOUR RIDER WINS',
+  'Le favori': 'The favourite', "L'outsider": 'The outsider', 'choisi par 4 joueurs sur 5': 'picked by 4 players out of 5', 'tu es le seul sur 5': 'only you out of 5',
+  "Oser l'outsider rapporte 12 pts de plus.": 'Backing the outsider earns you 12 more points.',
   // Profil
   'PSEUDO': 'NICKNAME', 'LIGUE': 'LEAGUE', 'LANGUE': 'LANGUAGE', 'Se déconnecter': 'Sign out',
 };
