@@ -43,9 +43,7 @@ export function Profile({ name, email, league }: { name: string; email?: string;
       <View style={{ marginTop: 8 }}>
         <Button label={t('Se déconnecter')} ghost onPress={() => supabase.auth.signOut()} />
       </View>
-      <View style={{ alignItems: 'center' }}>
-        <ContactButton name={name} />
-      </View>
+      <ContactButton name={name} block />
     </ScrollView>
   );
 }

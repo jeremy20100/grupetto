@@ -87,22 +87,26 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
     <ScrollView style={s.screen} contentContainerStyle={[CENTER, { paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 120 }]}
       refreshControl={<RefreshControl refreshing={loading} onRefresh={onRefresh} tintColor={C.ink} />}>
       {/* sur ordi, le logo est déjà dans le menu latéral */}
-      <View style={[s.row, { gap: 6, marginBottom: 14, minHeight: 44 }]}>
-        {!wide && <Image source={require('../../assets/logo-mark.png')} style={{ width: 44, height: 44 }} resizeMode="contain" />}
-        {!wide && <Text style={[s.h1, { fontSize: 30, flexShrink: 1 }]}>Grupetto</Text>}
-        <View style={{ flex: 1 }} />
-        <ContactButton name={name} />
-      </View>
+      {!wide && (
+        <View style={[s.row, { gap: 6, marginBottom: 14, minHeight: 44 }]}>
+          <Image source={require('../../assets/logo-mark.png')} style={{ width: 44, height: 44 }} resizeMode="contain" />
+          <Text style={[s.h1, { fontSize: 30, flexShrink: 1 }]}>Grupetto</Text>
+          <View style={{ flex: 1 }} />
+          <ContactButton name={name} />
+        </View>
+      )}
       <InstallHint style={{ marginBottom: 16 }} />
       <View style={[s.row, { gap: 8, flexWrap: 'wrap' }]}>
-        <IconWave size={22} />
-        <Text style={{ fontFamily: F.semi, fontSize: 16, color: C.ink }}>{t('Salut {name}', { name })}</Text>
+        <IconWave size={28} />
+        <Text style={{ fontFamily: F.title, fontSize: 22, color: C.ink }}>{t('Salut {name}', { name })}</Text>
         {me && (
           <View style={[s.row, { gap: 6, backgroundColor: C.card, borderWidth: 2, borderColor: C.ink, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 }]}>
             <Text style={{ fontFamily: F.num, fontSize: 13, color: C.ink }}>{t('{n} pts', { n: me.pts })}</Text>
             <Text style={{ fontFamily: F.semi, fontSize: 12, color: C.muted }}>· {t('{r} sur {n}', { r: t(me.rank === 1 ? '{n}er' : '{n}e', { n: me.rank }), n: me.total })}</Text>
           </View>
         )}
+        {/* sur ordi : Contact sur la même ligne que le salut */}
+        {wide && <><View style={{ flex: 1 }} /><ContactButton name={name} /></>}
       </View>
 
       {next && (

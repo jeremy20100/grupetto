@@ -8,18 +8,16 @@ import { BORDER, C, F, SHADOW } from '../theme';
 import { s } from '../styles';
 
 // Bouton « Contact » (en haut à droite) : signaler un bug ou écrire à Jérémy. Le message part par mail via n8n.
-export function ContactButton({ name }: { name?: string }) {
+export function ContactButton({ name, block }: { name?: string; block?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <>
+      {block ? <Button label={t('Contact')} ghost onPress={() => setOpen(true)} icon={<Envelope />} /> : (
       <Pressable onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel={t('Contact')}
         style={{ flexDirection: 'row', alignItems: 'center', gap: 6, height: 38, paddingHorizontal: 12, borderRadius: 999, borderWidth: BORDER, borderColor: C.ink, backgroundColor: C.card }}>
-        <Svg width={18} height={18} viewBox="0 0 24 24">
-          <Rect x={2.5} y={5} width={19} height={14} rx={3} fill="#FFD84D" stroke={C.ink} strokeWidth={2} />
-          <Path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke={C.ink} strokeWidth={2} strokeLinejoin="round" />
-        </Svg>
+        <Envelope />
         <Text style={{ fontFamily: F.semi, fontSize: 13, color: C.ink }}>{t('Contact')}</Text>
-      </Pressable>
+      </Pressable>)}
       {open && <ContactForm name={name} onClose={() => setOpen(false)} />}
     </>
   );
@@ -86,5 +84,14 @@ function ContactForm({ name: initialName, onClose }: { name?: string; onClose: (
         </Pressable>
       </KeyboardAvoidingView>
     </Modal>
+  );
+}
+
+function Envelope() {
+  return (
+    <Svg width={18} height={18} viewBox="0 0 24 24">
+      <Rect x={2.5} y={5} width={19} height={14} rx={3} fill="#FFD84D" stroke={C.ink} strokeWidth={2} />
+      <Path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke={C.ink} strokeWidth={2} strokeLinejoin="round" />
+    </Svg>
   );
 }
