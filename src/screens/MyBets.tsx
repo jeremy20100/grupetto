@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { CENTER } from '../layout';
 import { locale, t } from '../i18n';
 import { Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
 import { IconClose } from '../components/Icons';
@@ -40,7 +41,7 @@ export function MyBets({ races, userId, leagueId }: { races: Race[]; userId: str
   const label = (k: string, oneDay: boolean) => k.startsWith('stage:') ? (oneDay ? t('Vainqueur') : t('Étape {n}', { n: k.split(':')[1] })) : t(CLASSIFS.find((c) => c.key === k)?.label ?? k);
 
   return (
-    <ScrollView style={s.screen} contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 120 }}
+    <ScrollView style={s.screen} contentContainerStyle={[CENTER, { paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 120 }]}
       refreshControl={<RefreshControl refreshing={loading} onRefresh={load} tintColor={C.ink} />}>
       <Text style={s.h1}>{t('Mes pronos')}</Text>
       {rows.length === 0 && (

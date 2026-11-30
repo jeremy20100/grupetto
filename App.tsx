@@ -1,6 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
 import { loadLang, t, useLang } from './src/i18n';
-import { CONTENT_MAX, SIDEBAR, useLayout } from './src/layout';
+import { SIDEBAR, useLayout } from './src/layout';
 import { useCallback, useEffect, useState, type ReactElement } from 'react';
 import { ActivityIndicator, Alert, Image, Pressable, Text, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -91,9 +91,7 @@ function Shell({ session, league, name, onLeague }: { session: Session; league: 
           <Text style={{ fontFamily: F.title, fontSize: 10, letterSpacing: 1, color: C.ink }} numberOfLines={1}>{league.name.toUpperCase()}</Text>
         </View>
       </View>
-      <View style={{ flex: 1, alignItems: 'center' }}>
-        <View style={{ flex: 1, width: '100%', maxWidth: CONTENT_MAX }}>{screen}</View>
-      </View>
+      <View style={{ flex: 1 }}>{screen}</View>
     </View>
   );
 

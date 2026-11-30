@@ -15,7 +15,7 @@ export const EN: Record<string, string> = {
   'Nom de la ligue': 'League name', 'Créer la ligue': 'Create the league', 'Code inconnu': 'Unknown code',
   // Accueil
   'Ouvre le {d}': 'Opens {d}', 'Terminé': 'Finished', 'Ouvert': 'Open', 'Salut {name}': 'Hi {name}', '{n} pts': '{n} pts',
-  '{r} sur {n}': '{r} of {n}', '{n}er': '{n}st', '{n}e': '{n}th', 'PROCHAINE COURSE': 'NEXT RACE', 'Voir et pronostiquer': 'View and pick',
+  '{r} sur {n}': '{r} of {n}', '{n}er': '{n}st', '{n}e': '{n}th', 'PROCHAINE COURSE': 'NEXT RACE', 'Voir et pronostiquer': 'View and pick', 'Pronostiquer': 'Make my pick', 'Prono': 'Pick',
   'Les autres courses à pronostiquer': 'Other races to pick', "Patience, patience… Jusqu'au {d}": 'Patience, patience… Until {d}',
   'Aucune course dans les 4 prochaines semaines.': 'No races in the next 4 weeks.',
   // Course

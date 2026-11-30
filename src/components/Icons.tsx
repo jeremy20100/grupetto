@@ -1,4 +1,4 @@
-import Svg, { Circle, Line, Path } from 'react-native-svg';
+import Svg, { Circle, Line, Path, Rect } from 'react-native-svg';
 import { C } from '../theme';
 
 type P = { size?: number; color?: string };
@@ -107,6 +107,31 @@ export function BigCup({ size = 64 }: { size?: number }) {
       <Path d="M18 14 H9 V19 C9 26 14 29 19 29 M46 14 H55 V19 C55 26 50 29 45 29" fill="none" stroke={C.ink} strokeWidth={3} strokeLinecap="round" />
       <Path d="M28 40 V48 H36 V40 M22 56 C22 51 26 48 32 48 C38 48 42 51 42 56 Z" fill="#FFD84D" stroke={C.ink} strokeWidth={3} strokeLinejoin="round" />
       <Path d="M24 15 V24" stroke="#fff" strokeWidth={3} strokeLinecap="round" />
+    </Svg>
+  );
+}
+
+// Carnet à spirale coché : prono fait
+export function IconNotebook({ size = 52 }: { size?: number }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 64 64">
+      <Rect x={12} y={10} width={42} height={50} rx={5} fill="#FFD84D" stroke={C.ink} strokeWidth={3} />
+      <Rect x={17} y={14} width={33} height={42} rx={2} fill="#fff" stroke={C.ink} strokeWidth={2} />
+      <Path d="M22 26 H44 M22 34 H44 M22 42 H38" stroke="#BFD4F2" strokeWidth={2} strokeLinecap="round" />
+      {[20, 28, 36, 44].map((x) => <Rect key={x} x={x} y={5} width={4} height={11} rx={2} fill="#fff" stroke={C.ink} strokeWidth={2} />)}
+      <Path d="M24 36 L31 44 L46 24" fill="none" stroke={C.ink} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+      <Path d="M24 36 L31 44 L46 24" fill="none" stroke="#3DDC97" strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" />
+    </Svg>
+  );
+}
+
+// Main qui salue
+export function IconWave({ size = 22 }: { size?: number }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Path d="M8.5 12.5V5.8a1.4 1.4 0 0 1 2.8 0V11 M11.3 11V4.4a1.4 1.4 0 0 1 2.8 0V11 M14.1 11V5.6a1.4 1.4 0 0 1 2.8 0v6.9 M8.5 12.5 7.2 10.6a1.5 1.5 0 0 0-2.5 1.6l2.9 5.1A6.2 6.2 0 0 0 13 20.5h.6a5.3 5.3 0 0 0 5.3-5.3V8.4a1.4 1.4 0 0 0-2-1.3"
+        fill="#FFD84D" stroke={C.ink} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
+      <Path d="M3.5 6.5c.5-1.5 1.5-2.6 3-3.2 M19.5 3.2c1 .6 1.7 1.5 2 2.6" stroke={C.ink} strokeWidth={1.6} strokeLinecap="round" fill="none" />
     </Svg>
   );
 }

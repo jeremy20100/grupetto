@@ -1,4 +1,5 @@
 import { Image as XImage } from 'expo-image';
+import { CENTER } from '../layout';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Brut, Button } from '../components/ui';
@@ -11,7 +12,7 @@ export function Profile({ name, email, league }: { name: string; email?: string;
   const insets = useSafeAreaInsets();
   const lang = useLang();
   return (
-    <ScrollView style={s.screen} contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 120, gap: 16 }}>
+    <ScrollView style={s.screen} contentContainerStyle={[CENTER, { paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 120, gap: 16 }]}>
       <Text style={s.h1}>{t('Profil')}</Text>
       <Brut>
         <Text style={s.label}>{t('PSEUDO')}</Text>

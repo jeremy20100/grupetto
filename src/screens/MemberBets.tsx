@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CENTER } from '../layout';
 import { locale, t } from '../i18n';
 import { Modal, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -50,7 +51,7 @@ export function MemberBets({ member, me, onClose, leagueId }: { member: { user_i
   return (
     <Modal visible={!!member} animationType="slide" onRequestClose={onClose} presentationStyle="fullScreen">
       <View style={[s.screen, { paddingTop: insets.top + 8 }]}>
-        <View style={[s.row, { paddingHorizontal: 20, gap: 12, marginBottom: 8 }]}>
+        <View style={[s.row, CENTER, { paddingHorizontal: 20, gap: 12, marginBottom: 8 }]}>
           <RoundButton onPress={onClose} label={t('Retour')}><IconBack /></RoundButton>
           <View style={{ flex: 1 }}>
             <Text style={s.label}>{t('PRONOS · 4 DERNIÈRES SEMAINES')}</Text>
@@ -60,7 +61,7 @@ export function MemberBets({ member, me, onClose, leagueId }: { member: { user_i
         </View>
 
         {!data ? <BikeLoader /> : (
-          <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: insets.bottom + 40, paddingTop: 8 }}>
+          <ScrollView contentContainerStyle={[CENTER, { paddingHorizontal: 20, paddingBottom: insets.bottom + 40, paddingTop: 8 }]}>
             {!withBets.length && (
               <Brut bg={C.brandSoft} style={{ marginTop: 12 }}>
                 <Text style={s.h3}>{t('Rien à voir pour l\'instant')}</Text>

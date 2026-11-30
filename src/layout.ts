@@ -9,3 +9,6 @@ export function useLayout() {
   const contentW = wide ? Math.min(width - SIDEBAR, CONTENT_MAX) : Math.min(width, 520);
   return { wide, contentW };
 }
+
+// Contenu des écrans centré dans une zone de défilement pleine largeur (barre de défilement tout à droite)
+export const CENTER = { width: '100%', maxWidth: CONTENT_MAX, alignSelf: 'center' } as const;

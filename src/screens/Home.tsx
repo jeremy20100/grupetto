@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
+import { CENTER, useLayout } from '../layout';
 import { locale, t } from '../i18n';
 import { Animated, Image, RefreshControl, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BikeLoader } from '../components/BikeLoader';
-import { BigCup, IconArrow, IconTap } from '../components/Icons';
+import { IconArrow, IconNotebook, IconTap, IconWave } from '../components/Icons';
 import { Pill, PressCard } from '../components/ui';
 import { raceAccessible, supabase, type Race } from '../lib';
 import { flagUrl } from '../flags';
-import { CheckeredFlag, Mud } from '../components/Mud';
+import { Mud } from '../components/Mud';
 import { Image as XImage } from 'expo-image';
 import { C, F } from '../theme';
 import { s } from '../styles';
@@ -62,7 +63,7 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
   const status = (r: Race) => {
     if (!raceAccessible(r, now)) return { t: t('Ouvre le {d}', { d: new Date(r.access_from!).toLocaleDateString(locale(), { day: 'numeric', month: 'short' }) }), bg: C.card };
     if (finished(r)) return { t: t('Terminé'), bg: C.locked };
-    return { t: t('Ouvert'), bg: C.ok };
+    return { t: t('Prono'), bg: C.error, color: '#fff' };
   };
   const [toast, setToast] = useState<string | null>(null);
   const fade = useRef(new Animated.Value(0)).current;
@@ -75,18 +76,23 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
       Animated.timing(fade, { toValue: 0, duration: 420, useNativeDriver: true }),
     ]).start(({ finished }) => finished && setToast(null));
   };
+  const { wide } = useLayout();
   if (!ready) return <View style={[s.screen, { paddingBottom: 80 }]}><BikeLoader /></View>;
   const next = upcoming.find((r) => raceAccessible(r, now));
 
   return (
     <View style={s.screen}>
-    <ScrollView style={s.screen} contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 120 }}
+    <ScrollView style={s.screen} contentContainerStyle={[CENTER, { paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 120 }]}
       refreshControl={<RefreshControl refreshing={loading} onRefresh={onRefresh} tintColor={C.ink} />}>
-      <View style={[s.row, { gap: 6 }]}>
-        <Image source={require('../../assets/logo-mark.png')} style={{ width: 44, height: 44 }} resizeMode="contain" />
-        <Text style={[s.h1, { fontSize: 30, flexShrink: 1 }]}>Grupetto</Text>
-      </View>
-      <View style={[s.row, { marginTop: 14, gap: 8, flexWrap: 'wrap' }]}>
+      {/* sur ordi, le logo est déjà dans le menu latéral */}
+      {!wide && (
+        <View style={[s.row, { gap: 6, marginBottom: 14 }]}>
+          <Image source={require('../../assets/logo-mark.png')} style={{ width: 44, height: 44 }} resizeMode="contain" />
+          <Text style={[s.h1, { fontSize: 30, flexShrink: 1 }]}>Grupetto</Text>
+        </View>
+      )}
+      <View style={[s.row, { gap: 8, flexWrap: 'wrap' }]}>
+        <IconWave size={22} />
         <Text style={{ fontFamily: F.semi, fontSize: 16, color: C.ink }}>{t('Salut {name}', { name })}</Text>
         {me && (
           <View style={[s.row, { gap: 6, backgroundColor: C.card, borderWidth: 2, borderColor: C.ink, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 }]}>
@@ -97,20 +103,24 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
       </View>
 
       {next && (
-        <PressCard onPress={() => onOpen(next)} bg={next.accent_soft} style={{ marginTop: 22 }}>
-          {next.discipline === 'cx' && <Mud />}
-          {/* Drapeau à damier (ligne de départ) planté en haut à droite du cadre */}
-          <View pointerEvents="none" style={{ position: 'absolute', top: -18, right: -12, transform: [{ rotate: '12deg' }] }}>
-            <CheckeredFlag />
+        <View style={{ marginTop: betOn.has(next.id) ? 34 : 22 }}>
+        {/* carnet coché = prono fait */}
+        {betOn.has(next.id) && (
+          <View pointerEvents="none" style={{ position: 'absolute', top: -30, right: -8, zIndex: 2, transform: [{ rotate: '14deg' }] }}>
+            <IconNotebook size={58} />
           </View>
+        )}
+        <PressCard onPress={() => onOpen(next)} bg={betOn.has(next.id) ? C.card : next.accent_soft}>
+          {next.discipline === 'cx' && <Mud />}
           <Text style={s.label}>{t('PROCHAINE COURSE')}</Text>
           <Text style={[s.h2, { fontSize: 22, marginTop: 8, paddingRight: 34 }]}>{next.name}</Text>
           <Text style={[s.muted, { color: '#444', marginTop: 2 }]}>{fmtLong(next.first_start)}{next.location ? ` · ${next.location}` : ''}</Text>
           <View style={[s.row, { justifyContent: 'space-between', marginTop: 14, backgroundColor: '#FFD84D', borderWidth: 2, borderColor: C.ink, borderRadius: 12, paddingHorizontal: 14, height: 48 }]}>
-            <Text style={{ fontFamily: F.bold, fontSize: 15, color: C.ink }}>{t('Voir et pronostiquer')}</Text>
+            <Text style={{ fontFamily: F.bold, fontSize: 15, color: C.ink }}>{t('Pronostiquer')}</Text>
             <IconTap size={26} />
           </View>
         </PressCard>
+        </View>
       )}
 
       <Text style={[s.h2, { marginTop: 26, marginBottom: 12 }]}>{t('Les autres courses à pronostiquer')}</Text>
@@ -131,17 +141,17 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
                   </Text>
                 )}
               </View>
-              <Pill label={st.t} bg={st.bg} />
+              <Pill label={st.t} bg={st.bg} color={(st as any).color} />
             </View>
           );
           return (
             <View key={r.id} style={{ marginTop: betOn.has(r.id) && !finished(r) ? 12 : 0 }}>
             {betOn.has(r.id) && !finished(r) && (
-              <View pointerEvents="none" style={{ position: 'absolute', top: -26, right: -8, transform: [{ rotate: '18deg' }] }}>
-                <BigCup size={52} />
+              <View pointerEvents="none" style={{ position: 'absolute', top: -26, right: -6, zIndex: 2, transform: [{ rotate: '14deg' }] }}>
+                <IconNotebook size={48} />
               </View>
             )}
-            <PressCard bg={finished(r) ? '#DCEBFA' : betOn.has(r.id) ? '#FFF3C4' : r.accent_soft} onPress={() => locked
+            <PressCard bg={finished(r) ? '#DCEBFA' : betOn.has(r.id) ? C.card : r.accent_soft} onPress={() => locked
               ? showToast(t('Patience, patience… Jusqu\'au {d}', { d: new Date(r.access_from!).toLocaleDateString(locale(), { day: 'numeric', month: 'long' }) }))
               : onOpen(r)}>{content}</PressCard>
             </View>

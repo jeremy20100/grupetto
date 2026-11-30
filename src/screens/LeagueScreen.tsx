@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { CENTER } from '../layout';
 import { t } from '../i18n';
 import { Modal, Pressable, RefreshControl, ScrollView, Share, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -42,7 +43,7 @@ export function LeagueScreen({ league, userId, onRenamed }: { league: League; us
   const NEUTRAL = '#EFEAE3';
 
   return (
-    <ScrollView style={s.screen} contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 120 }}
+    <ScrollView style={s.screen} contentContainerStyle={[CENTER, { paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 120 }]}
       refreshControl={<RefreshControl refreshing={loading} onRefresh={load} tintColor={C.ink} />}>
       <Text style={s.label}>{t('CLASSEMENT GÉNÉRAL · TOUTES COURSES')}</Text>
       <Pressable disabled={league.owner !== userId} onPress={() => { setNewName(league.name); setRenaming(true); }} style={[s.row, { gap: 10, marginTop: 2, alignSelf: 'flex-start' }]} accessibilityLabel="Renommer la ligue">

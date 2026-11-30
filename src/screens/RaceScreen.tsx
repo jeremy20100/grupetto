@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useLayout } from '../layout';
+import { CENTER, useLayout } from '../layout';
 import { getLang, locale, t } from '../i18n';
 import { Linking, Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
 import { Image } from 'expo-image';
@@ -84,7 +84,7 @@ export function RaceScreen({ race, leagueId, userId, onBack }: { race: Race; lea
 
   return (
     <View style={s.screen}>
-      <ScrollView contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: 120 }}
+      <ScrollView contentContainerStyle={[CENTER, { paddingTop: insets.top + 8, paddingBottom: 120 }]}
         refreshControl={<RefreshControl refreshing={d.loading} onRefresh={d.load} tintColor={C.ink} />}>
         <View style={[s.row, { paddingHorizontal: 20, gap: 12 }]}>
           <RoundButton onPress={onBack} label={t('Retour')}><IconBack /></RoundButton>
