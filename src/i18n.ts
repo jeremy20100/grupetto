@@ -29,7 +29,7 @@ export const hasChosenLang = () => lang !== null;
 
 // Re-rend le composant quand la langue change
 export function useLang(): Lang {
-  return useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => lang ?? 'fr', () => 'fr');
+  return useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => lang, () => null) ?? 'fr';
 }
 
 // t('Texte français {n}', { n: 3 }) → texte dans la langue choisie, variables remplacées

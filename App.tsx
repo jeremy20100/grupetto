@@ -1,6 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { hasChosenLang, loadLang, t, useLang } from './src/i18n';
-import { LanguagePick } from './src/screens/LanguagePick';
+import { loadLang, t, useLang } from './src/i18n';
 import { CONTENT_MAX, SIDEBAR, useLayout } from './src/layout';
 import { useCallback, useEffect, useState, type ReactElement } from 'react';
 import { ActivityIndicator, Alert, Image, Pressable, Text, View } from 'react-native';
@@ -147,8 +146,7 @@ export default function App() {
   let body;
   if (!fontsLoaded || !langLoaded || session === undefined || (session && member === undefined)) {
     body = <View style={{ flex: 1, backgroundColor: C.bg }}>{fontsLoaded ? <BikeLoader /> : <View style={{ flex: 1, justifyContent: 'center' }}><ActivityIndicator color={C.ink} /></View>}</View>;
-  } else if (!hasChosenLang()) body = <LanguagePick />;
-  else if (!session) body = <Login />;
+  } else if (!session) body = <Login />;
   else if (!member) body = <Leagues onDone={(l, n) => setMember({ league: l, name: n })} />;
   else body = <Shell session={session} league={member.league} name={member.name || t('toi')} onLeague={(l) => setMember({ ...member, league: l })} />;
 
