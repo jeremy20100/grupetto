@@ -1,4 +1,5 @@
 import { Image, Pressable, Text, View } from 'react-native';
+import { Image as XImage } from 'expo-image';
 import { setLang, type Lang } from '../i18n';
 import { Brut } from '../components/ui';
 import { CheckeredFlag, MudAll } from '../components/Mud';
@@ -38,24 +39,11 @@ export function LanguagePick() {
   );
 }
 
-// Drapeaux dessinés (les emojis drapeau ne s'affichent pas sous Windows)
+// Drapeaux officiels (mêmes images que l'accueil)
 function Flag({ l }: { l: Lang }) {
-  const box = { width: 34, height: 24, borderRadius: 4, borderWidth: 2, borderColor: C.ink, overflow: 'hidden' as const };
-  if (l === 'fr') return (
-    <View style={[box, { flexDirection: 'row' }]}>
-      <View style={{ flex: 1, backgroundColor: '#1F4FB4' }} /><View style={{ flex: 1, backgroundColor: '#fff' }} /><View style={{ flex: 1, backgroundColor: '#E1262D' }} />
-    </View>
-  );
   return (
-    <View style={[box, { backgroundColor: '#1F3C8C', alignItems: 'center', justifyContent: 'center' }]}>
-      <View style={{ position: 'absolute', width: 46, height: 5, backgroundColor: '#fff', transform: [{ rotate: '34deg' }] }} />
-      <View style={{ position: 'absolute', width: 46, height: 5, backgroundColor: '#fff', transform: [{ rotate: '-34deg' }] }} />
-      <View style={{ position: 'absolute', width: 46, height: 2, backgroundColor: '#E1262D', transform: [{ rotate: '34deg' }] }} />
-      <View style={{ position: 'absolute', width: 46, height: 2, backgroundColor: '#E1262D', transform: [{ rotate: '-34deg' }] }} />
-      <View style={{ position: 'absolute', width: 34, height: 8, backgroundColor: '#fff' }} />
-      <View style={{ position: 'absolute', width: 10, height: 24, backgroundColor: '#fff' }} />
-      <View style={{ position: 'absolute', width: 34, height: 4, backgroundColor: '#E1262D' }} />
-      <View style={{ position: 'absolute', width: 5, height: 24, backgroundColor: '#E1262D' }} />
+    <View style={{ width: 36, height: 26, borderRadius: 5, borderWidth: 2, borderColor: C.ink, overflow: 'hidden' }}>
+      <XImage source={{ uri: `https://flagcdn.com/w80/${l === 'fr' ? 'fr' : 'gb'}.png` }} style={{ width: '100%', height: '100%' }} contentFit="cover" cachePolicy="memory-disk" />
     </View>
   );
 }

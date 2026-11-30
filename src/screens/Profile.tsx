@@ -1,3 +1,4 @@
+import { Image as XImage } from 'expo-image';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Brut, Button } from '../components/ui';
@@ -29,7 +30,10 @@ export function Profile({ name, email, league }: { name: string; email?: string;
           {([['fr', 'Français'], ['en', 'English']] as [Lang, string][]).map(([k, label]) => (
             <Pressable key={k} onPress={() => setLang(k)} accessibilityRole="radio" accessibilityState={{ selected: lang === k }}
               style={{ flex: 1, height: 46, borderRadius: 12, borderWidth: BORDER, borderColor: C.ink, alignItems: 'center', justifyContent: 'center', backgroundColor: lang === k ? '#FFD84D' : C.card }}>
-              <Text style={{ fontFamily: lang === k ? F.bold : F.semi, fontSize: 15, color: C.ink }}>{label}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <XImage source={{ uri: `https://flagcdn.com/w80/${k === 'fr' ? 'fr' : 'gb'}.png` }} style={{ width: 26, height: 18, borderRadius: 3, borderWidth: 1.5, borderColor: C.ink }} contentFit="cover" cachePolicy="memory-disk" />
+                <Text style={{ fontFamily: lang === k ? F.bold : F.semi, fontSize: 15, color: C.ink }}>{label}</Text>
+              </View>
             </Pressable>
           ))}
         </View>
