@@ -121,10 +121,15 @@ export function Landing({ onLogin, onSignup }: { onLogin: () => void; onSignup: 
         <Sand />
         <View style={[wrap, { paddingVertical: 64, gap: 26, alignItems: 'center' }]}>
           <Text style={{ fontFamily: F.title, fontSize: wide ? 30 : 24, color: C.ink, textAlign: 'center' }}>{t('Installe Grupetto sur ton téléphone en 30 secondes')}</Text>
-          <ScrollView horizontal={!wide} showsHorizontalScrollIndicator={false} style={{ alignSelf: 'stretch' }}
-            contentContainerStyle={{ gap: 16, paddingRight: 4, paddingBottom: 6, ...(wide ? { flexGrow: 1, justifyContent: 'center' } : {}) }}>
-            {(['accueil', 'course', 'pronos', 'ligue'] as const).map((k) => <Phone key={k} img={k} width={wide ? 240 : 200} height={wide ? 430 : 360} />)}
-          </ScrollView>
+          {wide ? (
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 20 }}>
+              {(['accueil', 'course', 'pronos', 'ligue'] as const).map((k) => <Phone key={k} img={k} width={230} height={420} />)}
+            </View>
+          ) : (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ alignSelf: 'stretch' }} contentContainerStyle={{ gap: 16, paddingRight: 4, paddingBottom: 6 }}>
+              {(['accueil', 'course', 'pronos', 'ligue'] as const).map((k) => <Phone key={k} img={k} width={200} height={360} />)}
+            </ScrollView>
+          )}
           <Cta label={t('Je prends le départ')} onPress={onSignup} icon={<Checkered size={28} />} />
         </View>
       </View>
@@ -203,7 +208,7 @@ function Example({ initials, name, who, pts, bg }: { initials: string; name: str
 }
 
 // ---------- décors et icônes ----------
-const abs = { position: 'absolute' as const, left: 0, right: 0, top: 0, bottom: 0 };
+const abs = { position: 'absolute' as const, left: 0, top: 0, width: '100%' as const, height: '100%' as const };
 function Hills() {
   // flocons sur tout le ciel, collines et boue collées en bas
   return (
@@ -211,9 +216,8 @@ function Hills() {
       <Svg style={abs} viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden>
         <G fill="#FFFFFF" opacity={0.85}>{[[90, 60, 4], [260, 130, 3], [420, 40, 5], [640, 110, 3], [780, 50, 4], [980, 140, 3], [1180, 70, 5], [1340, 150, 3], [160, 220, 3], [560, 230, 4], [1260, 260, 4]].map(([x, y, r], i) => <Circle key={i} cx={x} cy={y} r={r} />)}</G>
       </Svg>
-      <Svg style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 230 }} viewBox="0 290 1440 270" preserveAspectRatio="none" aria-hidden>
+      <Svg width="100%" height={230} style={{ position: 'absolute', left: 0, bottom: 0, width: '100%', height: 230 }} viewBox="0 290 1440 270" preserveAspectRatio="none" aria-hidden>
         <Path d="M0 390C140 330 260 380 380 350S600 260 740 310 980 410 1110 350 1320 290 1440 330V560H0Z" fill="#8CC66A" />
-        <Path d="M640 300c40-16 80-14 120 4-40 6-80 6-120-4Z" fill="#FFFFFF" />
         <Path d="M0 470C160 440 290 480 430 455S710 410 870 450 1150 490 1300 460 1410 450 1440 455V560H0Z" fill="#6B4A2B" />
         <Path d="M0 520C200 500 400 530 600 512S1000 490 1200 515 1380 520 1440 515V560H0Z" fill="#4E351E" />
         <G fill="#6B4A2B"><Circle cx={520} cy={430} r={7} /><Circle cx={545} cy={414} r={4} /><Circle cx={980} cy={436} r={6} /><Circle cx={210} cy={440} r={5} /></G>
