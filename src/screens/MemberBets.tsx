@@ -81,7 +81,8 @@ export function MemberBets({ member, me, onClose, leagueId }: { member: { user_i
                     {mine.map((x) => {
                       const r = data.riders[x.rider_slug];
                       const res = data.results[`${x.race_id}|${x.target}`];
-                      const st = !res ? { t: t('En attente'), bg: C.card } : res === x.rider_slug ? { t: t('+{n} pts', { n: data.pts[`${x.race_id}|${x.target}`] ?? POINTS(x.target, oneDay, race.category) }), bg: C.ok } : { t: t('Raté'), bg: C.lockedBg };
+                      const p = data.pts[`${x.race_id}|${x.target}`];
+                      const st = !res ? { t: t('En attente'), bg: C.card } : res === x.rider_slug ? { t: t('+{n} pts', { n: p ?? POINTS(x.target, oneDay, race.category) }), bg: C.ok } : (p ?? 0) > 0 ? { t: t('+{n} pts', { n: p }), bg: '#FFF3C4' } : { t: t('Raté'), bg: C.lockedBg };
                       return (
                         <View key={x.target} style={[s.row, { backgroundColor: race.accent_soft, borderWidth: 2, borderColor: C.ink, borderRadius: 14, padding: 12, gap: 10 }]}>
                           <Avatar size={44} bg={race.accent} rider={{ slug: x.rider_slug, first_name: r?.first_name ?? '?', last_name: r?.last_name ?? '?', photo_url: r?.photo_url ?? null } as any} />

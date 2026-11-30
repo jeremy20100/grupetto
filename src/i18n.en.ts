@@ -95,6 +95,10 @@ export const EN: Record<string, string> = {
   "20 pts × (2 − part de la ligue qui l'a choisi)": '20 pts × (2 − share of the league who picked him)', 'EXEMPLE · LIGUE DE 5, TON COUREUR GAGNE': 'EXAMPLE · LEAGUE OF 5, YOUR RIDER WINS',
   'Le favori': 'The favourite', "L'outsider": 'The outsider', 'choisi par 4 joueurs sur 5': 'picked by 4 players out of 5', 'tu es le seul sur 5': 'only you out of 5',
   "Oser l'outsider rapporte 12 pts de plus.": 'Backing the outsider earns you 12 more points.',
+  'Des points selon sa place': 'Points based on his finish', "Il n'a pas gagné ? Tu marques quand même s'il finit sur le podium ou dans le top 10.": "He didn't win? You still score if he finishes on the podium or in the top 10.",
+  '1er': '1st', '2-3': '2-3', '4-10': '4-10', '3e': '3rd', '7e': '7th', 'Podium (2e ou 3e)': 'Podium (2nd or 3rd)', 'Top 10 (4e à 10e)': 'Top 10 (4th to 10th)',
+  'Au-delà de la 10e place : 0 pt.': 'Beyond 10th place: 0 pts.', "20 pts × place × (2 − part de la ligue qui l'a choisi)": '20 pts × finish × (2 − share of the league who picked him)',
+  'EXEMPLE · LIGUE DE 5': 'EXAMPLE · LEAGUE OF 5', "S'il finit {p}": 'If he finishes {p}', "Oser l'outsider rapporte plus, quelle que soit sa place.": 'Backing the outsider pays more, whatever his finish.',
   // Profil
   'PSEUDO': 'NICKNAME', 'LIGUE': 'LEAGUE', 'LANGUE': 'LANGUAGE', 'Se déconnecter': 'Sign out',
 };

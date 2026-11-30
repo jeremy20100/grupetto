@@ -59,7 +59,7 @@ export function MyBets({ races, userId, leagueId }: { races: Race[]; userId: str
             <Text style={[s.h2, { marginBottom: 10 }]}>{race.name}</Text>
             <View style={{ gap: 10 }}>
               {mine.sort((a, b) => a.target.localeCompare(b.target, undefined, { numeric: true })).map((x) => {
-                const st = !x.result ? { t: t('En attente'), bg: C.card } : x.result === x.rider_slug ? { t: t('+{n} pts', { n: x.pts ?? POINTS(x.target, oneDay, race.category) }), bg: C.ok } : { t: t('Raté'), bg: C.lockedBg };
+                const st = !x.result ? { t: t('En attente'), bg: C.card } : x.result === x.rider_slug ? { t: t('+{n} pts', { n: x.pts ?? POINTS(x.target, oneDay, race.category) }), bg: C.ok } : (x.pts ?? 0) > 0 ? { t: t('+{n} pts', { n: x.pts! }), bg: '#FFF3C4' } : { t: t('Raté'), bg: C.lockedBg };
                 return (
                   <View key={x.target} style={[s.row, { backgroundColor: race.accent_soft, borderWidth: 2, borderColor: C.ink, borderRadius: 14, padding: 12, gap: 10 }]}>
                     <Avatar size={44} bg={race.accent} rider={{ slug: x.rider_slug, first_name: x.first_name ?? '?', last_name: x.last_name ?? '?', photo_url: x.photo_url ?? null } as any} />
