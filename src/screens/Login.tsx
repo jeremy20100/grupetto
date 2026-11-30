@@ -25,7 +25,17 @@ export function Login() {
     setBusy(true); setErr(null);
     const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true } });
     setBusy(false);
-    if (error) setErr(error.message); else setSent(true);
+    if (error) setErr(error.message); else { setSent(true); setWait(60); }
+  };
+  // Renvoyer le code (possible toutes les 60 s)
+  const [wait, setWait] = useState(0);
+  const [resent, setResent] = useState(false);
+  useEffect(() => { if (wait <= 0) return; const id = setTimeout(() => setWait((w) => w - 1), 1000); return () => clearTimeout(id); }, [wait]);
+  const resend = async () => {
+    setBusy(true); setErr(null);
+    const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true } });
+    setBusy(false);
+    if (error) setErr(error.message); else { setResent(true); setWait(60); }
   };
   const verify = async () => {
     setBusy(true); setErr(null);
@@ -78,13 +88,25 @@ export function Login() {
               <>
                 <Text style={s.label}>{t('CODE REÇU')}</Text>
                 <Text style={{ fontFamily: F.title, fontSize: 24, lineHeight: 29, color: C.ink, marginTop: 6 }}>{t('Le code pour entrer dans la boue')}</Text>
-                <Text style={[s.txt, { color: '#444', marginTop: 6, marginBottom: 16 }]}>{t('Envoyé à')} <Text style={{ fontFamily: F.bold }}>{email}</Text></Text>
+                <Text style={[s.txt, { color: '#444', marginTop: 6 }]}>{t('Envoyé à')} <Text style={{ fontFamily: F.bold }}>{email}</Text></Text>
+                {/* le mail du code arrive souvent dans les spams : rappel visible tant qu'on est sur cet écran */}
+                <View style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start', backgroundColor: '#FFF3C4', borderWidth: BORDER, borderColor: C.ink, borderRadius: 12, padding: 12, marginTop: 12, marginBottom: 16 }}>
+                  <Text style={{ fontSize: 18, lineHeight: 22 }}>📬</Text>
+                  <Text style={{ flex: 1, fontFamily: F.medium, fontSize: 14, lineHeight: 20, color: C.ink }}>
+                    <Text style={{ fontFamily: F.bold }}>{t('Pas reçu ?')}</Text> {t('Regarde dans tes spams ou courrier indésirable : le mail vient de Grupetto et met parfois 1 à 2 minutes à arriver.')}
+                  </Text>
+                </View>
                 <TextInput style={[s.input, { backgroundColor: '#fff', letterSpacing: 10, fontSize: 28, textAlign: 'center', fontFamily: F.num, height: 66 }]}
                   placeholder="000000" placeholderTextColor={C.locked} keyboardType="number-pad" maxLength={8} autoComplete="one-time-code"
                   value={code} onChangeText={setCode} />
                 <Button label={t('C\'est parti')} onPress={verify} busy={busy} disabled={code.length < 6} haptic bg={YELLOW} icon={<IconTap size={22} />} />
                 <Pressable onPress={() => { setSent(false); setCode(''); setErr(null); }} style={{ paddingTop: 14 }}>
                   <Text style={[s.muted, { textAlign: 'center', fontFamily: F.semi, textDecorationLine: 'underline' }]}>{t('Changer d\'email')}</Text>
+                </Pressable>
+                <Pressable onPress={resend} disabled={wait > 0 || busy} style={{ paddingTop: 10 }}>
+                  <Text style={[s.muted, { textAlign: 'center', fontFamily: F.semi, textDecorationLine: wait > 0 ? 'none' : 'underline' }]}>
+                    {wait > 0 ? t('Renvoyer le code dans {n} s', { n: wait }) : resent ? t('Code renvoyé !') : t('Renvoyer le code')}
+                  </Text>
                 </Pressable>
               </>
             )}

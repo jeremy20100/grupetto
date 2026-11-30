@@ -8,6 +8,8 @@ export const EN: Record<string, string> = {
   'CONNEXION': 'SIGN IN', 'Ton email pour prendre le départ': 'Your email to take the start',
   "On t'envoie un code, pas de mot de passe.": "We'll send you a code, no password.",
   'Recevoir mon code': 'Get my code', 'CODE REÇU': 'CODE SENT', 'Le code pour entrer dans la boue': 'Your code to hit the mud',
+  'Pas reçu ?': 'Not received?', 'Regarde dans tes spams ou courrier indésirable : le mail vient de Grupetto et met parfois 1 à 2 minutes à arriver.': 'Check your spam or junk folder: the email comes from Grupetto and can take 1 to 2 minutes to arrive.',
+  'Renvoyer le code dans {n} s': 'Resend the code in {n} s', 'Code renvoyé !': 'Code sent again!', 'Renvoyer le code': 'Resend the code',
   'Langue': 'Language', 'ton@email.com': 'you@email.com', 'Envoyé à': 'Sent to', "C'est parti": "Let's go", "Changer d'email": 'Change email', 'Code invalide ou expiré': 'Invalid or expired code',
   // Ligues
   'Ton gruppetto': 'Your gruppetto', 'Choisis ton pseudo, puis rejoins la ligue de tes potes ou crée la tienne.': "Pick a nickname, then join your friends' league or create your own.",
