@@ -64,7 +64,7 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
   const status = (r: Race) => {
     if (!raceAccessible(r, now)) return { t: t('Ouvre le {d}', { d: new Date(r.access_from!).toLocaleDateString(locale(), { day: 'numeric', month: 'short' }) }), bg: C.card };
     if (finished(r)) return { t: t('Terminé'), bg: C.locked };
-    return { t: t('Prono'), bg: C.error, color: '#fff' };
+    return betOn.has(r.id) ? { t: t('Prono'), bg: C.error, color: '#fff' } : { t: t('Ouvert'), bg: '#FF9F1C', color: C.ink };
   };
   const [toast, setToast] = useState<string | null>(null);
   const fade = useRef(new Animated.Value(0)).current;
