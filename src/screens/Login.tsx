@@ -53,7 +53,7 @@ export function Login() {
                 <Text style={s.label}>{t('CONNEXION')}</Text>
                 <Text style={{ fontFamily: F.title, fontSize: 24, lineHeight: 29, color: C.ink, marginTop: 6 }}>{t('Ton email pour prendre le départ')}</Text>
                 <Text style={[s.txt, { color: '#444', marginTop: 6, marginBottom: 16 }]}>{t('On t\'envoie un code, pas de mot de passe.')}</Text>
-                <TextInput style={[s.input, { backgroundColor: '#fff' }]} placeholder="ton@email.com" placeholderTextColor={C.muted} autoCapitalize="none"
+                <TextInput style={[s.input, { backgroundColor: '#fff' }]} placeholder={t('ton@email.com')} placeholderTextColor={C.muted} autoCapitalize="none"
                   autoComplete="email" keyboardType="email-address" value={email} onChangeText={setEmail} onSubmitEditing={send} returnKeyType="send" />
                 <Button label={t('Recevoir mon code')} onPress={send} busy={busy} disabled={!email.includes('@')} bg={YELLOW} icon={<IconTap size={22} />} />
               </>

@@ -105,7 +105,7 @@ export default function App() {
     <SafeAreaProvider>
       <StatusBar style="dark" />
       {/* changer de langue redessine toute l'app */}
-      <View key={lang} style={{ flex: 1 }}>{body}</View>
+      <View style={{ flex: 1, backgroundColor: C.bg }}><View key={lang} style={{ flex: 1, width: '100%', maxWidth: 520, alignSelf: 'center' }}>{body}</View></View>
     </SafeAreaProvider>
   );
 }

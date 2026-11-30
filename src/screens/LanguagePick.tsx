@@ -10,10 +10,10 @@ export function LanguagePick() {
   const choice = (l: Lang, flag: string, label: string, hint: string) => (
     <Pressable key={l} onPress={() => setLang(l)} accessibilityRole="button"
       style={{ height: 64, borderRadius: 14, borderWidth: BORDER, borderColor: C.ink, backgroundColor: '#FFD84D', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, gap: 12 }}>
-      <Text style={{ fontSize: 26 }}>{flag}</Text>
-      <View>
+      <Flag l={l} />
+      <View style={{ flex: 1 }}>
         <Text style={{ fontFamily: F.title, fontSize: 18, color: C.ink }}>{label}</Text>
-        <Text style={{ fontFamily: F.medium, fontSize: 13, color: '#444' }}>{hint}</Text>
+        <Text style={{ fontFamily: F.medium, fontSize: 13, color: '#444' }} numberOfLines={2}>{hint}</Text>
       </View>
     </Pressable>
   );
@@ -34,6 +34,28 @@ export function LanguagePick() {
           {choice('en', '🇬🇧', 'English', 'Cyclo-cross predictions with friends')}
         </Brut>
       </View>
+    </View>
+  );
+}
+
+// Drapeaux dessinés (les emojis drapeau ne s'affichent pas sous Windows)
+function Flag({ l }: { l: Lang }) {
+  const box = { width: 34, height: 24, borderRadius: 4, borderWidth: 2, borderColor: C.ink, overflow: 'hidden' as const };
+  if (l === 'fr') return (
+    <View style={[box, { flexDirection: 'row' }]}>
+      <View style={{ flex: 1, backgroundColor: '#1F4FB4' }} /><View style={{ flex: 1, backgroundColor: '#fff' }} /><View style={{ flex: 1, backgroundColor: '#E1262D' }} />
+    </View>
+  );
+  return (
+    <View style={[box, { backgroundColor: '#1F3C8C', alignItems: 'center', justifyContent: 'center' }]}>
+      <View style={{ position: 'absolute', width: 46, height: 5, backgroundColor: '#fff', transform: [{ rotate: '34deg' }] }} />
+      <View style={{ position: 'absolute', width: 46, height: 5, backgroundColor: '#fff', transform: [{ rotate: '-34deg' }] }} />
+      <View style={{ position: 'absolute', width: 46, height: 2, backgroundColor: '#E1262D', transform: [{ rotate: '34deg' }] }} />
+      <View style={{ position: 'absolute', width: 46, height: 2, backgroundColor: '#E1262D', transform: [{ rotate: '-34deg' }] }} />
+      <View style={{ position: 'absolute', width: 34, height: 8, backgroundColor: '#fff' }} />
+      <View style={{ position: 'absolute', width: 10, height: 24, backgroundColor: '#fff' }} />
+      <View style={{ position: 'absolute', width: 34, height: 4, backgroundColor: '#E1262D' }} />
+      <View style={{ position: 'absolute', width: 5, height: 24, backgroundColor: '#E1262D' }} />
     </View>
   );
 }

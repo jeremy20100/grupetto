@@ -26,7 +26,7 @@ export function Profile({ name, email, league }: { name: string; email?: string;
       <Brut>
         <Text style={s.label}>{t('LANGUE')}</Text>
         <View style={[s.row, { gap: 10, marginTop: 10 }]}>
-          {([['fr', '🇫🇷  Français'], ['en', '🇬🇧  English']] as [Lang, string][]).map(([k, label]) => (
+          {([['fr', 'Français'], ['en', 'English']] as [Lang, string][]).map(([k, label]) => (
             <Pressable key={k} onPress={() => setLang(k)} accessibilityRole="radio" accessibilityState={{ selected: lang === k }}
               style={{ flex: 1, height: 46, borderRadius: 12, borderWidth: BORDER, borderColor: C.ink, alignItems: 'center', justifyContent: 'center', backgroundColor: lang === k ? '#FFD84D' : C.card }}>
               <Text style={{ fontFamily: lang === k ? F.bold : F.semi, fontSize: 15, color: C.ink }}>{label}</Text>
