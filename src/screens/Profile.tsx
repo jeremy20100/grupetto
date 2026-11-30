@@ -3,6 +3,7 @@ import { CENTER } from '../layout';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Brut, Button } from '../components/ui';
+import { ContactButton } from '../components/Contact';
 import { supabase, type League } from '../lib';
 import { setLang, t, useLang, type Lang } from '../i18n';
 import { BORDER, C, F } from '../theme';
@@ -41,6 +42,9 @@ export function Profile({ name, email, league }: { name: string; email?: string;
       </Brut>
       <View style={{ marginTop: 8 }}>
         <Button label={t('Se déconnecter')} ghost onPress={() => supabase.auth.signOut()} />
+      </View>
+      <View style={{ alignItems: 'center' }}>
+        <ContactButton name={name} />
       </View>
     </ScrollView>
   );
