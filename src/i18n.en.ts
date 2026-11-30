@@ -13,6 +13,12 @@ export const EN: Record<string, string> = {
   'Ton gruppetto': 'Your gruppetto', 'Choisis ton pseudo, puis rejoins la ligue de tes potes ou crée la tienne.': "Pick a nickname, then join your friends' league or create your own.",
   'Ton pseudo': 'Your nickname', 'Rejoindre': 'Join', 'Rejoindre la ligue': 'Join the league', 'Ou créer': 'Or create',
   'Nom de la ligue': 'League name', 'Créer la ligue': 'Create the league', 'Code inconnu': 'Unknown code',
+  // Installation (site)
+  'Installe Grupetto sur ton téléphone': 'Install Grupetto on your phone', "Un bouton sur l'écran d'accueil, en plein écran.": 'A home screen button, full screen.',
+  'Installer': 'Install', 'Comment ?': 'How?', 'Plus tard': 'Later', 'Compris': 'Got it', 'Le bouton « app » sur ton téléphone': 'The "app" button on your phone',
+  'Android, avec Chrome': 'Android, with Chrome', 'iPhone, avec Safari': 'iPhone, with Safari',
+  "Ouvre le lien, touche le menu ⋮, puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».": 'Open the link, tap the ⋮ menu, then "Add to Home screen" or "Install app".',
+  "Ouvre le lien, touche le bouton Partager (carré avec flèche), puis « Sur l'écran d'accueil ».": 'Open the link, tap the Share button (square with an arrow), then "Add to Home Screen".',
   // Accueil
   'Ouvre le {d}': 'Opens {d}', 'Terminé': 'Finished', 'Ouvert': 'Open', 'Salut {name}': 'Hi {name}', '{n} pts': '{n} pts',
   '{r} sur {n}': '{r} of {n}', '{n}er': '{n}st', '{n}e': '{n}th', 'PROCHAINE COURSE': 'NEXT RACE', 'Voir et pronostiquer': 'View and pick', 'Pronostiquer': 'Make my pick', 'Prono': 'Pick',

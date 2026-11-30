@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { t } from '../i18n';
 import { LangToggle } from '../components/LangToggle';
+import { InstallHint } from '../components/InstallHint';
 import { BackHandler, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { supabase } from '../lib';
 import { BORDER, C, F } from '../theme';
@@ -90,6 +91,8 @@ export function Login() {
             {err && <Text style={{ color: C.error, marginTop: 12, fontFamily: F.semi }}>{err}</Text>}
           </Brut>
         </View>
+        {/* proposition d'installer le bouton « app » (navigateur du téléphone uniquement) */}
+        <InstallHint style={{ marginTop: 22 }} />
       </ScrollView>
     </KeyboardAvoidingView>
   );

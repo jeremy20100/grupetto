@@ -9,6 +9,7 @@ import { Pill, PressCard } from '../components/ui';
 import { raceAccessible, supabase, type Race } from '../lib';
 import { flagUrl } from '../flags';
 import { Mud } from '../components/Mud';
+import { InstallHint } from '../components/InstallHint';
 import { Image as XImage } from 'expo-image';
 import { C, F } from '../theme';
 import { s } from '../styles';
@@ -91,6 +92,7 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
           <Text style={[s.h1, { fontSize: 30, flexShrink: 1 }]}>Grupetto</Text>
         </View>
       )}
+      <InstallHint style={{ marginBottom: 16 }} />
       <View style={[s.row, { gap: 8, flexWrap: 'wrap' }]}>
         <IconWave size={22} />
         <Text style={{ fontFamily: F.semi, fontSize: 16, color: C.ink }}>{t('Salut {name}', { name })}</Text>
