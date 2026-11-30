@@ -134,9 +134,12 @@ export default function App() {
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data } = supabase.auth.onAuthStateChange((e, s) => { setSession(s); if (e === 'SIGNED_OUT') setShowLogin(false); });
+    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
     return () => data.subscription.unsubscribe();
   }, []);
+
+  // connecté : on oublie l'écran de connexion, donc après « Se déconnecter » on retombe sur la landing
+  useEffect(() => { if (session) setShowLogin(false); }, [session]);
 
   useEffect(() => {
     if (!session) { setMember(session === null ? null : undefined); return; }
