@@ -14,6 +14,7 @@ import { supabase, type League, type Race } from './src/lib';
 import { BORDER, C, F } from './src/theme';
 import { IconBike, IconCheckBox, IconTrophy, IconUser } from './src/components/Icons';
 import { Login } from './src/screens/Login';
+import { Landing } from './src/screens/Landing';
 import { BikeLoader } from './src/components/BikeLoader';
 import { Leagues } from './src/screens/Leagues';
 import { Home } from './src/screens/Home';
@@ -127,11 +128,13 @@ export default function App() {
   const lang = useLang();
   const { wide } = useLayout();
   const [langLoaded, setLangLoaded] = useState(false);
+  // non connecté : landing d'abord, puis connexion
+  const [showLogin, setShowLogin] = useState(false);
   useEffect(() => { loadLang().then(() => setLangLoaded(true)); }, []);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    const { data } = supabase.auth.onAuthStateChange((e, s) => { setSession(s); if (e === 'SIGNED_OUT') setShowLogin(false); });
     return () => data.subscription.unsubscribe();
   }, []);
 
@@ -147,7 +150,7 @@ export default function App() {
   let body;
   if (!fontsLoaded || !langLoaded || session === undefined || (session && member === undefined)) {
     body = <View style={{ flex: 1, backgroundColor: C.bg }}>{fontsLoaded ? <BikeLoader /> : <View style={{ flex: 1, justifyContent: 'center' }}><ActivityIndicator color={C.ink} /></View>}</View>;
-  } else if (!session) body = <Login />;
+  } else if (!session) body = showLogin ? <Login onBack={() => setShowLogin(false)} /> : <Landing onLogin={() => setShowLogin(true)} onSignup={() => setShowLogin(true)} />;
   else if (!member) body = <Leagues onDone={(l, n) => setMember({ league: l, name: n })} />;
   else body = <Shell session={session} league={member.league} name={member.name || t('toi')} onLeague={(l) => setMember({ ...member, league: l })} />;
 
@@ -155,7 +158,7 @@ export default function App() {
     <SafeAreaProvider>
       <StatusBar style="dark" />
       {/* changer de langue redessine toute l'app */}
-      <View style={{ flex: 1, backgroundColor: C.bg }}><View key={lang} style={{ flex: 1, width: '100%', maxWidth: wide && session && member ? undefined : 520, alignSelf: 'center' }}>{body}</View></View>
+      <View style={{ flex: 1, backgroundColor: C.bg }}><View key={lang} style={{ flex: 1, width: '100%', maxWidth: (wide && session && member) || (!session && !showLogin) ? undefined : 520, alignSelf: 'center' }}>{body}</View></View>
     </SafeAreaProvider>
   );
 }

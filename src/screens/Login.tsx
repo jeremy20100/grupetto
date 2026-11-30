@@ -14,7 +14,7 @@ const CX = '#E6F4D6';
 const YELLOW = '#FFD84D';
 
 // Connexion en 2 écrans (email → code reçu), dans le thème cyclo-cross : carte verte, boue, drapeau à damier
-export function Login() {
+export function Login({ onBack }: { onBack?: () => void }) {
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [sent, setSent] = useState(false);
@@ -44,8 +44,8 @@ export function Login() {
     if (error) setErr(t('Code invalide ou expiré'));
   };
 
-  // Retour : écran du code → écran email (flèche ou bouton retour du téléphone)
-  const back = useCallback(() => { if (!sent) return false; setSent(false); setCode(''); setErr(null); return true; }, [sent]);
+  // Retour : écran du code → écran email → landing (flèche ou bouton retour du téléphone)
+  const back = useCallback(() => { if (!sent) { if (!onBack) return false; onBack(); return true; } setSent(false); setCode(''); setErr(null); return true; }, [sent, onBack]);
   useEffect(() => { const h = BackHandler.addEventListener('hardwareBackPress', back); return () => h.remove(); }, [back]);
 
   return (
@@ -53,7 +53,7 @@ export function Login() {
       <ScrollView contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 24, paddingTop: 24, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         {/* barre du haut : retour (écran du code) + langue */}
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28, minHeight: 40 }}>
-          {sent ? (
+          {sent || onBack ? (
             <Pressable onPress={back} hitSlop={12} accessibilityRole="button" accessibilityLabel={t('Retour')}
               style={{ flexDirection: 'row', alignItems: 'center', gap: 6, height: 40, paddingHorizontal: 12, borderRadius: 999, borderWidth: BORDER, borderColor: C.ink, backgroundColor: C.card }}>
               <Text style={{ fontFamily: F.bold, fontSize: 18, color: C.ink, marginTop: -2 }}>←</Text>
