@@ -1,0 +1,80 @@
+// Traductions anglaises : clé = texte français de l'app
+export const EN: Record<string, string> = {
+  // Navigation
+  'Courses': 'Races', 'Pronos': 'Picks', 'Ligue': 'League', 'Profil': 'Profile', 'toi': 'you', 'Toi': 'You',
+  'Courses introuvables': 'Could not load races', 'Erreur': 'Error',
+  // Connexion
+  'Les pronos cyclo-cross entre potes.': 'Cyclo-cross predictions with friends.',
+  'CONNEXION': 'SIGN IN', 'Ton email pour prendre le départ': 'Your email to take the start',
+  "On t'envoie un code, pas de mot de passe.": "We'll send you a code, no password.",
+  'Recevoir mon code': 'Get my code', 'CODE REÇU': 'CODE SENT', 'Le code pour entrer dans la boue': 'Your code to hit the mud',
+  'Envoyé à': 'Sent to', "C'est parti": "Let's go", "Changer d'email": 'Change email', 'Code invalide ou expiré': 'Invalid or expired code',
+  // Ligues
+  'Ton gruppetto': 'Your gruppetto', 'Choisis ton pseudo, puis rejoins la ligue de tes potes ou crée la tienne.': "Pick a nickname, then join your friends' league or create your own.",
+  'Ton pseudo': 'Your nickname', 'Rejoindre': 'Join', 'Rejoindre la ligue': 'Join the league', 'Ou créer': 'Or create',
+  'Nom de la ligue': 'League name', 'Créer la ligue': 'Create the league', 'Code inconnu': 'Unknown code',
+  // Accueil
+  'Ouvre le {d}': 'Opens {d}', 'Terminé': 'Finished', 'Ouvert': 'Open', 'Salut {name}': 'Hi {name}', '{n} pts': '{n} pts',
+  '{r} sur {n}': '{r} of {n}', '{n}er': '{n}st', '{n}e': '{n}th', 'PROCHAINE COURSE': 'NEXT RACE', 'Voir et pronostiquer': 'View and pick',
+  'Les autres courses à pronostiquer': 'Other races to pick', "Patience, patience… Jusqu'au {d}": 'Patience, patience… Until {d}',
+  'Aucune course dans les 4 prochaines semaines.': 'No races in the next 4 weeks.',
+  // Course
+  'Retour': 'Back', 'ÉTAPE {n}': 'STAGE {n}', 'Étape {n}': 'Stage {n}', 'Dans {d}': 'In {d}', 'Verrouillé': 'Locked',
+  "Les paris sont ouverts jusqu'au ": 'Picks are open until ', 'Les paris ouvrent le ': 'Picks open on ', 'Les paris sont fermés': 'Picks are closed',
+  'Vainqueur trouvé': 'Winner found', '+{n} pts': '+{n} pts', '{a} à {b} pts': '{a} to {b} pts', 'Ton prono': 'Your pick',
+  'Choisir mon vainqueur': 'Pick my winner', 'Paris fermés': 'Picks closed', 'Voir les coureurs': 'See the riders',
+  'Les maillots': 'Jerseys', 'À parier': 'To pick', 'Bientôt': 'Soon', 'Résultats {y}': 'Results {y}', 'Voir moins': 'Show less', 'Voir plus': 'Show more',
+  'Les {n} derniers vainqueurs': 'Last {n} winners', 'Infos pratiques': 'Race info', 'HORAIRES': 'SCHEDULE', 'En savoir plus': 'Learn more',
+  'Découvrir le parcours': 'Discover the course', 'Cyclo-cross': 'Cyclo-cross',
+  '{what} à {where}, le {day}. Départ des élites hommes à {hour}.': '{what} in {where}, on {day}. Elite men start at {hour}.',
+  '{what} à {where}, le {day}. Départ des élites hommes vers {hour}.': '{what} in {where}, on {day}. Elite men start around {hour}.',
+  'Manche de la {s}': 'Round of the {s}', 'Manche du {s}': 'Round of the {s}',
+  'Liste provisoire : les 40 premiers du classement UCI. Elle sera remplacée par la liste officielle environ {n} jours avant la course, dès sa publication.':
+    'Provisional list: the UCI top 40. It will be replaced by the official start list about {n} days before the race, as soon as it is published.',
+  '{n} j': '{n} d',
+  // Horaires par catégorie
+  'Élites hommes': 'Elite men', 'Élites femmes': 'Elite women', 'Espoirs hommes': 'U23 men', 'Espoirs femmes': 'U23 women', 'Juniors hommes': 'Junior men', 'Juniors femmes': 'Junior women',
+  // Séries
+  'Coupe du monde': 'World Cup', 'Coupe du monde UCI': 'UCI World Cup',
+  // Météo
+  '{w} le jour J': '{w} on race day', 'Ensoleillé': 'Sunny', 'Éclaircies': 'Sunny spells', 'Couvert': 'Overcast', 'Brouillard': 'Fog', 'Pluie': 'Rain', 'Neige': 'Snow', 'Orage': 'Storm',
+  'pluie {n} %': 'rain {n}%', 'vent {n} km/h': 'wind {n} km/h', 'Terrain gras attendu': 'Muddy course expected', '({n} mm les 2 jours avant)': '({n} mm in the 2 days before)',
+  // Terrain
+  'Sable': 'Sand', 'Boue': 'Mud', 'Planches': 'Planks', 'Escaliers': 'Stairs', 'Côtes': 'Climbs', 'Technique': 'Technical', 'Rapide': 'Fast', 'Nocturne': 'Night race', 'Plage': 'Beach',
+  // Types d'étape
+  'Plate': 'Flat', 'Accidentée': 'Hilly', 'Montagne': 'Mountain', 'Contre-la-montre': 'Time trial',
+  // Maillots
+  'Maglia rosa': 'Maglia rosa', 'Classement général': 'General classification', 'Classement par points': 'Points classification', 'Meilleur grimpeur': 'Best climber', 'Meilleur jeune': 'Best young rider',
+  // Choix du coureur
+  'Impossible de retirer ce prono, les paris sont peut-être fermés.': 'Could not remove this pick, picks may be closed.',
+  'Les paris sont fermés pour ce choix.': 'Picks are closed for this one.', 'Ferme dans {d}': 'Closes in {d}', 'Paris ouverts le {d}': 'Picks open on {d}',
+  'Paris verrouillés': 'Picks locked', 'Fermer': 'Close', 'Les choix de ta ligue': "Your league's picks", 'Chercher un coureur ou une équipe': 'Search a rider or a team',
+  'Suggestions': 'Suggestions', 'Tous ({n})': 'All ({n})', 'Aucun coureur trouvé': 'No rider found', 'Liste des partants pas encore publiée': 'Start list not published yet',
+  'Elle arrive en général quelques jours avant la course. Reviens bientôt !': 'It usually comes out a few days before the race. Check back soon!',
+  'Retirer mon prono': 'Remove my pick', 'Valider {n}': 'Confirm {n}', 'Choisis un coureur': 'Pick a rider',
+  'Touche ton coureur pour le désélectionner et retirer ton prono.': 'Tap your rider to unselect and remove your pick.',
+  'Consultation libre, les paris ne sont pas encore ouverts.': 'Browse freely, picks are not open yet.', 'Paris verrouillés pour ce choix.': 'Picks locked for this one.',
+  // Mes pronos / membres
+  'Mes pronos': 'My picks', 'Pas encore de prono': 'No picks yet', "Ouvre une course depuis l'onglet Courses et choisis ton coureur.": 'Open a race from the Races tab and pick your rider.',
+  'En attente': 'Pending', 'Raté': 'Missed', 'Vainqueur': 'Winner', 'Retirer ce prono ?': 'Remove this pick?', 'Retirer': 'Remove', 'Annuler': 'Cancel', 'Confirmer': 'Confirm',
+  'Trop tard !': 'Too late!', 'PRONOS · 4 DERNIÈRES SEMAINES': 'PICKS · LAST 4 WEEKS', "Rien à voir pour l'instant": 'Nothing to see yet',
+  "Tu n'as pas fait de prono sur les 4 dernières semaines.": "You haven't made any picks in the last 4 weeks.",
+  'Les pronos des autres apparaissent ici dès que les paris de la course sont fermés.': "Other players' picks show up here once picks for the race are closed.",
+  "Les pronos sur les courses pas encore parties restent cachés jusqu'au départ.": 'Picks for races that have not started stay hidden until the start.',
+  // Ligue
+  'Fonction absente : lance le patch 14 dans Supabase.': 'Missing function: run patch 14 in Supabase.', 'CLASSEMENT GÉNÉRAL · TOUTES COURSES': 'OVERALL STANDINGS · ALL RACES',
+  '{n} bons': '{n} right', 'Rejoins ma ligue « {l} » sur Grupetto avec le code {c}': 'Join my league "{l}" on Grupetto with the code {c}',
+  "Code d'invitation": 'Invite code', 'Inviter': 'Invite', 'BARÈME CYCLO-CROSS': 'CYCLO-CROSS SCORING',
+  'Trouve le vainqueur de la course élite hommes. Un prono par course, rien si tu te plantes.': 'Pick the winner of the elite men race. One pick per race, nothing if you get it wrong.',
+  "Bonus rareté : jusqu'à 40 pts si tu es presque seul de la ligue à l'avoir choisi.": 'Rarity bonus: up to 40 pts if you are almost the only one in the league to pick them.',
+  'Barème des points': 'Scoring',
+  "Bonus rareté sur chaque bon prono : points × (2 − part de la ligue qui a choisi le même coureur). Exemple avec 20 pts : 24 pts si 4 joueurs sur 5 l'ont pris, 36 pts si tu es le seul sur 5.":
+    'Rarity bonus on every right pick: points × (2 − share of the league that picked the same rider). Example with 20 pts: 24 pts if 4 players out of 5 picked them, 36 pts if you are the only one out of 5.',
+  'Grand Tour': 'Grand Tour', 'Course à étapes WorldTour': 'WorldTour stage race', 'Monument': 'Monument', 'Classique WorldTour': 'WorldTour classic', "Autre course d'un jour": 'Other one-day race',
+  "Vainqueur d'étape : 10 pts": 'Stage winner: 10 pts', 'Maillot du classement général : 50 pts': 'General classification jersey: 50 pts',
+  'Autres maillots (points, montagne, jeune) : 30 pts': 'Other jerseys (points, mountains, young): 30 pts', "Vainqueur d'étape : 5 pts": 'Stage winner: 5 pts',
+  'Classement général : 25 pts': 'General classification: 25 pts', 'Vainqueur : 30 pts': 'Winner: 30 pts', 'Vainqueur : 20 pts': 'Winner: 20 pts', 'Vainqueur : 10 pts': 'Winner: 10 pts',
+  'Renommer la ligue': 'Rename the league', 'Enregistrer': 'Save',
+  // Profil
+  'PSEUDO': 'NICKNAME', 'LIGUE': 'LEAGUE', 'LANGUE': 'LANGUAGE', 'Se déconnecter': 'Sign out',
+};

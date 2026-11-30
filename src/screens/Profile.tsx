@@ -1,0 +1,42 @@
+import { Pressable, ScrollView, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Brut, Button } from '../components/ui';
+import { supabase, type League } from '../lib';
+import { setLang, t, useLang, type Lang } from '../i18n';
+import { BORDER, C, F } from '../theme';
+import { s } from '../styles';
+
+export function Profile({ name, email, league }: { name: string; email?: string; league: League }) {
+  const insets = useSafeAreaInsets();
+  const lang = useLang();
+  return (
+    <ScrollView style={s.screen} contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 120, gap: 16 }}>
+      <Text style={s.h1}>{t('Profil')}</Text>
+      <Brut>
+        <Text style={s.label}>{t('PSEUDO')}</Text>
+        <Text style={[s.h2, { marginTop: 4 }]}>{name}</Text>
+        <Text style={[s.muted, { marginTop: 10 }]}>{email}</Text>
+      </Brut>
+      <Brut bg={C.brandSoft}>
+        <Text style={s.label}>{t('LIGUE')}</Text>
+        <Text style={[s.h3, { marginTop: 4 }]}>{league.name}</Text>
+        <Text style={{ fontFamily: F.num, fontSize: 18, letterSpacing: 3, marginTop: 4 }}>{league.code}</Text>
+      </Brut>
+      {/* Langue de l'app */}
+      <Brut>
+        <Text style={s.label}>{t('LANGUE')}</Text>
+        <View style={[s.row, { gap: 10, marginTop: 10 }]}>
+          {([['fr', '🇫🇷  Français'], ['en', '🇬🇧  English']] as [Lang, string][]).map(([k, label]) => (
+            <Pressable key={k} onPress={() => setLang(k)} accessibilityRole="radio" accessibilityState={{ selected: lang === k }}
+              style={{ flex: 1, height: 46, borderRadius: 12, borderWidth: BORDER, borderColor: C.ink, alignItems: 'center', justifyContent: 'center', backgroundColor: lang === k ? '#FFD84D' : C.card }}>
+              <Text style={{ fontFamily: lang === k ? F.bold : F.semi, fontSize: 15, color: C.ink }}>{label}</Text>
+            </Pressable>
+          ))}
+        </View>
+      </Brut>
+      <View style={{ marginTop: 8 }}>
+        <Button label={t('Se déconnecter')} ghost onPress={() => supabase.auth.signOut()} />
+      </View>
+    </ScrollView>
+  );
+}

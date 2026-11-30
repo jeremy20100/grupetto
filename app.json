@@ -1,0 +1,70 @@
+{
+  "expo": {
+    "name": "Grupetto",
+    "slug": "grupetto",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.jeremy20100.giropronos"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FAF6F0",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.jeremy20100.giropronos",
+      "versionCode": 1
+    },
+    "plugins": [
+      "expo-image",
+      "expo-font"
+    ],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "scheme": "grupetto",
+    "extra": {
+      "supabaseUrl": "https://ddiruuvwwzkdgnddwvho.supabase.co",
+      "supabaseKey": "sb_publishable_fbqom7Ip_cDoiRU9PdwGbw_p07WWy9s",
+      "eas": {
+        "projectId": "5d5f6c71-8790-4552-926c-925dc3ca8205"
+      }
+    },
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FAF6F0"
+    },
+    "owner": "automationprojects",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/5d5f6c71-8790-4552-926c-925dc3ca8205",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "name": "Grupetto",
+      "shortName": "Grupetto",
+      "description": "Les pronos cyclo-cross entre potes",
+      "themeColor": "#FAF6F0",
+      "backgroundColor": "#FAF6F0",
+      "display": "standalone",
+      "orientation": "portrait"
+    },
+    "experiments": {
+      "baseUrl": "/grupetto"
+    }
+  }
+}

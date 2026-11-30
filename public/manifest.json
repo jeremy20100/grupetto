@@ -1,0 +1,17 @@
+{
+  "name": "Grupetto",
+  "short_name": "Grupetto",
+  "description": "Les pronos cyclo-cross entre potes",
+  "start_url": "/grupetto/",
+  "scope": "/grupetto/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6F0",
+  "theme_color": "#FAF6F0",
+  "lang": "fr",
+  "icons": [
+    { "src": "/grupetto/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/grupetto/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/grupetto/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

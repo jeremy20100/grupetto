@@ -1,0 +1,163 @@
+import { useEffect, useRef, useState } from 'react';
+import { locale, t } from '../i18n';
+import { Animated, Image, RefreshControl, ScrollView, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { BikeLoader } from '../components/BikeLoader';
+import { BigCup, IconArrow, IconTap } from '../components/Icons';
+import { Pill, PressCard } from '../components/ui';
+import { raceAccessible, supabase, type Race } from '../lib';
+import { flagUrl } from '../flags';
+import { CheckeredFlag, Mud } from '../components/Mud';
+import { Image as XImage } from 'expo-image';
+import { C, F } from '../theme';
+import { s } from '../styles';
+
+const fmtLong = (iso: string) => new Date(iso).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' });
+
+export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId, ready }: {
+  races: Race[]; name: string; onOpen: (r: Race) => void; loading: boolean; onRefresh: () => void; leagueId: string; userId: string; ready: boolean;
+}) {
+  const insets = useSafeAreaInsets();
+  const [me, setMe] = useState<{ pts: number; rank: number; total: number } | null>(null);
+  useEffect(() => {
+    supabase.rpc('leaderboard', { p_league: leagueId }).then(({ data }) => {
+      const rows = (data as { user_id: string; points: number }[]) ?? [];
+      const i = rows.findIndex((r) => r.user_id === userId);
+      if (i >= 0) setMe({ pts: Number(rows[i].points), rank: i + 1, total: rows.length });
+    });
+  }, [leagueId, userId, loading]);
+  // Logos des séries (table « series ») : chargés une fois
+  const [logos, setLogos] = useState<Record<string, string>>({});
+  const [logosReady, setLogosReady] = useState(false);
+  // Courses sur lesquelles j'ai déjà un prono → carte jaune avec une coupe
+  const [betOn, setBetOn] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    supabase.from('bets').select('race_id').eq('user_id', userId).then(({ data }) => setBetOn(new Set((data ?? []).map((x: any) => x.race_id))));
+  }, [userId, loading]);
+  useEffect(() => {
+    supabase.from('series').select('key,logo_url').then(({ data }) => {
+      setLogos(Object.fromEntries((data ?? []).filter((x: any) => x.logo_url).map((x: any) => [x.key, x.logo_url])));
+      setLogosReady(true);
+    });
+  }, []);
+  // Cyclo-cross : logo de la série si on l'a, sinon drapeau du pays ; route : abréviation
+  const badge = (r: Race) => {
+    if (r.discipline === 'cx' && !logosReady) return null;          // on attend de savoir s'il y a un logo : pas de drapeau qui clignote
+    const logo = r.discipline === 'cx' && r.series_key ? logos[r.series_key] : undefined;
+    const nat = r.country ?? r.location?.match(/\(([A-Z]{3})\)$/)?.[1];
+    const flag = r.discipline === 'cx' ? flagUrl(nat) : null;
+    if (logo) return <XImage source={{ uri: logo }} style={{ width: 36, height: 36 }} contentFit="contain" transition={250} cachePolicy="memory-disk" />;
+    if (flag) return <XImage source={{ uri: flag.replace('/w40/', '/w160/') }} style={{ width: '100%', height: '100%' }} contentFit="cover" transition={250} cachePolicy="memory-disk" />;
+    return <Text style={{ fontFamily: F.title, fontSize: 13, color: C.ink }}>{r.short}</Text>;
+  };
+  const now = new Date();
+  const DAY = 864e5;
+  const startMs = (r: Race) => new Date(r.first_start).getTime();
+  // Fin estimée : 4 h après le départ pour une course d'un jour, ~23 jours pour un Grand Tour
+  const finished = (r: Race) => startMs(r) + (r.kind === 'stage_race' ? 23 * DAY : 4 * 3600e3) < now.getTime();
+  // Liste : courses des 4 prochaines semaines (et celles en cours), puis les terminées des 4 dernières semaines en dernier
+  const upcoming = races.filter((r) => !finished(r) && startMs(r) <= now.getTime() + 28 * DAY).sort((a, b) => startMs(a) - startMs(b));
+  const done = races.filter((r) => finished(r) && startMs(r) >= now.getTime() - 28 * DAY).sort((a, b) => startMs(b) - startMs(a));
+  const list = [...upcoming, ...done];
+  const status = (r: Race) => {
+    if (!raceAccessible(r, now)) return { t: t('Ouvre le {d}', { d: new Date(r.access_from!).toLocaleDateString(locale(), { day: 'numeric', month: 'short' }) }), bg: C.card };
+    if (finished(r)) return { t: t('Terminé'), bg: C.locked };
+    return { t: t('Ouvert'), bg: C.ok };
+  };
+  const [toast, setToast] = useState<string | null>(null);
+  const fade = useRef(new Animated.Value(0)).current;
+  const showToast = (msg: string) => {
+    setToast(msg);
+    fade.stopAnimation();
+    Animated.sequence([
+      Animated.timing(fade, { toValue: 1, duration: 220, useNativeDriver: true }),
+      Animated.delay(1800),
+      Animated.timing(fade, { toValue: 0, duration: 420, useNativeDriver: true }),
+    ]).start(({ finished }) => finished && setToast(null));
+  };
+  if (!ready) return <View style={[s.screen, { paddingBottom: 80 }]}><BikeLoader /></View>;
+  const next = upcoming.find((r) => raceAccessible(r, now));
+
+  return (
+    <View style={s.screen}>
+    <ScrollView style={s.screen} contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 120 }}
+      refreshControl={<RefreshControl refreshing={loading} onRefresh={onRefresh} tintColor={C.ink} />}>
+      <View style={[s.row, { gap: 6 }]}>
+        <Image source={require('../../assets/logo-mark.png')} style={{ width: 44, height: 44 }} resizeMode="contain" />
+        <Text style={[s.h1, { fontSize: 30, flexShrink: 1 }]}>Grupetto</Text>
+      </View>
+      <View style={[s.row, { marginTop: 14, gap: 8, flexWrap: 'wrap' }]}>
+        <Text style={{ fontFamily: F.semi, fontSize: 16, color: C.ink }}>{t('Salut {name}', { name })}</Text>
+        {me && (
+          <View style={[s.row, { gap: 6, backgroundColor: C.card, borderWidth: 2, borderColor: C.ink, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 }]}>
+            <Text style={{ fontFamily: F.num, fontSize: 13, color: C.ink }}>{t('{n} pts', { n: me.pts })}</Text>
+            <Text style={{ fontFamily: F.semi, fontSize: 12, color: C.muted }}>· {t('{r} sur {n}', { r: t(me.rank === 1 ? '{n}er' : '{n}e', { n: me.rank }), n: me.total })}</Text>
+          </View>
+        )}
+      </View>
+
+      {next && (
+        <PressCard onPress={() => onOpen(next)} bg={next.accent_soft} style={{ marginTop: 22 }}>
+          {next.discipline === 'cx' && <Mud />}
+          {/* Drapeau à damier (ligne de départ) planté en haut à droite du cadre */}
+          <View pointerEvents="none" style={{ position: 'absolute', top: -18, right: -12, transform: [{ rotate: '12deg' }] }}>
+            <CheckeredFlag />
+          </View>
+          <Text style={s.label}>{t('PROCHAINE COURSE')}</Text>
+          <Text style={[s.h2, { fontSize: 22, marginTop: 8, paddingRight: 34 }]}>{next.name}</Text>
+          <Text style={[s.muted, { color: '#444', marginTop: 2 }]}>{fmtLong(next.first_start)}{next.location ? ` · ${next.location}` : ''}</Text>
+          <View style={[s.row, { justifyContent: 'space-between', marginTop: 14, backgroundColor: '#FFD84D', borderWidth: 2, borderColor: C.ink, borderRadius: 12, paddingHorizontal: 14, height: 48 }]}>
+            <Text style={{ fontFamily: F.bold, fontSize: 15, color: C.ink }}>{t('Voir et pronostiquer')}</Text>
+            <IconTap size={26} />
+          </View>
+        </PressCard>
+      )}
+
+      <Text style={[s.h2, { marginTop: 26, marginBottom: 12 }]}>{t('Les autres courses à pronostiquer')}</Text>
+      <View style={{ gap: 12 }}>
+        {list.filter((r) => r.id !== next?.id).map((r) => {
+          const st = status(r); const locked = !raceAccessible(r, now);
+          const content = (
+            <View style={[s.row, { gap: 14 }]}>
+              <View style={{ width: 50, height: 50, borderRadius: 25, borderWidth: 2, borderColor: C.ink, backgroundColor: r.discipline === 'cx' ? (r.series_key && logos[r.series_key] ? C.card : C.brandSoft) : r.accent, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                {badge(r)}
+              </View>
+              <View style={{ flex: 1, flexShrink: 1 }}>
+                <Text style={s.h3}>{r.name}</Text>
+                <Text style={[s.muted, { color: '#555' }]}>{fmtLong(r.first_start)}{r.series ? ` · ${r.series}` : ''}</Text>
+                {finished(r) && !!r.results_top?.length && (
+                  <Text style={{ fontFamily: F.semi, fontSize: 13, color: C.ink, marginTop: 3 }} numberOfLines={1}>
+                    1. {r.results_top[0].name}{r.results_top[1] ? `  ·  2. ${r.results_top[1].name}` : ''}{r.results_top[2] ? `  ·  3. ${r.results_top[2].name}` : ''}
+                  </Text>
+                )}
+              </View>
+              <Pill label={st.t} bg={st.bg} />
+            </View>
+          );
+          return (
+            <View key={r.id} style={{ marginTop: betOn.has(r.id) && !finished(r) ? 12 : 0 }}>
+            {betOn.has(r.id) && !finished(r) && (
+              <View pointerEvents="none" style={{ position: 'absolute', top: -26, right: -8, transform: [{ rotate: '18deg' }] }}>
+                <BigCup size={52} />
+              </View>
+            )}
+            <PressCard bg={finished(r) ? '#DCEBFA' : betOn.has(r.id) ? '#FFF3C4' : r.accent_soft} onPress={() => locked
+              ? showToast(t('Patience, patience… Jusqu\'au {d}', { d: new Date(r.access_from!).toLocaleDateString(locale(), { day: 'numeric', month: 'long' }) }))
+              : onOpen(r)}>{content}</PressCard>
+            </View>
+          );
+        })}
+        {!list.length && <Text style={[s.muted, { textAlign: 'center', marginTop: 8 }]}>{t('Aucune course dans les 4 prochaines semaines.')}</Text>}
+      </View>
+    </ScrollView>
+    {toast && (
+      <Animated.View pointerEvents="none" style={{ position: 'absolute', left: 20, right: 20, bottom: insets.bottom + 96, opacity: fade,
+        transform: [{ translateY: fade.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] }}>
+        <View style={{ backgroundColor: C.ink, borderRadius: 14, paddingVertical: 14, paddingHorizontal: 16, borderWidth: 2, borderColor: C.ink }}>
+          <Text style={{ color: '#fff', fontFamily: F.bold, fontSize: 15, textAlign: 'center' }}>{toast}</Text>
+        </View>
+      </Animated.View>
+    )}
+    </View>
+  );
+}
