@@ -16,6 +16,7 @@ export const EN: Record<string, string> = {
   'Ton pseudo': 'Your nickname', 'Rejoindre': 'Join', 'Rejoindre la ligue': 'Join the league', 'Ou créer': 'Or create',
   'Nom de la ligue': 'League name', 'Créer la ligue': 'Create the league', 'Code inconnu': 'Unknown code',
   // Installation (site)
+  "Installer l'app sur ton téléphone": 'Install the app on your phone', "Partager ⬆︎ puis « Sur l'écran d'accueil »": 'Share ⬆︎ then "Add to Home Screen"', "Menu ⋮ puis « Ajouter à l'écran d'accueil »": 'Menu ⋮ then "Add to Home screen"',
   'Installe Grupetto sur ton téléphone': 'Install Grupetto on your phone', "Un bouton sur l'écran d'accueil, en plein écran.": 'A home screen button, full screen.',
   'Installer': 'Install', 'Comment ?': 'How?', 'Plus tard': 'Later', 'Compris': 'Got it', 'Le bouton « app » sur ton téléphone': 'The "app" button on your phone',
   'Android, avec Chrome': 'Android, with Chrome', 'iPhone, avec Safari': 'iPhone, with Safari',
