@@ -9,7 +9,6 @@ import { MemberBets } from './MemberBets';
 import { Brut, Button, PressCard } from '../components/ui';
 import { supabase, type League } from '../lib';
 import { ScoringExplainer } from '../components/Scoring';
-import { MudAll } from '../components/Mud';
 import { BORDER, C, F } from '../theme';
 import { s } from '../styles';
 
@@ -115,17 +114,6 @@ export function LeagueScreen({ league, userId, onRenamed }: { league: League; us
           </View>
         </View>
       </PressCard>
-      {/* Encart cyclo-cross, éclaboussé de boue */}
-      <Brut style={{ marginTop: 18 }} bg="#E6F4D6" inner={{ paddingVertical: 22, paddingHorizontal: 20 }}>
-        <MudAll />
-        <Text style={s.label}>{t('BARÈME CYCLO-CROSS')}</Text>
-        <View style={[s.row, { alignItems: 'flex-end', gap: 8, marginTop: 6 }]}>
-          <Text style={{ fontFamily: F.title, fontSize: 40, lineHeight: 44, color: C.ink }}>20</Text>
-          <Text style={{ fontFamily: F.title, fontSize: 18, color: C.ink, marginBottom: 6 }}>pts</Text>
-        </View>
-        <Text style={[s.txt, { marginTop: 4, lineHeight: 21 }]}>{t('Trouve le vainqueur de la course élite hommes. Un prono par course, rien si tu te plantes.')}</Text>
-        <Text style={[s.txt, { marginTop: 8, lineHeight: 21, fontFamily: F.semi }]}>{t('Bonus rareté : jusqu\'à 40 pts si tu es presque seul de la ligue à l\'avoir choisi.')}</Text>
-      </Brut>
       <ScoringExplainer />
       <MemberBets member={openMember} me={openMember?.user_id === userId} onClose={() => setOpenMember(null)} leagueId={league.id} />
       <Modal visible={renaming} transparent animationType="fade" onRequestClose={() => setRenaming(false)} statusBarTranslucent>

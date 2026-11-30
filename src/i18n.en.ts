@@ -89,7 +89,7 @@ export const EN: Record<string, string> = {
   // Barème expliqué
   'Comment marquer des points': 'How to score points', 'Un prono par course': 'One pick per race', 'Choisis le vainqueur de la course élite hommes avant le départ.': 'Pick the winner of the elite men race before the start.',
   'Il gagne : 20 pts': 'He wins: 20 pts', 'Raté : 0 pt. Seul le vainqueur compte.': 'Wrong: 0 pts. Only the winner counts.',
-  "Bonus rareté : jusqu'à ×2": 'Rarity bonus: up to ×2', 'Moins ta ligue a choisi le même coureur que toi, plus tu gagnes.': 'The fewer people in your league picked the same rider, the more you score.',
+  'Bonus rareté : presque ×2': 'Rarity bonus: almost ×2', 'Moins ta ligue a choisi le même coureur que toi, plus tu gagnes. Seul sur ton coureur : 36 pts dans une ligue de 5, 38 dans une ligue de 10.': 'The fewer people in your league picked the same rider, the more you score. Alone on your rider: 36 pts in a league of 5, 38 in a league of 10.', 'Moins ta ligue a choisi le même coureur que toi, plus tu gagnes.': 'The fewer people in your league picked the same rider, the more you score.',
   "20 pts × (2 − part de la ligue qui l'a choisi)": '20 pts × (2 − share of the league who picked him)', 'EXEMPLE · LIGUE DE 5, TON COUREUR GAGNE': 'EXAMPLE · LEAGUE OF 5, YOUR RIDER WINS',
   'Le favori': 'The favourite', "L'outsider": 'The outsider', 'choisi par 4 joueurs sur 5': 'picked by 4 players out of 5', 'tu es le seul sur 5': 'only you out of 5',
   "Oser l'outsider rapporte 12 pts de plus.": 'Backing the outsider earns you 12 more points.',

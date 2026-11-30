@@ -41,7 +41,7 @@ export function ScoringExplainer() {
       <Text style={s.h3}>{t('Comment marquer des points')}</Text>
       {step(1, t('Un prono par course'), t('Choisis le vainqueur de la course élite hommes avant le départ.'))}
       {step(2, t('Il gagne : 20 pts'), t('Raté : 0 pt. Seul le vainqueur compte.'))}
-      {step(3, t('Bonus rareté : jusqu\'à ×2'), t('Moins ta ligue a choisi le même coureur que toi, plus tu gagnes.'))}
+      {step(3, t('Bonus rareté : presque ×2'), t('Moins ta ligue a choisi le même coureur que toi, plus tu gagnes. Seul sur ton coureur : 36 pts dans une ligue de 5, 38 dans une ligue de 10.'))}
 
       <View style={{ alignSelf: 'flex-start', backgroundColor: C.ink, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 }}>
         <Text style={{ fontFamily: F.num, fontSize: 13, color: '#fff' }}>{t('20 pts × (2 − part de la ligue qui l\'a choisi)')}</Text>
