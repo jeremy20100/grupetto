@@ -11,7 +11,7 @@ export function Confirm({ visible, title, message, confirmLabel = t('Confirmer')
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel} statusBarTranslucent>
       <Pressable onPress={onCancel} style={{ flex: 1, backgroundColor: 'rgba(17,17,17,0.45)', justifyContent: 'center', padding: 28 }}>
-        <Pressable onPress={() => {}}>
+        <Pressable onPress={() => {}} style={{ width: '100%', maxWidth: 440, alignSelf: 'center' }}>
           <View style={{ marginRight: SHADOW, marginBottom: SHADOW }}>
             <View style={{ position: 'absolute', top: SHADOW, left: SHADOW, right: -SHADOW, bottom: -SHADOW, backgroundColor: C.ink, borderRadius: 20 }} />
             <View style={{ backgroundColor: C.bg, borderRadius: 20, borderWidth: BORDER, borderColor: C.ink, padding: 20 }}>

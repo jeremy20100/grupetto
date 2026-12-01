@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { locale, t } from '../i18n';
+import { CONTENT_MAX } from '../layout';
 import { FlatList, Linking, Modal, Pressable, Text, TextInput, View } from 'react-native';
 import { Image } from 'expo-image';
 import { flagUrl, teamCode } from '../flags';
@@ -70,6 +71,8 @@ export function Picker(p: Props) {
   return (
     <Modal visible={p.visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={p.onClose}>
       <View style={[s.screen, { paddingTop: 18 }]}>
+      {/* sur ordi : même colonne centrée que les autres écrans */}
+      <View style={{ flex: 1, width: '100%', maxWidth: CONTENT_MAX, alignSelf: 'center' }}>
         <View style={{ paddingHorizontal: 20 }}>
           <View style={[s.row, { justifyContent: 'space-between', alignItems: 'flex-start' }]}>
             <View style={{ flex: 1, flexShrink: 1, paddingRight: 12 }}>
@@ -192,6 +195,7 @@ export function Picker(p: Props) {
             </Text>
           )}
         </View>
+      </View>
       </View>
     </Modal>
   );

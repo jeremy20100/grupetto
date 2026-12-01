@@ -173,7 +173,7 @@ export function LeagueScreen({ league, userId, name, leagues, onSwitch, onJoined
       <MemberBets member={openMember} me={openMember?.user_id === userId} onClose={() => setOpenMember(null)} leagueId={league.id} />
       <Modal visible={renaming} transparent animationType="fade" onRequestClose={() => setRenaming(false)} statusBarTranslucent>
         <Pressable onPress={() => setRenaming(false)} style={{ flex: 1, backgroundColor: 'rgba(17,17,17,0.45)', justifyContent: 'center', padding: 28 }}>
-          <Pressable onPress={() => {}}>
+          <Pressable onPress={() => {}} style={{ width: '100%', maxWidth: 440, alignSelf: 'center' }}>
             <Brut bg={C.bg} radius={20} inner={{ padding: 20 }}>
               <Text style={{ fontFamily: F.title, fontSize: 20, color: C.ink }}>{t('Renommer la ligue')}</Text>
               <TextInput value={newName} onChangeText={setNewName} maxLength={40} autoFocus
