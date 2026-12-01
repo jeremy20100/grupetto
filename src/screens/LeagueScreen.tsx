@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { CENTER } from '../layout';
 import { t } from '../i18n';
+import { inviteUrl } from '../invite';
+import { Leagues } from './Leagues';
 import { Modal, Pressable, RefreshControl, ScrollView, Share, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BikeLoader } from '../components/BikeLoader';
@@ -14,7 +16,11 @@ import { s } from '../styles';
 
 type Row = { user_id: string; display_name: string; points: number; good_picks: number };
 
-export function LeagueScreen({ league, userId, onRenamed }: { league: League; userId: string; onRenamed: (name: string) => void }) {
+export function LeagueScreen({ league, userId, name, leagues, onSwitch, onJoined, onRenamed }: {
+  league: League; userId: string; name: string; leagues: { league: League; name: string }[];
+  onSwitch: (id: string) => void; onJoined: (l: League, n: string) => void; onRenamed: (name: string) => void;
+}) {
+  const [adding, setAdding] = useState(false);
   const insets = useSafeAreaInsets();
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(false);
@@ -28,10 +34,31 @@ export function LeagueScreen({ league, userId, onRenamed }: { league: League; us
     if (error) { setRenameErr(error.message.includes('rename_league') ? t('Fonction absente : lance le patch 14 dans Supabase.') : error.message); return; }
     onRenamed(String(data)); setRenaming(false); setRenameErr(null);
   };
+  // Progression depuis la dernière course terminée : classement actuel vs classement sans cette course
+  const [moves, setMoves] = useState<Record<string, number>>({});
+  const shown = useRef<string | null>(null);   // ligue déjà affichée : changer de ligue remontre le vélo
   const load = useCallback(async () => {
+    if (shown.current !== league.id) { setLoaded(false); setMoves({}); shown.current = league.id; }
     setLoading(true);
     const { data } = await supabase.rpc('leaderboard', { p_league: league.id });
-    setRows((data as Row[]) ?? []); setLoading(false); setLoaded(true);
+    const list = (data as Row[]) ?? [];
+    setRows(list); setLoading(false); setLoaded(true);
+    const { data: pts } = await supabase.rpc('league_bet_points', { p_league: league.id });
+    const scored = ((pts as { user_id: string; race_id: string; points: number; place: number | null }[]) ?? []).filter((p) => p.place != null);
+    const raceIds = [...new Set(scored.map((p) => p.race_id))];
+    if (!raceIds.length) return setMoves({});
+    const { data: rs } = await supabase.from('races').select('id, first_start').in('id', raceIds);
+    const last = ((rs as { id: string; first_start: string }[]) ?? []).sort((a, b) => (a.first_start < b.first_start ? 1 : -1))[0]?.id;
+    if (!last) return setMoves({});
+    const before: Record<string, number> = {};
+    list.forEach((r) => { before[r.user_id] = r.points; });
+    scored.filter((p) => p.race_id === last).forEach((p) => { before[p.user_id] = (before[p.user_id] ?? 0) - p.points; });
+    const rankOf = (score: Record<string, number>) => {
+      const order = [...list].sort((a, b) => score[b.user_id] - score[a.user_id] || a.display_name.localeCompare(b.display_name));
+      return Object.fromEntries(order.map((r, i) => [r.user_id, i + 1]));
+    };
+    const prev = rankOf(before);
+    setMoves(Object.fromEntries(list.map((r, i) => [r.user_id, prev[r.user_id] - (i + 1)])));
   }, [league.id]);
   useEffect(() => { load(); }, [load]);
 
@@ -45,6 +72,27 @@ export function LeagueScreen({ league, userId, onRenamed }: { league: League; us
   return (
     <ScrollView style={s.screen} contentContainerStyle={[CENTER, { paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 120 }]}
       refreshControl={<RefreshControl refreshing={loading} onRefresh={load} tintColor={C.ink} />}>
+      {/* tes ligues : on passe de l'une à l'autre, ou on en ajoute une */}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 14, marginHorizontal: -20 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 20 }}>
+        {leagues.map((m) => {
+          const on = m.league.id === league.id;
+          return (
+            <Pressable key={m.league.id} onPress={() => onSwitch(m.league.id)} accessibilityRole="tab" accessibilityState={{ selected: on }}
+              style={{ height: 36, paddingHorizontal: 14, borderRadius: 999, borderWidth: BORDER, borderColor: C.ink, backgroundColor: on ? '#DCEBFA' : C.card, justifyContent: 'center' }}>
+              <Text style={{ fontFamily: on ? F.bold : F.semi, fontSize: 13, color: C.ink }} numberOfLines={1}>{m.league.name}</Text>
+            </Pressable>
+          );
+        })}
+        <Pressable onPress={() => setAdding(true)} accessibilityRole="button"
+          style={{ height: 36, paddingHorizontal: 14, borderRadius: 999, borderWidth: BORDER, borderColor: C.ink, borderStyle: 'dashed', backgroundColor: 'transparent', justifyContent: 'center' }}>
+          <Text style={{ fontFamily: F.bold, fontSize: 13, color: C.ink }}>{t('+ Ligue')}</Text>
+        </Pressable>
+      </ScrollView>
+      <Modal visible={adding} animationType="slide" onRequestClose={() => setAdding(false)}>
+        <View style={{ flex: 1, backgroundColor: C.bg, paddingTop: insets.top }}>
+          <Leagues initialName={name} onCancel={() => setAdding(false)} onDone={(l, n) => { setAdding(false); onJoined(l, n); }} />
+        </View>
+      </Modal>
       <Text style={s.label}>{t('CLASSEMENT GÉNÉRAL · TOUTES COURSES')}</Text>
       <Pressable disabled={league.owner !== userId} onPress={() => { setNewName(league.name); setRenaming(true); }} style={[s.row, { gap: 10, marginTop: 2, alignSelf: 'flex-start' }]} accessibilityLabel="Renommer la ligue">
         <Text style={[s.h1, { flexShrink: 1 }]}>{league.name}</Text>
@@ -82,7 +130,14 @@ export function LeagueScreen({ league, userId, onRenamed }: { league: League; us
           const me = r.user_id === userId;
           const inner = (
             <View style={[s.row, { gap: 12 }]}>
-              <Text style={{ fontFamily: F.num, fontSize: 16, width: 22 }}>{i + 1}</Text>
+              <View style={{ width: 30, alignItems: 'center' }}>
+                <Text style={{ fontFamily: F.num, fontSize: 16 }}>{i + 1}</Text>
+                {!!moves[r.user_id] && (
+                  <Text style={{ fontFamily: F.bold, fontSize: 11, color: moves[r.user_id] > 0 ? '#1E8A4C' : '#C8372D' }}>
+                    {moves[r.user_id] > 0 ? `▲${moves[r.user_id]}` : `▼${-moves[r.user_id]}`}
+                  </Text>
+                )}
+              </View>
               <View style={{ width: 36, height: 36, borderRadius: 18, borderWidth: BORDER, borderColor: C.ink, backgroundColor: me ? NEUTRAL : C.card, alignItems: 'center', justifyContent: 'center' }}>
                 <Text style={{ fontFamily: F.bold }}>{r.display_name[0]?.toUpperCase()}</Text>
               </View>
@@ -103,7 +158,7 @@ export function LeagueScreen({ league, userId, onRenamed }: { league: League; us
         })}
       </View>
 
-      <PressCard style={{ marginTop: 18 }} onPress={() => Share.share({ message: t('Rejoins ma ligue « {l} » sur Grupetto avec le code {c}', { l: league.name, c: league.code }) })}>
+      <PressCard style={{ marginTop: 18 }} onPress={() => Share.share({ message: t('Rejoins ma ligue « {l} » sur Grupetto : {u}', { l: league.name, u: inviteUrl(league.code) }) })}>
         <View style={[s.row, { justifyContent: 'space-between', gap: 10 }]}>
           <View style={{ flexShrink: 1 }}>
             <Text style={s.muted}>{t('Code d\'invitation')}</Text>

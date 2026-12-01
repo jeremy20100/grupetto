@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LangToggle } from '../components/LangToggle';
 import { t } from '../i18n';
 import { useLayout } from '../layout';
+import { getPendingLeague } from '../invite';
 import { BORDER, C, F } from '../theme';
 
 // Landing des non-inscrits : présente le principe, puis mène à la connexion.
@@ -43,6 +44,12 @@ export function Landing({ onLogin, onSignup }: { onLogin: () => void; onSignup: 
         <Hills />
         <View style={[wrap, { paddingTop: 40, paddingBottom: wide ? 110 : 90, flexDirection: wide ? 'row' : 'column', alignItems: 'center', gap: 36 }]}>
           <View style={{ flex: wide ? 1 : undefined, gap: 16, alignItems: 'flex-start', alignSelf: 'stretch', justifyContent: 'center' }}>
+            {getPendingLeague() && (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 10, borderWidth: BORDER, borderColor: C.ink, backgroundColor: '#FFFFFF' }}>
+                <Check />
+                <Text style={{ fontFamily: F.bold, fontSize: 13, color: C.ink }}>{t('Tu es invité dans une ligue de potes')}</Text>
+              </View>
+            )}
             <Text style={{ fontFamily: F.title, fontSize: wide ? 68 : 40, lineHeight: wide ? 68 : 42, letterSpacing: -1.2, color: C.ink }}>{t('Les pronos cyclo-cross entre potes')}</Text>
             <Text style={{ fontFamily: F.semi, fontSize: 17, lineHeight: 25, color: '#1F2A17', maxWidth: 460 }}>{t('Crée ta ligue, pronostique chaque cross, chambre tes potes au classement.')}</Text>
             <Cta label={t('Je prends le départ')} onPress={onSignup} icon={<Flame />} />

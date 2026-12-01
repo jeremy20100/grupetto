@@ -45,6 +45,11 @@ export const EN: Record<string, string> = {
   "Les résultats de l'an dernier": "Last year's results", 'Les 5 derniers vainqueurs': 'The last 5 winners', 'Le parcours en vidéo': 'The course on video',
   'Installe Grupetto sur ton téléphone en 30 secondes': 'Install Grupetto on your phone in 30 seconds',
   '2e': '2nd', '4e': '4th', '5e': '5th', '6e': '6th', '8e': '8th', '9e': '9th', '10e': '10th',
+  'Tu as été invité : le code de la ligue est déjà rempli, choisis juste ton pseudo.': "You've been invited: the league code is already filled in, just pick a nickname.",
+  'Rejoins ma ligue « {l} » sur Grupetto : {u}': 'Join my league "{l}" on Grupetto: {u}', 'Tu es invité dans une ligue de potes': "You've been invited to a friends' league",
+  'Rejoindre une nouvelle ligue ?': 'Join a new league?', 'Tu as été invité dans une ligue de potes. Tu gardes tes autres ligues et tes pronos.': "You've been invited to a friends' league. You keep your other leagues and your picks.",
+  'Une ligue de plus': 'One more league', '+ Ligue': '+ League',
+  'PSEUDO (OBLIGATOIRE)': 'NICKNAME (REQUIRED)', 'Choisis ton pseudo (2 caractères minimum) pour rejoindre ou créer une ligue.': 'Pick a nickname (at least 2 characters) to join or create a league.',
   // Accueil
   'Ouvre le {d}': 'Opens {d}', 'Terminé': 'Finished', 'Ouvert': 'Open', 'Salut {name}': 'Hi {name}', '{n} pts': '{n} pts',
   '{r} sur {n}': '{r} of {n}', '{n}er': '{n}st', '{n}e': '{n}th', 'PROCHAINE COURSE': 'NEXT RACE', 'Voir et pronostiquer': 'View and pick', 'Pronostiquer': 'Make my pick', 'Prono': 'Pick',

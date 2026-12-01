@@ -3,7 +3,7 @@ import { loadLang, t, useLang } from './src/i18n';
 import { SIDEBAR, useLayout } from './src/layout';
 import { InstallHint } from './src/components/InstallHint';
 import { useCallback, useEffect, useState, type ReactElement } from 'react';
-import { ActivityIndicator, Alert, Image, Pressable, Text, View } from 'react-native';
+import { Alert, Image, Pressable, Text, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFonts } from 'expo-font';
 import { ArchivoBlack_400Regular } from '@expo-google-fonts/archivo-black';
@@ -15,6 +15,10 @@ import { BORDER, C, F } from './src/theme';
 import { IconBike, IconCheckBox, IconTrophy, IconUser } from './src/components/Icons';
 import { Login } from './src/screens/Login';
 import { Landing } from './src/screens/Landing';
+import { clearPendingLeague, getPendingLeague } from './src/invite';   // lit ?ligue=CODE dès l'ouverture
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Confirm } from './src/components/Confirm';
+const LEAGUE_KEY = 'grupetto.league';
 import { BikeLoader } from './src/components/BikeLoader';
 import { Leagues } from './src/screens/Leagues';
 import { Home } from './src/screens/Home';
@@ -25,7 +29,29 @@ import { Profile } from './src/screens/Profile';
 
 type Tab = 'courses' | 'pronos' | 'ligue' | 'profil';
 
-function Shell({ session, league, name, onLeague }: { session: Session; league: League; name: string; onLeague: (l: League) => void }) {
+function Shell({ session, league, name, onLeague, leagues, onSwitch, onJoined }: {
+  session: Session; league: League; name: string; onLeague: (l: League) => void;
+  leagues: { league: League; name: string }[]; onSwitch: (id: string) => void; onJoined: (l: League, n: string) => void;
+}) {
+  // ouvert depuis un lien d'invitation alors qu'on est déjà inscrit : on propose de rejoindre cette ligue en plus
+  const [invite, setInvite] = useState<string | null>(() => {
+    const c = getPendingLeague();
+    if (c && leagues.some((m) => m.league.code === c)) { clearPendingLeague(); return null; }
+    return c;
+  });
+  const [inviteErr, setInviteErr] = useState<string | null>(null);
+  const acceptInvite = async () => {
+    if (!invite) return;
+    const { data: id, error } = await supabase.rpc('join_league', { p_code: invite, p_name: name });
+    if (error) return setInviteErr(error.message.includes('inconnu') ? t('Code inconnu') : error.message);
+    const { data } = await supabase.from('leagues').select('*').eq('id', id).single();
+    clearPendingLeague(); setInvite(null);
+    if (data) onJoined(data as League, name);
+  };
+  const inviteModal = (
+    <Confirm visible={!!invite} title={t('Rejoindre une nouvelle ligue ?')} message={inviteErr ?? t('Tu as été invité dans une ligue de potes. Tu gardes tes autres ligues et tes pronos.')}
+      confirmLabel={t('Rejoindre')} onConfirm={acceptInvite} onCancel={() => { clearPendingLeague(); setInvite(null); }} />
+  );
   const insets = useSafeAreaInsets();
   const [tab, setTab] = useState<Tab>('courses');
   const [races, setRaces] = useState<Race[]>([]);
@@ -54,7 +80,7 @@ function Shell({ session, league, name, onLeague }: { session: Session; league: 
         ? <RaceScreen race={race} leagueId={league.id} userId={session.user.id} onBack={() => setRace(null)} />
         : <Home races={races} name={name} onOpen={setRace} loading={loading} onRefresh={loadRaces} leagueId={league.id} userId={session.user.id} ready={ready} />)}
       {tab === 'pronos' && <MyBets races={races} userId={session.user.id} leagueId={league.id} />}
-      {tab === 'ligue' && <LeagueScreen league={league} userId={session.user.id} onRenamed={(n) => onLeague({ ...league, name: n })} />}
+      {tab === 'ligue' && <LeagueScreen league={league} userId={session.user.id} name={name} leagues={leagues} onSwitch={onSwitch} onJoined={onJoined} onRenamed={(n) => onLeague({ ...league, name: n })} />}
       {tab === 'profil' && <Profile name={name} email={session.user.email} league={league} />}
     </>
   );
@@ -94,6 +120,7 @@ function Shell({ session, league, name, onLeague }: { session: Session; league: 
         </View>
       </View>
       <View style={{ flex: 1 }}>{screen}</View>
+      {inviteModal}
     </View>
   );
 
@@ -102,6 +129,7 @@ function Shell({ session, league, name, onLeague }: { session: Session; league: 
       {/* barre « installer l'app » en haut de tous les écrans (navigateur du téléphone, fermable) */}
       <InstallHint bar style={{ paddingTop: insets.top + 8 }} />
       <View style={{ flex: 1 }}>{screen}</View>
+      {inviteModal}
 
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', justifyContent: 'space-around', backgroundColor: C.card, borderTopWidth: BORDER, borderTopColor: C.ink, paddingTop: 8, paddingBottom: insets.bottom + 6 }}>
         {tabs.map(([k, label, Icon]) => {
@@ -124,7 +152,12 @@ function Shell({ session, league, name, onLeague }: { session: Session; league: 
 export default function App() {
   const [fontsLoaded] = useFonts({ ArchivoBlack_400Regular, Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold, SpaceGrotesk_700Bold });
   const [session, setSession] = useState<Session | null | undefined>(undefined);
-  const [member, setMember] = useState<{ league: League; name: string } | null | undefined>(undefined);
+  // Un joueur peut être dans plusieurs ligues : la ligue affichée est mémorisée sur l'appareil
+  type Membership = { league: League; name: string };
+  const [member, setMember] = useState<{ league: League; name: string; all: Membership[] } | null | undefined>(undefined);
+  const pick = (all: Membership[], id?: string | null) => { const cur = all.find((m) => m.league.id === id) ?? all[0]; return { ...cur, all }; };
+  const switchLeague = (id: string) => { setMember((m) => (m ? pick(m.all, id) : m)); AsyncStorage.setItem(LEAGUE_KEY, id).catch(() => {}); };
+  const addLeague = (l: League, n: string) => { setMember((m) => pick([...(m?.all ?? []).filter((x) => x.league.id !== l.id), { league: l, name: n }], l.id)); AsyncStorage.setItem(LEAGUE_KEY, l.id).catch(() => {}); };
   const lang = useLang();
   const { wide } = useLayout();
   const [langLoaded, setLangLoaded] = useState(false);
@@ -143,19 +176,23 @@ export default function App() {
 
   useEffect(() => {
     if (!session) { setMember(session === null ? null : undefined); return; }
-    supabase.from('league_members').select('display_name, leagues(id,name,code,owner)').eq('user_id', session.user.id).limit(1)
-      .then(({ data }) => {
-        const m = data?.[0] as any;
-        setMember(m?.leagues ? { league: m.leagues as League, name: m.display_name } : null);
+    supabase.from('league_members').select('display_name, leagues(id,name,code,owner)').eq('user_id', session.user.id)
+      .then(async ({ data }) => {
+        const rows = data as any[] | null;
+        const all: Membership[] = (rows ?? []).filter((m) => m.leagues).map((m) => ({ league: m.leagues as League, name: m.display_name }));
+        if (!all.length) return setMember(null);
+        const saved = await AsyncStorage.getItem(LEAGUE_KEY).catch(() => null);
+        setMember(pick(all, saved));
       });
   }, [session]);
 
   let body;
   if (!fontsLoaded || !langLoaded || session === undefined || (session && member === undefined)) {
-    body = <View style={{ flex: 1, backgroundColor: C.bg }}>{fontsLoaded ? <BikeLoader /> : <View style={{ flex: 1, justifyContent: 'center' }}><ActivityIndicator color={C.ink} /></View>}</View>;
+    body = <View style={{ flex: 1, backgroundColor: C.bg }}><BikeLoader /></View>;
   } else if (!session) body = showLogin ? <Login onBack={() => setShowLogin(false)} /> : <Landing onLogin={() => setShowLogin(true)} onSignup={() => setShowLogin(true)} />;
-  else if (!member) body = <Leagues onDone={(l, n) => setMember({ league: l, name: n })} />;
-  else body = <Shell session={session} league={member.league} name={member.name || t('toi')} onLeague={(l) => setMember({ ...member, league: l })} />;
+  else if (!member) body = <Leagues onDone={addLeague} />;
+  else body = <Shell session={session} league={member.league} name={member.name || t('toi')} leagues={member.all} onSwitch={switchLeague} onJoined={addLeague}
+    onLeague={(l) => setMember({ ...member, league: l, all: member.all.map((x) => (x.league.id === l.id ? { ...x, league: l } : x)) })} />;
 
   return (
     <SafeAreaProvider>

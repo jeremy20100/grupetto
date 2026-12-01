@@ -35,7 +35,8 @@
       "supabaseKey": "sb_publishable_fbqom7Ip_cDoiRU9PdwGbw_p07WWy9s",
       "eas": {
         "projectId": "5d5f6c71-8790-4552-926c-925dc3ca8205"
-      }
+      },
+      "goatcounter": "jeremycopywrite"
     },
     "splash": {
       "image": "./assets/splash-icon.png",
