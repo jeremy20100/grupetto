@@ -1,0 +1,35 @@
+# Prépare les visuels Instagram (veille de course + résultats) ; n8n (workflow 17) les publie.
+name: Instagram
+on:
+  schedule:
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Forcer un visuel (ex. namur-2026:avant)'
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: insta
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: insta
+          path: out
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python scripts/insta/run.py out ${{ inputs.force && format('--force {0}', inputs.force) || '' }}
+      - name: Publier les visuels
+        run: |
+          cd out
+          git config user.name "grupetto-bot"
+          git config user.email "grupetto-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Visuels Instagram" && git push)
