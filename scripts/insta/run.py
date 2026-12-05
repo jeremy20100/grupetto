@@ -1,4 +1,4 @@
-"""Posts Instagram automatiques : un visuel la veille de chaque cyclo-cross (dès 18h30) et un visuel résultats dès qu'ils tombent.
+"""Posts Instagram automatiques : un visuel la veille de chaque cyclo-cross (dès 18h30), un Reel le matin de la course (dès 9h) et un visuel résultats dès qu'ils tombent.
 Lancé par .github/workflows/insta.yml. Écrit les images et queue.json dans OUT ; n8n (workflow 17) publie ce qui est nouveau.
 Usage : python run.py OUT [--force race_id:avant|resultats]
 """
@@ -12,7 +12,7 @@ KEY = 'sb_publishable_fbqom7Ip_cDoiRU9PdwGbw_p07WWy9s'
 RAW = 'https://raw.githubusercontent.com/jeremy20100/grupetto/insta/'
 PARIS = ZoneInfo('Europe/Paris')
 SKIP = {'ruddervoorde-2026:avant'}  # déjà publié à la main
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 AB, IB, IS = (os.path.join(HERE, 'fonts', n) for n in ('ArchivoBlack_400Regular.ttf', 'Inter_700Bold.ttf', 'Inter_600SemiBold.ttf'))
 f = lambda p, s: ImageFont.truetype(p, s)
 INK, Y, W, H = '#111111', '#FFD84D', 1080, 1350
@@ -241,6 +241,21 @@ def main():
         if (force == k) or (k not in have and k not in SKIP and not r.get('results_top') and open_at <= now < r['dt'] - timedelta(minutes=30)):
             fn = f"{r['id']}-avant.jpg"; img_avant(r, form, photos, os.path.join(out, fn))
             new.append({'key': k, 'image_url': RAW + fn + '?v=' + now.strftime('%Y%m%d%H%M'), 'caption': caption_avant(r, form), 'created': now.isoformat()})
+        k = r['id'] + ':reel'
+        day_open = datetime.combine(loc_day, datetime.min.time(), PARIS).replace(hour=9)
+        names = [n for n, _ in form][:2]
+        for p_ in (r.get('past_winners') or []):
+            if len(names) < 2 and p_['name'] not in names: names.append(p_['name'])
+        if len(names) == 2 and ((force == k) or (k not in have and not r.get('results_top') and day_open <= now < r['dt'] - timedelta(minutes=30))):
+            import reel
+            loc = (r.get('location') or '').split(' (')[0]
+            st = r['dt'].astimezone(PARIS); hh = f"{st.hour}h{st.minute:02d}"
+            a, b = last_name(names[0]), last_name(names[1])
+            fn = f"{r['id']}-reel.mp4"; reel.make_reel(f"Aujourd'hui · {loc}", a, b, f"Départ {hh}", os.path.join(out, fn))
+            cap = '\n'.join([f"{a} ou {b} ? 🏁", '', f"{r.get('series') or r['name']} à {loc}, départ {hh}.", 'Ton vainqueur en commentaire 👇 et ton prono dans l’app, lien en bio.', '',
+                             'Envoie ça au pote qui croit tout savoir sur le cross 😏', '',
+                             ' '.join(t for t in ['#cyclocross', '#veldrijden', series_tag(r.get('series')), place_tag(r), '#cx'] if t)])
+            new.append({'key': k, 'video_url': RAW + fn + '?v=' + now.strftime('%Y%m%d%H%M'), 'caption': cap, 'created': now.isoformat()})
         k = r['id'] + ':resultats'
         if (force == k) or (k not in have and r.get('results_top') and len(r['results_top']) >= 3 and r['dt'] <= now < r['dt'] + timedelta(hours=36)):
             nxt = next((x for x in races if x['dt'] > now and not x.get('results_top')), None)
