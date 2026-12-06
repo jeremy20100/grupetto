@@ -187,6 +187,13 @@ export function RaceScreen({ race, leagueId, userId, onBack }: { race: Race; lea
                   )}
                 </View>
               </PressCard>
+              {pickR.absent && stWin.state !== 'locked' && (
+                <View style={{ marginTop: 12, padding: 12, borderRadius: 12, borderWidth: BORDER, borderColor: C.ink, backgroundColor: C.warn }}>
+                  <Text style={[s.txt, { fontFamily: F.bold, fontSize: 14, lineHeight: 20 }]}>
+                    {t("{name} n'est pas sur la liste de départ officielle : change ton prono, sinon il ne rapportera aucun point.", { name: `${pickR.first_name} ${pickR.last_name}` })}
+                  </Text>
+                </View>
+              )}
               </View>
             ) : (
               // Paris fermés (course partie ou terminée) : bouton verrouillé, plus d'accès au choix

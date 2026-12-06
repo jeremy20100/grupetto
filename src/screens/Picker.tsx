@@ -31,7 +31,8 @@ export function Picker(p: Props) {
   const bySlug = useMemo(() => Object.fromEntries(p.riders.map((r) => [r.slug, r])), [p.riders]);
   const scoreOf = useMemo(() => Object.fromEntries(p.suggestions.map((x) => [x.slug, x.score])), [p.suggestions]);
   const youngCut = `${p.year - 25}-01-01`;
-  const pool = p.youngOnly ? p.riders.filter((r) => r.dob && r.dob >= youngCut) : p.riders;
+  const starters = p.riders.filter((r) => !r.absent);   // absents de la liste officielle : plus proposés
+  const pool = p.youngOnly ? starters.filter((r) => r.dob && r.dob >= youngCut) : starters;
   const open = p.win.state === 'open';
 
   const list = useMemo(() => {

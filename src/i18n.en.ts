@@ -127,4 +127,5 @@ export const EN: Record<string, string> = {
   'PSEUDO': 'NICKNAME', 'LIGUE': 'LEAGUE', 'LANGUE': 'LANGUAGE', 'Se déconnecter': 'Sign out',
   'Connexion': 'Log in',
   'Déjà inscrit ?': 'Already signed up?',
+  "{name} n'est pas sur la liste de départ officielle : change ton prono, sinon il ne rapportera aucun point.": "{name} is not on the official start list: change your pick, or it won't score any points.",
 };

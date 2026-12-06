@@ -16,7 +16,7 @@ export type Stage = {
   km: number; elev_m: number | null; type: 'flat' | 'hilly' | 'mountain' | 'itt' | 'cx'; finale: string; climbs: string[];
 };
 export type Rider = {
-  disciplines?: string[]; provisional?: boolean; uci_rank?: number | null; recent_form?: { pos: number | string; date: string; race: string; cls?: string }[] | null;
+  disciplines?: string[]; provisional?: boolean; absent?: boolean; uci_rank?: number | null; recent_form?: { pos: number | string; date: string; race: string; cls?: string }[] | null;
   slug: string; first_name: string; last_name: string; team: string; team_slug: string; nat: string;
   dob: string | null; team_code?: string | null; photo_url: string | null; photo_page: string | null; photo_author: string | null; photo_license: string | null;
 };
