@@ -2,6 +2,7 @@ import { Image, Pressable, ScrollView, Text, View } from 'react-native';
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LangToggle } from '../components/LangToggle';
+import { IconUser } from '../components/Icons';
 import { t } from '../i18n';
 import { useLayout } from '../layout';
 import { getPendingLeague } from '../invite';
@@ -27,21 +28,22 @@ export function Landing({ onLogin, onSignup }: { onLogin: () => void; onSignup: 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: '#E4EBDD' }} contentContainerStyle={{ paddingBottom: insets.bottom }}>
       {/* Menu */}
-      <View style={{ borderBottomWidth: BORDER, borderBottomColor: C.ink, paddingTop: insets.top }}>
+      <View style={{ borderBottomWidth: BORDER, borderBottomColor: C.ink, paddingTop: insets.top, zIndex: 20 }}>
         <View style={[wrap, { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, flexWrap: 'wrap' }]}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flex: 1 }}>
             <Image source={require('../../assets/logo-mark.png')} style={{ width: 36, height: 36 }} resizeMode="contain" />
-            <Text style={{ fontFamily: F.title, fontSize: 20, color: C.ink }}>Grupetto</Text>
+            {wide && <Text style={{ fontFamily: F.title, fontSize: 20, color: C.ink }}>Grupetto</Text>}
           </View>
           {wide && <Pressable onPress={onLogin} accessibilityRole="link"><Text style={{ fontFamily: F.semi, fontSize: 14, color: C.ink }}>{t('Je me connecte')}</Text></Pressable>}
           {wide && <Cta label={t("Je m'inscris")} onPress={onSignup} small />}
           {!wide && (
             <Pressable onPress={onLogin} accessibilityRole="link" hitSlop={8}
-              style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 10, borderWidth: BORDER, borderColor: C.ink, backgroundColor: '#FFFFFF' }}>
-              <Text style={{ fontFamily: F.bold, fontSize: 13, color: C.ink }}>{t('Connexion')}</Text>
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 6, height: 38, paddingHorizontal: 12, borderRadius: 10, borderWidth: BORDER, borderColor: C.ink, backgroundColor: '#FFD84D' }}>
+              <IconUser size={18} />
+              <Text style={{ fontFamily: F.bold, fontSize: 14, color: C.ink }}>{t('Connexion')}</Text>
             </Pressable>
           )}
-          <LangToggle />
+          <LangToggle compact={!wide} />
         </View>
       </View>
 
@@ -59,7 +61,6 @@ export function Landing({ onLogin, onSignup }: { onLogin: () => void; onSignup: 
             <Text style={{ fontFamily: F.title, fontSize: wide ? 68 : 40, lineHeight: wide ? 68 : 42, letterSpacing: -1.2, color: C.ink }}>{t('Les pronos cyclo-cross entre potes')}</Text>
             <Text style={{ fontFamily: F.semi, fontSize: 17, lineHeight: 25, color: '#1F2A17', maxWidth: 460 }}>{t('Crée ta ligue, pronostique chaque cross, chambre tes potes au classement.')}</Text>
             <Cta label={t('Je prends le départ')} onPress={onSignup} icon={<Flame />} />
-            <Text style={{ fontFamily: F.bold, fontSize: 13, color: '#1F2A17' }}>{t('Gratuit · Sans pub · Sans argent en jeu')}</Text>
             <Pressable onPress={onLogin} accessibilityRole="link" hitSlop={6}>
               <Text style={{ fontFamily: F.semi, fontSize: 15, color: '#1F2A17' }}>
                 {t('Déjà inscrit ?')} <Text style={{ fontFamily: F.bold, color: C.ink, textDecorationLine: 'underline' }}>{t('Je me connecte')}</Text>
