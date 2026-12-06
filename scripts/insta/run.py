@@ -7,8 +7,8 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont
 
-SB = 'https://ddiruuvwwzkdgnddwvho.supabase.co/rest/v1'
-KEY = 'sb_publishable_fbqom7Ip_cDoiRU9PdwGbw_p07WWy9s'
+SB = 'https://nammrnrdexoceenlmtuo.supabase.co/rest/v1'
+KEY = 'sb_publishable_aCpyFgm8DUpc0gyeBM3pZw_xU4eegSp'
 RAW = 'https://raw.githubusercontent.com/jeremy20100/grupetto/insta/'
 PARIS = ZoneInfo('Europe/Paris')
 SKIP = {'ruddervoorde-2026:avant'}  # déjà publié à la main
