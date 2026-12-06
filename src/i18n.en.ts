@@ -125,4 +125,6 @@ export const EN: Record<string, string> = {
   'EXEMPLE · LIGUE DE 5': 'EXAMPLE · LEAGUE OF 5', "S'il finit {p}": 'If he finishes {p}', "Oser l'outsider rapporte plus, quelle que soit sa place.": 'Backing the outsider pays more, whatever his finish.',
   // Profil
   'PSEUDO': 'NICKNAME', 'LIGUE': 'LEAGUE', 'LANGUE': 'LANGUAGE', 'Se déconnecter': 'Sign out',
+  'Connexion': 'Log in',
+  'Déjà inscrit ?': 'Already signed up?',
 };
