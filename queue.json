@@ -1,11 +1,5 @@
 [
  {
-  "key": "mol-2026:reel",
-  "video_url": "https://raw.githubusercontent.com/jeremy20100/grupetto/insta/mol-2026-reel.mp4?v=202612170900",
-  "caption": "Nys ou Vanthourenhout ? 🏁\n\nC2 à Mol, départ 18h40.\nTon vainqueur en commentaire 👇 et ton prono dans l’app, lien en bio.\n\nEnvoie ça au pote qui croit tout savoir sur le cross 😏\n\n#cyclocross #veldrijden #mol #cx",
-  "created": "2026-12-17T09:00:55.359138+00:00"
- },
- {
   "key": "mol-2026:resultats",
   "image_url": "https://raw.githubusercontent.com/jeremy20100/grupetto/insta/mol-2026-resultats.jpg?v=202612172100",
   "caption": "Laurens Sweeck s’impose à Mol 🏆\n\n🥇 Laurens Sweeck\n🥈 Joran Wyseure (+0:11)\n🥉 Giel Lejeune (+1:26)\n\nTu l’avais vu venir ? Ton classement t’attend dans l’app, lien en bio.\n\nProchaine course : Coupe du Monde UCI Antwerpen, samedi 19 déc. à 15h10 👀\n\n#cyclocross #veldrijden #mol #cx",
@@ -178,5 +172,11 @@
   "video_url": "https://raw.githubusercontent.com/jeremy20100/grupetto/insta/baal-2027-reel.mp4?v=202701010900",
   "caption": "Nys ou Van Der Poel ? 🏁\n\nX2O Trofee à Baal, départ 15h00.\nTon vainqueur en commentaire 👇 et ton prono dans l’app, lien en bio.\n\nEnvoie ça au pote qui croit tout savoir sur le cross 😏\n\n#cyclocross #veldrijden #x2otrofee #baal #cx",
   "created": "2027-01-01T09:00:29.897911+00:00"
+ },
+ {
+  "key": "baal-2027:resultats",
+  "image_url": "https://raw.githubusercontent.com/jeremy20100/grupetto/insta/baal-2027-resultats.jpg?v=202701011701",
+  "caption": "Mathieu Van Der Poel s’impose à Baal 🏆\n\n🥇 Mathieu Van Der Poel\n🥈 Emiel Verstrynge (+0:34)\n🥉 Michael Vanthourenhout (+1:37)\n\nTu l’avais vu venir ? Ton classement t’attend dans l’app, lien en bio.\n\nProchaine course : Superprestige Gullegem, samedi 2 janv. à 15h10 👀\n\n#cyclocross #veldrijden #x2otrofee #baal #cx",
+  "created": "2027-01-01T17:01:01.051169+00:00"
  }
 ]
