@@ -10,7 +10,6 @@ import { IconArrow, IconEdit, IconShare } from '../components/Icons';
 import { MemberBets } from './MemberBets';
 import { Brut, Button, PressCard } from '../components/ui';
 import { supabase, type League } from '../lib';
-import { ScoringExplainer } from '../components/Scoring';
 import { BORDER, C, F } from '../theme';
 import { s } from '../styles';
 
@@ -169,7 +168,6 @@ export function LeagueScreen({ league, userId, name, leagues, onSwitch, onJoined
           </View>
         </View>
       </PressCard>
-      <ScoringExplainer />
       <MemberBets member={openMember} me={openMember?.user_id === userId} onClose={() => setOpenMember(null)} leagueId={league.id} />
       <Modal visible={renaming} transparent animationType="fade" onRequestClose={() => setRenaming(false)} statusBarTranslucent>
         <Pressable onPress={() => setRenaming(false)} style={{ flex: 1, backgroundColor: 'rgba(17,17,17,0.45)', justifyContent: 'center', padding: 28 }}>

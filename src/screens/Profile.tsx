@@ -1,8 +1,11 @@
 import { Image as XImage } from 'expo-image';
 import { CENTER } from '../layout';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Brut, Button } from '../components/ui';
+import { Brut, Button, PressCard } from '../components/ui';
+import { ScoringExplainer } from '../components/Scoring';
+import { IconArrow } from '../components/Icons';
 import { ContactButton } from '../components/Contact';
 import { supabase, type League } from '../lib';
 import { setLang, t, useLang, type Lang } from '../i18n';
@@ -12,6 +15,7 @@ import { s } from '../styles';
 export function Profile({ name, email, league }: { name: string; email?: string; league: League }) {
   const insets = useSafeAreaInsets();
   const lang = useLang();
+  const [help, setHelp] = useState(false);
   return (
     <ScrollView style={s.screen} contentContainerStyle={[CENTER, { paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 120, gap: 16 }]}>
       <Text style={s.h1}>{t('Profil')}</Text>
@@ -40,6 +44,28 @@ export function Profile({ name, email, league }: { name: string; email?: string;
           ))}
         </View>
       </Brut>
+      {/* Aide : comment on marque des points */}
+      <View style={{ gap: 8 }}>
+        <Text style={s.label}>{t('AIDE')}</Text>
+        <PressCard onPress={() => setHelp(true)}>
+          <View style={[s.row, { justifyContent: 'space-between', gap: 10 }]}>
+            <Text style={[s.h3, { flexShrink: 1 }]}>{t('Comment on gagne des points ?')}</Text>
+            <IconArrow size={16} />
+          </View>
+        </PressCard>
+      </View>
+      <Modal visible={help} animationType="slide" onRequestClose={() => setHelp(false)} statusBarTranslucent>
+        <ScrollView style={s.screen} contentContainerStyle={[CENTER, { paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 60, gap: 12 }]}>
+          <View style={[s.row, { justifyContent: 'space-between', gap: 10 }]}>
+            <Text style={s.h1}>{t('Aide')}</Text>
+            <Pressable onPress={() => setHelp(false)} accessibilityRole="button" accessibilityLabel={t('Fermer')} hitSlop={8}
+              style={{ width: 40, height: 40, borderRadius: 12, borderWidth: BORDER, borderColor: C.ink, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ fontFamily: F.bold, fontSize: 18, color: C.ink }}>✕</Text>
+            </Pressable>
+          </View>
+          <ScoringExplainer />
+        </ScrollView>
+      </Modal>
       <View style={{ marginTop: 8 }}>
         <Button label={t('Se déconnecter')} ghost onPress={() => supabase.auth.signOut()} />
       </View>

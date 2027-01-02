@@ -93,7 +93,7 @@ export const EN: Record<string, string> = {
   'Consultation libre, les paris ne sont pas encore ouverts.': 'Browse freely, picks are not open yet.', 'Paris verrouillés pour ce choix.': 'Picks locked for this one.',
   // Mes pronos / membres
   'Mes pronos': 'My picks', 'Pas encore de prono': 'No picks yet', "Ouvre une course depuis l'onglet Courses et choisis ton coureur.": 'Open a race from the Races tab and pick your rider.',
-  'En attente': 'Pending', 'Raté': 'Missed', '0 pt': '0 pts', 'Vainqueur': 'Winner', 'Retirer ce prono ?': 'Remove this pick?', 'Retirer': 'Remove', 'Annuler': 'Cancel', 'Confirmer': 'Confirm',
+  'En attente': 'Pending', 'Raté': 'Missed', '0 pt': '0 pts', '1er': '1st', '{n}e': '#{n}', 'Hors top 25': 'Outside the top 25', 'Vainqueur': 'Winner', 'Retirer ce prono ?': 'Remove this pick?', 'Retirer': 'Remove', 'Annuler': 'Cancel', 'Confirmer': 'Confirm',
   'Trop tard !': 'Too late!', 'PRONOS · 4 DERNIÈRES SEMAINES': 'PICKS · LAST 4 WEEKS', "Rien à voir pour l'instant": 'Nothing to see yet',
   "Tu n'as pas fait de prono sur les 4 dernières semaines.": "You haven't made any picks in the last 4 weeks.",
   'Les pronos des autres apparaissent ici dès que les paris de la course sont fermés.': "Other players' picks show up here once picks for the race are closed.",
@@ -128,4 +128,5 @@ export const EN: Record<string, string> = {
   'Connexion': 'Log in',
   'Déjà inscrit ?': 'Already signed up?',
   "{name} n'est pas sur la liste de départ officielle : change ton prono, sinon il ne rapportera aucun point.": "{name} is not on the official start list: change your pick, or it won't score any points.",
+  'AIDE': 'HELP', 'Aide': 'Help', 'Comment on gagne des points ?': 'How do you score points?',
 };

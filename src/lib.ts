@@ -112,3 +112,6 @@ export const raceAccessible = (r: Race, now = new Date()) => !r.access_from || n
 // Estimation : la liste de départ officielle d'un cyclo-cross sort en général quelques jours avant la course
 export const STARTLIST_DAYS = 2;
 export const provisionalNote = () => t("Liste provisoire : les 40 premiers du classement UCI. Elle sera remplacée par la liste officielle 3 h avant le départ. Si ton coureur n'y est pas, tu reçois un mail pour changer ton prono.");
+
+// Place d'arrivée du coureur pronostiqué (classement publié jusqu'à la 25e place)
+export const placeLabel = (p?: number | null) => p ? t(p === 1 ? '1er' : '{n}e', { n: p }) : t('Hors top 25');

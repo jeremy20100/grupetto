@@ -8,11 +8,11 @@ import { Avatar } from '../components/Avatar';
 import { Confirm } from '../components/Confirm';
 import { BikeLoader } from '../components/BikeLoader';
 import { Brut, Pill } from '../components/ui';
-import { CLASSIFS, POINTS, supabase, type Race } from '../lib';
+import { CLASSIFS, POINTS, placeLabel, supabase, type Race } from '../lib';
 import { C, F } from '../theme';
 import { s } from '../styles';
 
-type Row = { race_id: string; target: string; rider_slug: string; first_name?: string; last_name?: string; photo_url?: string | null; result?: string; pts?: number };
+type Row = { race_id: string; target: string; rider_slug: string; first_name?: string; last_name?: string; photo_url?: string | null; result?: string; pts?: number; place?: number | null };
 
 export function MyBets({ races, userId, leagueId }: { races: Race[]; userId: string; leagueId: string }) {
   const insets = useSafeAreaInsets();
@@ -29,10 +29,12 @@ export function MyBets({ races, userId, leagueId }: { races: Race[]; userId: str
       supabase.from('results').select('race_id,target,rider_slug'),
       supabase.rpc('league_bet_points', { p_league: leagueId }),
     ]);
-    const pts = new Map(((lp.data ?? []) as any[]).filter((x) => x.user_id === userId).map((x) => [`${x.race_id}/${x.target}`, x.points as number]));
+    const mine = ((lp.data ?? []) as any[]).filter((x) => x.user_id === userId);
+    const pts = new Map(mine.map((x) => [`${x.race_id}/${x.target}`, x.points as number]));
+    const places = new Map(mine.map((x) => [`${x.race_id}/${x.target}`, (x.place ?? null) as number | null]));
     const names = new Map((r.data ?? []).map((x: any) => [`${x.race_id}/${x.slug}`, { ...x, ...x.riders }]));
     const results = new Map((res.data ?? []).map((x: any) => [`${x.race_id}/${x.target}`, x.rider_slug]));
-    setRows((b.data ?? []).map((x: any) => ({ ...x, ...(names.get(`${x.race_id}/${x.rider_slug}`) ?? {}), result: results.get(`${x.race_id}/${x.target}`), pts: pts.get(`${x.race_id}/${x.target}`) })));
+    setRows((b.data ?? []).map((x: any) => ({ ...x, ...(names.get(`${x.race_id}/${x.rider_slug}`) ?? {}), result: results.get(`${x.race_id}/${x.target}`), pts: pts.get(`${x.race_id}/${x.target}`), place: places.get(`${x.race_id}/${x.target}`) })));
     setLoading(false); setLoaded(true);
   }, [userId, leagueId]);
   useEffect(() => { load(); }, [load]);
@@ -66,6 +68,7 @@ export function MyBets({ races, userId, leagueId }: { races: Race[]; userId: str
                     <View style={{ flex: 1 }}>
                       {!oneDay && <Text style={s.label}>{label(x.target, oneDay).toUpperCase()}</Text>}
                       <Text style={[s.h3, { marginTop: oneDay ? 0 : 2 }]}>{x.first_name} {x.last_name}</Text>
+                      {!!x.result && <Text style={[s.muted, { marginTop: 2 }]}>{placeLabel(x.place)}</Text>}
                     </View>
                     <Pill label={st.t} bg={st.bg} />
                     {!x.result && (

@@ -7,7 +7,7 @@ import { Avatar } from '../components/Avatar';
 import { BikeLoader } from '../components/BikeLoader';
 import { IconBack } from '../components/Icons';
 import { Brut, Pill, RoundButton } from '../components/ui';
-import { CLASSIFS, POINTS, supabase, type Race } from '../lib';
+import { CLASSIFS, POINTS, placeLabel, supabase, type Race } from '../lib';
 import { C, F } from '../theme';
 import { s } from '../styles';
 
@@ -18,7 +18,7 @@ type RiderLite = { slug: string; first_name: string; last_name: string; photo_ur
 // Les pronos des autres ne sont visibles qu'une fois les paris fermés (règle Supabase) : pas de copie possible.
 export function MemberBets({ member, me, onClose, leagueId }: { member: { user_id: string; display_name: string; points: number } | null; me: boolean; onClose: () => void; leagueId: string }) {
   const insets = useSafeAreaInsets();
-  const [data, setData] = useState<{ races: Race[]; bets: Bet[]; riders: Record<string, RiderLite>; results: Record<string, string>; pts: Record<string, number> } | null>(null);
+  const [data, setData] = useState<{ races: Race[]; bets: Bet[]; riders: Record<string, RiderLite>; results: Record<string, string>; pts: Record<string, number>; places: Record<string, number | null> } | null>(null);
 
   useEffect(() => {
     if (!member) return;
@@ -27,7 +27,7 @@ export function MemberBets({ member, me, onClose, leagueId }: { member: { user_i
       const since = new Date(Date.now() - 28 * 864e5).toISOString();
       const { data: races } = await supabase.from('races').select('*').gte('first_start', since).lte('first_start', new Date(Date.now() + 30 * 864e5).toISOString()).order('first_start', { ascending: false });
       const ids = (races ?? []).map((r: any) => r.id);
-      if (!ids.length) { setData({ races: [], bets: [], riders: {}, results: {}, pts: {} }); return; }
+      if (!ids.length) { setData({ races: [], bets: [], riders: {}, results: {}, pts: {}, places: {} }); return; }
       const [b, res, lp] = await Promise.all([
         supabase.from('bets').select('race_id,target,rider_slug').eq('user_id', member.user_id).in('race_id', ids),
         supabase.from('results').select('race_id,target,rider_slug').in('race_id', ids),
@@ -41,6 +41,7 @@ export function MemberBets({ member, me, onClose, leagueId }: { member: { user_i
         riders: Object.fromEntries(((rd.data as RiderLite[]) ?? []).map((r) => [r.slug, r])),
         results: Object.fromEntries((res.data ?? []).map((x: any) => [`${x.race_id}|${x.target}`, x.rider_slug])),
         pts: Object.fromEntries(((lp.data ?? []) as any[]).filter((x) => x.user_id === member.user_id).map((x) => [`${x.race_id}|${x.target}`, x.points])),
+        places: Object.fromEntries(((lp.data ?? []) as any[]).filter((x) => x.user_id === member.user_id).map((x) => [`${x.race_id}|${x.target}`, x.place ?? null])),
       });
     })();
   }, [member?.user_id]);
@@ -89,6 +90,7 @@ export function MemberBets({ member, me, onClose, leagueId }: { member: { user_i
                           <View style={{ flex: 1 }}>
                             {!oneDay && <Text style={s.label}>{label(x.target, oneDay).toUpperCase()}</Text>}
                             <Text style={[s.h3, { marginTop: oneDay ? 0 : 2 }]} numberOfLines={1}>{r ? `${r.first_name} ${r.last_name}` : x.rider_slug}</Text>
+                            {!!res && <Text style={[s.muted, { marginTop: 2 }]}>{placeLabel(data.places[`${x.race_id}|${x.target}`])}</Text>}
                           </View>
                           <Pill label={st.t} bg={st.bg} />
                         </View>
