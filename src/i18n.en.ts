@@ -181,4 +181,6 @@ export const EN: Record<string, string> = {
   "Choisis ta tête 🎨": "Pick your face 🎨",
   "🎲 Au hasard": "🎲 Shuffle",
   "L'avatar n'a pas pu être enregistré. Réessaie dans un instant.": "The avatar couldn't be saved. Try again in a moment.",
+  "Choisis ta tête": "Pick your face",
+  "Chaque joueur a maintenant un avatar dans la ligue. Va dans Profil et touche le tien pour le changer.": "Every player now has an avatar in the league. Go to Profile and tap yours to change it.",
 };

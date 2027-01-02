@@ -11,6 +11,7 @@ const POPUP_KEY = 'grupetto.news.popup';
 const PROFILE_KEY = 'grupetto.news.profile';
 
 export const NEWS = () => [
+  { icon: '🎨', bg: '#F3E1F7', title: t('Choisis ta tête'), text: t('Chaque joueur a maintenant un avatar dans la ligue. Va dans Profil et touche le tien pour le changer.') },
   { icon: '⏱️', bg: '#FFD84D', title: t('Le compte à rebours'), text: t('Sur la prochaine course, tu vois l’heure de départ et le temps qu’il te reste pour parier. Et ton prono, avec la photo du coureur.') },
   { icon: '✅', bg: '#C8EFC0', title: t('Fait ou À faire'), text: t('Chaque course te dit si ton prono est fait. En orange, il t’en manque un.') },
   { icon: '📅', bg: '#DCEBFA', title: t('Un vrai calendrier'), text: t('Les courses sont rangées par semaine, avec la date bien visible. Un départ inhabituel est signalé en orange.') },
