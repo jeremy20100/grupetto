@@ -177,4 +177,8 @@ export const EN: Record<string, string> = {
   "Voir les modifs 👀": "See what's new 👀",
   "Comment battre tout le monde ? 😈": "How to beat everyone? 😈",
   "Voir le barème détaillé": "See detailed scoring",
+  "Changer mon avatar": "Change my avatar",
+  "Choisis ta tête 🎨": "Pick your face 🎨",
+  "🎲 Au hasard": "🎲 Shuffle",
+  "L'avatar n'a pas pu être enregistré. Réessaie dans un instant.": "The avatar couldn't be saved. Try again in a moment.",
 };

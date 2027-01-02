@@ -26,6 +26,7 @@ import { RaceScreen } from './src/screens/RaceScreen';
 import { MyBets } from './src/screens/MyBets';
 import { LeagueScreen } from './src/screens/LeagueScreen';
 import { Profile } from './src/screens/Profile';
+import { PlayerAvatar, useAvatars } from './src/components/PlayerAvatar';
 import { RedDot, useNews, WhatsNewSlides } from './src/components/WhatsNew';
 
 type Tab = 'courses' | 'pronos' | 'ligue' | 'profil';
@@ -55,6 +56,7 @@ function Shell({ session, league, name, onLeague, leagues, onSwitch, onJoined }:
   );
   const insets = useSafeAreaInsets();
   const news = useNews(session.user.created_at);
+  const avatarOf = useAvatars(league.id);
   const newsModal = <WhatsNewSlides visible={news.popup} onClose={news.closePopup} />;
   const [tab, setTab] = useState<Tab>('courses');
   const [races, setRaces] = useState<Race[]>([]);
@@ -84,7 +86,7 @@ function Shell({ session, league, name, onLeague, leagues, onSwitch, onJoined }:
         : <Home races={races} name={name} onOpen={setRace} loading={loading} onRefresh={loadRaces} leagueId={league.id} userId={session.user.id} ready={ready} />)}
       {tab === 'pronos' && <MyBets races={races} userId={session.user.id} leagueId={league.id} />}
       {tab === 'ligue' && <LeagueScreen league={league} userId={session.user.id} name={name} leagues={leagues} onSwitch={onSwitch} onJoined={onJoined} onRenamed={(n) => onLeague({ ...league, name: n })} />}
-      {tab === 'profil' && <Profile name={name} email={session.user.email} league={league} />}
+      {tab === 'profil' && <Profile name={name} email={session.user.email} league={league} userId={session.user.id} />}
     </>
   );
 
@@ -114,9 +116,7 @@ function Shell({ session, league, name, onLeague, leagues, onSwitch, onJoined }:
         </View>
         <View style={{ flex: 1 }} />
         <Pressable onPress={() => go('profil')} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 4 }}>
-          <View style={{ width: 38, height: 38, borderRadius: 19, borderWidth: BORDER, borderColor: C.ink, backgroundColor: '#FFD84D', alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={{ fontFamily: F.title, fontSize: 14, color: C.ink }}>{name.slice(0, 2).toUpperCase()}</Text>
-          </View>
+          <PlayerAvatar seed={avatarOf(session.user.id)} size={40} />
           <Text style={{ fontFamily: F.semi, fontSize: 14, color: C.ink, flexShrink: 1 }} numberOfLines={1}>{name}</Text>
         </Pressable>
         <View style={{ alignSelf: 'flex-start', marginTop: 12, marginLeft: 4, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8, borderWidth: BORDER, borderColor: C.ink, backgroundColor: C.card }}>

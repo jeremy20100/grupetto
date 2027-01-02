@@ -7,6 +7,7 @@ import { Avatar } from '../components/Avatar';
 import { BikeLoader } from '../components/BikeLoader';
 import { IconBack } from '../components/Icons';
 import { Brut, Pill, RoundButton } from '../components/ui';
+import { PlayerAvatar, useAvatars } from '../components/PlayerAvatar';
 import { CLASSIFS, POINTS, placeLabel, placeStyle, supabase, type Race } from '../lib';
 import { C, F } from '../theme';
 import { s } from '../styles';
@@ -47,6 +48,7 @@ export function MemberBets({ member, me, onClose, leagueId }: { member: { user_i
   }, [member?.user_id]);
 
   const label = (k: string, oneDay: boolean) => k.startsWith('stage:') ? (oneDay ? t('Vainqueur') : t('Étape {n}', { n: k.split(':')[1] })) : t(CLASSIFS.find((c) => c.key === k)?.label ?? k);
+  const avatarOf = useAvatars(leagueId);
   const withBets = data ? data.races.filter((r) => data.bets.some((b) => b.race_id === r.id)) : [];
 
   return (
@@ -54,6 +56,7 @@ export function MemberBets({ member, me, onClose, leagueId }: { member: { user_i
       <View style={[s.screen, { paddingTop: insets.top + 8 }]}>
         <View style={[s.row, CENTER, { paddingHorizontal: 20, gap: 12, marginBottom: 8 }]}>
           <RoundButton onPress={onClose} label={t('Retour')}><IconBack /></RoundButton>
+          {member && <PlayerAvatar seed={avatarOf(member.user_id)} size={48} />}
           <View style={{ flex: 1 }}>
             <Text style={s.label}>{t('PRONOS · 4 DERNIÈRES SEMAINES')}</Text>
             <Text style={[s.h1, { fontSize: 26 }]} numberOfLines={1}>{me ? t('Toi') : member?.display_name}</Text>

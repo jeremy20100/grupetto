@@ -7,6 +7,7 @@ import { Modal, Pressable, RefreshControl, ScrollView, Share, Text, TextInput, V
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BikeLoader } from '../components/BikeLoader';
 import { IconArrow, IconEdit, IconShare } from '../components/Icons';
+import { PlayerAvatar, useAvatars } from '../components/PlayerAvatar';
 import { MemberBets } from './MemberBets';
 import { Brut, Button, PressCard } from '../components/ui';
 import { supabase, type League } from '../lib';
@@ -35,6 +36,7 @@ export function LeagueScreen({ league, userId, name, leagues, onSwitch, onJoined
   };
   // Progression depuis la dernière course terminée : classement actuel vs classement sans cette course
   const [moves, setMoves] = useState<Record<string, number>>({});
+  const avatarOf = useAvatars(league.id);
   const shown = useRef<string | null>(null);   // ligue déjà affichée : changer de ligue remontre le vélo
   const load = useCallback(async () => {
     if (shown.current !== league.id) { setLoaded(false); setMoves({}); shown.current = league.id; }
@@ -106,9 +108,7 @@ export function LeagueScreen({ league, userId, name, leagues, onSwitch, onJoined
             <View key={i} style={{ flex: 1, alignItems: 'center', gap: 6 }}>
               {r && (
                 <>
-                  <Brut radius={999} shadow={3} inner={{ width: 52, height: 52, padding: 0, alignItems: 'center', justifyContent: 'center' }}>
-                    <Text style={{ fontFamily: F.title, fontSize: 18 }}>{r.display_name[0]?.toUpperCase()}</Text>
-                  </Brut>
+                  <PlayerAvatar seed={avatarOf(r.user_id)} size={56} />
                   <Text style={s.h3} numberOfLines={1}>{r.user_id === userId ? t('Toi') : r.display_name}</Text>
                 </>
               )}
@@ -137,9 +137,7 @@ export function LeagueScreen({ league, userId, name, leagues, onSwitch, onJoined
                   </Text>
                 )}
               </View>
-              <View style={{ width: 36, height: 36, borderRadius: 18, borderWidth: BORDER, borderColor: C.ink, backgroundColor: me ? NEUTRAL : C.card, alignItems: 'center', justifyContent: 'center' }}>
-                <Text style={{ fontFamily: F.bold }}>{r.display_name[0]?.toUpperCase()}</Text>
-              </View>
+              <PlayerAvatar seed={avatarOf(r.user_id)} size={38} />
               <Text style={[s.txt, { flex: 1, fontFamily: me ? F.bold : F.semi }]} numberOfLines={1}>{me ? t('Toi') : r.display_name}</Text>
               <Text style={[s.muted, { fontSize: 12 }]}>{t('{n} bons', { n: r.good_picks })}</Text>
               <Text style={{ fontFamily: F.num, fontSize: 16, minWidth: 58, textAlign: 'right' }}>{t('{n} pts', { n: r.points })}</Text>
