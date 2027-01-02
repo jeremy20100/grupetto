@@ -175,6 +175,6 @@ export const EN: Record<string, string> = {
   "← Précédent": "← Previous",
   "Quoi de neuf ? ✨": "What's new? ✨",
   "Voir les modifs 👀": "See what's new 👀",
-  "Comment ça marche ?": "How does it work?",
+  "Comment battre tout le monde ? 😈": "How to beat everyone? 😈",
   "Voir le barème détaillé": "See detailed scoring",
 };

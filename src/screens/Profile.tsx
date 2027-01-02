@@ -69,7 +69,7 @@ export function Profile({ name, email, league }: { name: string; email?: string;
         <Text style={s.label}>{t('AIDE')}</Text>
         <PressCard onPress={() => setHelpSlides(true)}>
           <View style={[s.row, { justifyContent: 'space-between', gap: 10 }]}>
-            <Text style={[s.h3, { flexShrink: 1 }]}>{t('Comment ça marche ?')}</Text>
+            <Text style={[s.h3, { flexShrink: 1 }]}>{t('Comment battre tout le monde ? 😈')}</Text>
             <IconArrow size={16} />
           </View>
         </PressCard>
