@@ -7,6 +7,8 @@ import { Brut, Button, PressCard } from '../components/ui';
 import { ScoringExplainer } from '../components/Scoring';
 import { IconArrow } from '../components/Icons';
 import { ContactButton } from '../components/Contact';
+import { HELP, NEWS, useNews, WhatsNewSlides } from '../components/WhatsNew';
+import { useEffect } from 'react';
 import { supabase, type League } from '../lib';
 import { setLang, t, useLang, type Lang } from '../i18n';
 import { BORDER, C, F } from '../theme';
@@ -16,6 +18,10 @@ export function Profile({ name, email, league }: { name: string; email?: string;
   const insets = useSafeAreaInsets();
   const lang = useLang();
   const [help, setHelp] = useState(false);
+  const [helpSlides, setHelpSlides] = useState(false);
+  const [news, setNews] = useState(false);
+  const { seenInProfile } = useNews();
+  useEffect(() => { seenInProfile(); }, []);
   return (
     <ScrollView style={s.screen} contentContainerStyle={[CENTER, { paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 120, gap: 16 }]}>
       <Text style={s.h1}>{t('Profil')}</Text>
@@ -29,6 +35,20 @@ export function Profile({ name, email, league }: { name: string; email?: string;
         <Text style={[s.h3, { marginTop: 4 }]}>{league.name}</Text>
         <Text style={{ fontFamily: F.num, fontSize: 18, letterSpacing: 3, marginTop: 4 }}>{league.code}</Text>
       </Brut>
+      {/* Nouveautés : résumé + slides à revoir */}
+      <Brut bg="#FFF3C4">
+        <Text style={s.label}>{t('NOUVEAUTÉS')}</Text>
+        <Text style={[s.h2, { marginTop: 4 }]}>{t('Quoi de neuf ? ✨')}</Text>
+        <View style={{ gap: 6, marginTop: 10 }}>
+          {NEWS().map((n) => (
+            <Text key={n.title} style={{ fontFamily: F.semi, fontSize: 14, color: C.ink }}>{n.icon}  {n.title}</Text>
+          ))}
+        </View>
+        <View style={{ marginTop: 14 }}>
+          <Button label={t('Voir les modifs 👀')} onPress={() => setNews(true)} bg="#FFD84D" />
+        </View>
+      </Brut>
+      <WhatsNewSlides visible={news} onClose={() => setNews(false)} />
       {/* Langue de l'app */}
       <Brut>
         <Text style={s.label}>{t('LANGUE')}</Text>
@@ -47,13 +67,15 @@ export function Profile({ name, email, league }: { name: string; email?: string;
       {/* Aide : comment on marque des points */}
       <View style={{ gap: 8 }}>
         <Text style={s.label}>{t('AIDE')}</Text>
-        <PressCard onPress={() => setHelp(true)}>
+        <PressCard onPress={() => setHelpSlides(true)}>
           <View style={[s.row, { justifyContent: 'space-between', gap: 10 }]}>
-            <Text style={[s.h3, { flexShrink: 1 }]}>{t('Comment on gagne des points ?')}</Text>
+            <Text style={[s.h3, { flexShrink: 1 }]}>{t('Comment ça marche ?')}</Text>
             <IconArrow size={16} />
           </View>
         </PressCard>
       </View>
+      <WhatsNewSlides visible={helpSlides} onClose={() => setHelpSlides(false)} slides={HELP()} label={t('AIDE')}
+        extra={{ label: t('Voir le barème détaillé'), onPress: () => { setHelpSlides(false); setHelp(true); } }} />
       <Modal visible={help} animationType="slide" onRequestClose={() => setHelp(false)} statusBarTranslucent>
         <ScrollView style={s.screen} contentContainerStyle={[CENTER, { paddingTop: insets.top + 12, paddingHorizontal: 20, paddingBottom: 60, gap: 12 }]}>
           <View style={[s.row, { justifyContent: 'space-between', gap: 10 }]}>

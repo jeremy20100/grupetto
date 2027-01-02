@@ -26,6 +26,7 @@ import { RaceScreen } from './src/screens/RaceScreen';
 import { MyBets } from './src/screens/MyBets';
 import { LeagueScreen } from './src/screens/LeagueScreen';
 import { Profile } from './src/screens/Profile';
+import { RedDot, useNews, WhatsNewSlides } from './src/components/WhatsNew';
 
 type Tab = 'courses' | 'pronos' | 'ligue' | 'profil';
 
@@ -53,6 +54,8 @@ function Shell({ session, league, name, onLeague, leagues, onSwitch, onJoined }:
       confirmLabel={t('Rejoindre')} onConfirm={acceptInvite} onCancel={() => { clearPendingLeague(); setInvite(null); }} />
   );
   const insets = useSafeAreaInsets();
+  const news = useNews(session.user.created_at);
+  const newsModal = <WhatsNewSlides visible={news.popup} onClose={news.closePopup} />;
   const [tab, setTab] = useState<Tab>('courses');
   const [races, setRaces] = useState<Race[]>([]);
   const [race, setRace] = useState<Race | null>(null);
@@ -102,6 +105,7 @@ function Shell({ session, league, name, onLeague, leagues, onSwitch, onJoined }:
                   shadowColor: C.ink, shadowOffset: { width: 3, height: 3 }, shadowOpacity: on ? 1 : 0, shadowRadius: 0 }}>
                 <View style={{ width: 32, height: 32, borderRadius: 16, borderWidth: 1.5, borderColor: C.ink, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center' }}>
                   <Icon color={C.ink} />
+                  {k === 'profil' && news.badge && tab !== 'profil' && <RedDot />}
                 </View>
                 <Text style={{ fontFamily: on ? F.bold : F.semi, fontSize: 15, color: C.ink }}>{label}</Text>
               </Pressable>
@@ -121,6 +125,7 @@ function Shell({ session, league, name, onLeague, leagues, onSwitch, onJoined }:
       </View>
       <View style={{ flex: 1 }}>{screen}</View>
       {inviteModal}
+      {newsModal}
     </View>
   );
 
@@ -130,6 +135,7 @@ function Shell({ session, league, name, onLeague, leagues, onSwitch, onJoined }:
       <InstallHint bar style={{ paddingTop: insets.top + 8 }} />
       <View style={{ flex: 1 }}>{screen}</View>
       {inviteModal}
+      {newsModal}
 
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', justifyContent: 'space-around', backgroundColor: C.card, borderTopWidth: BORDER, borderTopColor: C.ink, paddingTop: 8, paddingBottom: insets.bottom + 6 }}>
         {tabs.map(([k, label, Icon]) => {
@@ -139,6 +145,7 @@ function Shell({ session, league, name, onLeague, leagues, onSwitch, onJoined }:
               style={{ alignItems: 'center', gap: 3, minWidth: 64, minHeight: 48, justifyContent: 'center' }}>
               <View style={{ width: 46, height: 30, borderRadius: 999, borderWidth: on ? BORDER : 0, borderColor: C.ink, backgroundColor: on ? accent : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
                 <Icon color={on ? C.ink : C.muted} />
+                {k === 'profil' && news.badge && !on && <RedDot style={{ top: -4, right: 2 }} />}
               </View>
               <Text style={{ fontSize: 11, fontFamily: on ? F.bold : F.semi, color: on ? C.ink : C.muted }}>{label}</Text>
             </Pressable>
