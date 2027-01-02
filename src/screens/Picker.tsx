@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '../components/Avatar';
 import { IconCheck, IconClose, IconSearch } from '../components/Icons';
 import { Brut, Button, Chip, RoundButton } from '../components/ui';
-import { countdown, fmtDate, supabase, type Rider, type WindowState, provisionalNote } from '../lib';
+import { countdown, fmtDate, supabase, type Rider, type WindowState } from '../lib';
 import { BORDER, C, F } from '../theme';
 import { s } from '../styles';
 
@@ -96,11 +96,6 @@ export function Picker(p: Props) {
             </Brut>
           )}
 
-          {p.riders.some((r) => r.provisional) && (
-            <View style={{ marginTop: 12, borderWidth: BORDER, borderColor: C.ink, borderRadius: 12, padding: 10, backgroundColor: p.accentSoft }}>
-              <Text style={[s.txt, { fontSize: 13, lineHeight: 18 }]}>{provisionalNote()}</Text>
-            </View>
-          )}
           <View style={[s.row, { marginTop: 14, backgroundColor: C.card, borderWidth: BORDER, borderColor: C.ink, borderRadius: 12, paddingHorizontal: 14, height: 48, gap: 10 }]}>
             <IconSearch />
             <TextInput style={{ flex: 1, fontFamily: F.body, fontSize: 15, color: C.ink }} placeholder={t('Chercher un coureur ou une équipe')}

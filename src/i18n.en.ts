@@ -129,4 +129,7 @@ export const EN: Record<string, string> = {
   'Déjà inscrit ?': 'Already signed up?',
   "{name} n'est pas sur la liste de départ officielle : change ton prono, sinon il ne rapportera aucun point.": "{name} is not on the official start list: change your pick, or it won't score any points.",
   'AIDE': 'HELP', 'Aide': 'Help', 'Comment on gagne des points ?': 'How do you score points?',
+  'La vraie liste arrive 🏁': 'The real list is coming 🏁', 'Liste provisoire 🚧': 'Provisional list 🚧', 'Je choisis mon coureur': 'Pick my rider', 'Plus tard': 'Later',
+  "La liste de départ officielle n'est pas encore publiée. On la met à jour jusqu'à 1 h avant le départ. Si ton coureur n'y est pas, tu reçois un mail pour changer ton prono.": "The official start list isn't out yet. We keep updating it until 1 hour before the start. If your rider isn't on it, you'll get an email to change your pick.",
+  "Pour l'instant, ce sont les 40 meilleurs du classement UCI. La vraie liste de départ arrive 3 h avant la course (parfois 1 h avant, selon sa publication). Si ton coureur ne part pas, on te prévient par mail pour que tu changes ton prono.": "For now, it's the UCI top 40. The real start list arrives 3 hours before the race (sometimes 1 hour before, depending on when it's published). If your rider doesn't start, we'll email you so you can change your pick.",
 };

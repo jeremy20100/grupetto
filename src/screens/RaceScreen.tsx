@@ -14,7 +14,8 @@ import { WeatherLine } from '../components/Weather';
 import { BigCup, IconArrow, IconBack, IconBike, IconCheck, IconEdit, IconClock, IconLock, IconPodium, IconProfile, IconTrophy } from '../components/Icons';
 import { Brut, Button, Pill, PressCard, RoundButton } from '../components/ui';
 import { useRaceData } from '../data';
-import { provisionalNote, supabase } from '../lib';
+import { supabase } from '../lib';
+import { Confirm } from '../components/Confirm';
 import { CLASSIFS, POINTS, STAGE_TYPE, classifWindow, countdown, fmtDay, stageWindow, type Race, type Stage, type WindowState } from '../lib';
 import { BORDER, C, F } from '../theme';
 import { s } from '../styles';
@@ -70,6 +71,15 @@ export function RaceScreen({ race, leagueId, userId, onBack }: { race: Race; lea
   const pickR = d.bySlug[d.mine[target]];
   const totalPts = Object.values(d.myPts).reduce((a, x) => a + (x || 0), 0);
 
+  // Liste provisoire : petit pop-up avant d'ouvrir le choix (une fois par phase et par course)
+  const [notice, setNotice] = useState<{ s0: Stage; w: WindowState; phase: 'early' | 'late' } | null>(null);
+  const seenNotice = useRef(new Set<string>());
+  const tryPicker = (s0: Stage, w: WindowState) => {
+    const left = new Date(race.first_start).getTime() - Date.now();
+    const phase = left > 3 * 3600e3 ? 'early' : left > 3600e3 ? 'late' : null;
+    if (provisional && w.state === 'open' && phase && !seenNotice.current.has(`${race.id}:${phase}`)) { setNotice({ s0, w, phase }); return; }
+    openPicker(s0, w);
+  };
   const openPicker = (s0: Stage, w: WindowState) => setPick({
     target: `stage:${s0.n}`, win: w,
     title: oneDay ? race.name : `${s0.start_city} → ${s0.finish_city}`,
@@ -141,7 +151,7 @@ export function RaceScreen({ race, leagueId, userId, onBack }: { race: Race; lea
                 <View style={[s.row, { gap: 8, marginTop: 10, flexWrap: 'wrap' }]}>
                   {st.km ? <Pill label={`${st.km} km`} /> : null}
                   {st.elev_m ? <Pill label={`D+ ${st.elev_m} m`} /> : null}
-                  <Pill label={STAGE_TYPE[st.type]} />
+                  {st.type !== 'cx' && <Pill label={STAGE_TYPE[st.type]} />}
                 </View>
               )}
               {(st.climbs ?? []).map((c) => <Text key={c} style={[s.muted, { color: '#333', marginTop: 6 }]}>⛰ {c}</Text>)}
@@ -172,7 +182,7 @@ export function RaceScreen({ race, leagueId, userId, onBack }: { race: Race; lea
               <View pointerEvents="none" style={{ position: 'absolute', top: -46, right: -14, transform: [{ rotate: '18deg' }] }}>
                 <BigCup size={76} />
               </View>
-              <PressCard onPress={() => openPicker(st, stWin)} disabled={stWin.state === 'locked'} bg="#FFF3C4">
+              <PressCard onPress={() => tryPicker(st, stWin)} disabled={stWin.state === 'locked'} bg="#FFF3C4">
                 <View style={[s.row, { gap: 14 }]}>
                   <Avatar rider={pickR} size={56} bg={race.accent} />
                   <View style={{ flex: 1, flexShrink: 1 }}>
@@ -197,13 +207,10 @@ export function RaceScreen({ race, leagueId, userId, onBack }: { race: Race; lea
               </View>
             ) : (
               // Paris fermés (course partie ou terminée) : bouton verrouillé, plus d'accès au choix
-              <Button label={(stWin.state === 'open' ? t('Choisir mon vainqueur') : stWin.state === 'locked' ? t('Paris fermés') : t('Voir les coureurs')) + (provisional && stWin.state !== 'locked' ? ' *' : '')}
-                onPress={() => openPicker(st, stWin)} disabled={stWin.state === 'locked'} dim={false}
+              <Button label={(stWin.state === 'open' ? t('Choisir mon vainqueur') : stWin.state === 'locked' ? t('Paris fermés') : t('Voir les coureurs'))}
+                onPress={() => tryPicker(st, stWin)} disabled={stWin.state === 'locked'} dim={false}
                 icon={stWin.state === 'locked' ? <IconLock color={C.locked} /> : stWin.state === 'open' ? <IconTrophy size={20} /> : undefined}
                 bg={stWin.state === 'open' ? '#FFD84D' : C.card} />
-            )}
-            {provisional && stWin.state !== 'locked' && (
-              <Text style={[s.muted, { marginTop: 10, lineHeight: 18 }]}>* {provisionalNote()}</Text>
             )}
           </View>
         )}
@@ -336,6 +343,14 @@ export function RaceScreen({ race, leagueId, userId, onBack }: { race: Race; lea
         </View>
       )}
 
+      <Confirm visible={!!notice}
+        title={notice?.phase === 'late' ? t('La vraie liste arrive 🏁') : t('Liste provisoire 🚧')}
+        message={notice?.phase === 'late'
+          ? t("La liste de départ officielle n'est pas encore publiée. On la met à jour jusqu'à 1 h avant le départ. Si ton coureur n'y est pas, tu reçois un mail pour changer ton prono.")
+          : t("Pour l'instant, ce sont les 40 meilleurs du classement UCI. La vraie liste de départ arrive 3 h avant la course (parfois 1 h avant, selon sa publication). Si ton coureur ne part pas, on te prévient par mail pour que tu changes ton prono.")}
+        confirmLabel={t('Je choisis mon coureur')} cancelLabel={t('Plus tard')}
+        onConfirm={() => { const n = notice!; seenNotice.current.add(`${race.id}:${n.phase}`); setNotice(null); openPicker(n.s0, n.w); }}
+        onCancel={() => setNotice(null)} />
       {pick && (
         <Picker visible onClose={() => setPick(null)} onSaved={d.load}
           raceId={race.id} year={year} target={pick.target} title={pick.title} subtitle={pick.subtitle} win={pick.win}
