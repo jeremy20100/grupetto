@@ -66,8 +66,8 @@ export const EN: Record<string, string> = {
   '{what} à {where}, le {day}. Départ des élites hommes à {hour}.': '{what} in {where}, on {day}. Elite men start at {hour}.',
   '{what} à {where}, le {day}. Départ des élites hommes vers {hour}.': '{what} in {where}, on {day}. Elite men start around {hour}.',
   'Manche de la {s}': 'Round of the {s}', 'Manche du {s}': 'Round of the {s}',
-  'Liste provisoire : les 40 premiers du classement UCI. Elle sera remplacée par la liste officielle environ {n} jours avant la course, dès sa publication.':
-    'Provisional list: the UCI top 40. It will be replaced by the official start list about {n} days before the race, as soon as it is published.',
+  "Liste provisoire : les 40 premiers du classement UCI. Elle sera remplacée par la liste officielle 3 h avant le départ. Si ton coureur n'y est pas, tu reçois un mail pour changer ton prono.":
+    "Provisional list: the UCI top 40. It will be replaced by the official start list 3 hours before the start. If your rider isn't on it, you'll get an email to change your pick.",
   '{n} j': '{n} d',
   // Horaires par catégorie
   'Élites hommes': 'Elite men', 'Élites femmes': 'Elite women', 'Espoirs hommes': 'U23 men', 'Espoirs femmes': 'U23 women', 'Juniors hommes': 'Junior men', 'Juniors femmes': 'Junior women',
