@@ -45,7 +45,7 @@ function HourLine({ r, big }: { r: Race; big?: boolean }) {
   if (!odd) return <Text style={[s.muted, { color: big ? '#444' : '#555', marginTop: 2 }]}>{big ? fmtWhen(r) : whenShort(r)}</Text>;
   return (
     <View style={{ alignSelf: 'flex-start', marginTop: 4, backgroundColor: '#FF9F1C', borderWidth: 2, borderColor: C.ink, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 2 }}>
-      <Text style={{ fontFamily: F.bold, fontSize: 12, color: C.ink }}>⏰ {big ? fmtWhen(r) : whenShort(r)}, {odd}</Text>
+      <Text style={{ fontFamily: F.bold, fontSize: 12, color: C.ink }}>⏰ {big ? fmtWhen(r) : whenShort(r)}</Text>
     </View>
   );
 }
