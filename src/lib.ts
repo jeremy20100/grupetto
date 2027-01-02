@@ -114,4 +114,4 @@ export const STARTLIST_DAYS = 2;
 export const provisionalNote = () => t("Liste provisoire : les 40 premiers du classement UCI. Elle sera remplacée par la liste officielle 3 h avant le départ. Si ton coureur n'y est pas, tu reçois un mail pour changer ton prono.");
 
 // Place d'arrivée du coureur pronostiqué (classement publié jusqu'à la 25e place)
-export const placeLabel = (p?: number | null) => p ? t(p === 1 ? '1er' : '{n}e', { n: p }) : t('Hors top 25');
+export const placeLabel = (p?: number | null) => p ? t(p === 1 ? '{n}er' : '{n}e', { n: p }) : t('Hors top 25');

@@ -93,7 +93,7 @@ export const EN: Record<string, string> = {
   'Consultation libre, les paris ne sont pas encore ouverts.': 'Browse freely, picks are not open yet.', 'Paris verrouillés pour ce choix.': 'Picks locked for this one.',
   // Mes pronos / membres
   'Mes pronos': 'My picks', 'Pas encore de prono': 'No picks yet', "Ouvre une course depuis l'onglet Courses et choisis ton coureur.": 'Open a race from the Races tab and pick your rider.',
-  'En attente': 'Pending', 'Raté': 'Missed', '0 pt': '0 pts', '1er': '1st', '{n}e': '#{n}', 'Hors top 25': 'Outside the top 25', 'Vainqueur': 'Winner', 'Retirer ce prono ?': 'Remove this pick?', 'Retirer': 'Remove', 'Annuler': 'Cancel', 'Confirmer': 'Confirm',
+  'En attente': 'Pending', 'Raté': 'Missed', '0 pt': '0 pts', 'Hors top 25': 'Outside the top 25', 'Vainqueur': 'Winner', 'Retirer ce prono ?': 'Remove this pick?', 'Retirer': 'Remove', 'Annuler': 'Cancel', 'Confirmer': 'Confirm',
   'Trop tard !': 'Too late!', 'PRONOS · 4 DERNIÈRES SEMAINES': 'PICKS · LAST 4 WEEKS', "Rien à voir pour l'instant": 'Nothing to see yet',
   "Tu n'as pas fait de prono sur les 4 dernières semaines.": "You haven't made any picks in the last 4 weeks.",
   'Les pronos des autres apparaissent ici dès que les paris de la course sont fermés.': "Other players' picks show up here once picks for the race are closed.",
@@ -129,7 +129,10 @@ export const EN: Record<string, string> = {
   'Déjà inscrit ?': 'Already signed up?',
   "{name} n'est pas sur la liste de départ officielle : change ton prono, sinon il ne rapportera aucun point.": "{name} is not on the official start list: change your pick, or it won't score any points.",
   'AIDE': 'HELP', 'Aide': 'Help', 'Comment on gagne des points ?': 'How do you score points?',
-  'La vraie liste arrive 🏁': 'The real list is coming 🏁', 'Liste provisoire 🚧': 'Provisional list 🚧', 'Je choisis mon coureur': 'Pick my rider', 'Plus tard': 'Later',
+  'La vraie liste arrive 🏁': 'The real list is coming 🏁', 'Liste provisoire 🚧': 'Provisional list 🚧', 'Je choisis mon coureur': 'Pick my rider',
   "La liste de départ officielle n'est pas encore publiée. On la met à jour jusqu'à 1 h avant le départ. Si ton coureur n'y est pas, tu reçois un mail pour changer ton prono.": "The official start list isn't out yet. We keep updating it until 1 hour before the start. If your rider isn't on it, you'll get an email to change your pick.",
   "Pour l'instant, ce sont les 40 meilleurs du classement UCI. La vraie liste de départ arrive 3 h avant la course (parfois 1 h avant, selon sa publication). Si ton coureur ne part pas, on te prévient par mail pour que tu changes ton prono.": "For now, it's the UCI top 40. The real start list arrives 3 hours before the race (sometimes 1 hour before, depending on when it's published). If your rider doesn't start, we'll email you so you can change your pick.",
+  "Aujourd'hui": 'Today', 'Demain': 'Tomorrow', 'Cette semaine': 'This week', 'La semaine prochaine': 'Next week', 'Semaine du {d}': 'Week of {d}',
+  'Paris fermés dans {d}': 'Picks close in {d}', 'TON PRONO': 'YOUR PICK', 'Changer': 'Change', 'Fait ✓': 'Done ✓', 'À faire': 'To do', 'À venir': 'Upcoming',
+  'Résultats': 'Results',
 };
