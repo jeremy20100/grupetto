@@ -5,10 +5,10 @@ import { Animated, Image, RefreshControl, ScrollView, Text, View } from 'react-n
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BikeLoader } from '../components/BikeLoader';
 import { IconArrow, IconNotebook, IconTap, IconWave } from '../components/Icons';
+import { Chevron } from '../components/Chevron';
 import { Pill, PressCard } from '../components/ui';
 import { countdown, raceAccessible, supabase, type Race } from '../lib';
 import { Avatar } from '../components/Avatar';
-import { flagUrl } from '../flags';
 import { Mud } from '../components/Mud';
 import { ContactButton } from '../components/Contact';
 import { Image as XImage } from 'expo-image';
@@ -25,6 +25,46 @@ const fmtWhen = (r: Race) => {
   const hour = d.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit', timeZone: r.tz || 'Europe/Brussels' });
   return `${day.charAt(0).toUpperCase()}${day.slice(1)} · ${getLang() === 'fr' ? hour.replace(':', 'h') : hour}`;
 };
+const tzOf = (r: Race) => r.tz || 'Europe/Brussels';
+const hourOf = (r: Race) => { const h = new Date(r.first_start).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit', timeZone: tzOf(r) }); return getLang() === 'fr' ? h.replace(':', 'h') : h; };
+// Cyclo-cross : départ hors de 14h–17h = horaire inhabituel, on le signale
+const oddHour = (r: Race) => {
+  if (r.discipline !== 'cx') return null;
+  const h = Number(new Date(r.first_start).toLocaleTimeString('en-GB', { hour: '2-digit', hour12: false, timeZone: tzOf(r) }).slice(0, 2));
+  return h < 14 ? t('plus tôt que d\'habitude') : h >= 17 ? t('plus tard que d\'habitude') : null;
+};
+// Ligne sous le nom : « Aujourd'hui · 15h10 », « Demain · 15h10 » ou juste « 15h10 » (la date est dans le badge)
+const whenShort = (r: Race) => {
+  const d = new Date(r.first_start), now = new Date();
+  const k = (x: Date) => x.toLocaleDateString('en-CA', { timeZone: tzOf(r) });
+  const rel = k(d) === k(now) ? t("Aujourd'hui") : k(d) === k(new Date(now.getTime() + 864e5)) ? t('Demain') : null;
+  return rel ? `${rel} · ${hourOf(r)}` : hourOf(r);
+};
+function HourLine({ r, big }: { r: Race; big?: boolean }) {
+  const odd = oddHour(r);
+  if (!odd) return <Text style={[s.muted, { color: big ? '#444' : '#555', marginTop: 2 }]}>{big ? fmtWhen(r) : whenShort(r)}</Text>;
+  return (
+    <View style={{ alignSelf: 'flex-start', marginTop: 4, backgroundColor: '#FF9F1C', borderWidth: 2, borderColor: C.ink, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 2 }}>
+      <Text style={{ fontFamily: F.bold, fontSize: 12, color: C.ink }}>⏰ {big ? fmtWhen(r) : whenShort(r)}, {odd}</Text>
+    </View>
+  );
+}
+// Mini calendrier : jour de la semaine, numéro, mois
+function CalBadge({ r, bg }: { r: Race; bg: string }) {
+  const d = new Date(r.first_start), o = { timeZone: tzOf(r) } as const;
+  const wd = d.toLocaleDateString(locale(), { ...o, weekday: 'short' }).replace('.', '').toUpperCase();
+  const mo = d.toLocaleDateString(locale(), { ...o, month: 'short' }).replace('.', '').toUpperCase();
+  const dn = d.toLocaleDateString(locale(), { ...o, day: 'numeric' });
+  return (
+    <View style={{ width: 52, borderWidth: 2, borderColor: C.ink, borderRadius: 10, backgroundColor: C.card, overflow: 'hidden', alignItems: 'center' }}>
+      <View style={{ alignSelf: 'stretch', backgroundColor: bg, borderBottomWidth: 2, borderColor: C.ink, paddingVertical: 1 }}>
+        <Text style={{ fontFamily: F.bold, fontSize: 10, color: C.ink, textAlign: 'center', letterSpacing: 0.5 }}>{wd}</Text>
+      </View>
+      <Text style={{ fontFamily: F.title, fontSize: 20, color: C.ink, lineHeight: 24, marginTop: 1 }}>{dn}</Text>
+      <Text style={{ fontFamily: F.bold, fontSize: 10, color: C.ink, marginBottom: 3, letterSpacing: 0.5 }}>{mo}</Text>
+    </View>
+  );
+}
 // Semaine (lundi → dimanche) : « Cette semaine », « La semaine prochaine », « Semaine du 12 janv. »
 const mondayOf = (x: Date) => { const d = new Date(x); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; };
 const weekLabel = (iso: string) => {
@@ -69,16 +109,7 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
       setLogosReady(true);
     });
   }, []);
-  // Cyclo-cross : logo de la série si on l'a, sinon drapeau du pays ; route : abréviation
-  const badge = (r: Race) => {
-    if (r.discipline === 'cx' && !logosReady) return null;          // on attend de savoir s'il y a un logo : pas de drapeau qui clignote
-    const logo = r.discipline === 'cx' && r.series_key ? logos[r.series_key] : undefined;
-    const nat = r.country ?? r.location?.match(/\(([A-Z]{3})\)$/)?.[1];
-    const flag = r.discipline === 'cx' ? flagUrl(nat) : null;
-    if (logo) return <XImage source={{ uri: logo }} style={{ width: 36, height: 36 }} contentFit="contain" transition={250} cachePolicy="memory-disk" />;
-    if (flag) return <XImage source={{ uri: flag.replace('/w40/', '/w160/') }} style={{ width: '100%', height: '100%' }} contentFit="cover" transition={250} cachePolicy="memory-disk" />;
-    return <Text style={{ fontFamily: F.title, fontSize: 13, color: C.ink }}>{r.short}</Text>;
-  };
+  const seriesLogo = (r: Race) => r.discipline === 'cx' && r.series_key && logosReady ? logos[r.series_key] : undefined;
   const now = new Date();
   const DAY = 864e5;
   const startMs = (r: Race) => new Date(r.first_start).getTime();
@@ -146,7 +177,7 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
           {next.discipline === 'cx' && <Mud />}
           <Text style={s.label}>{t('PROCHAINE COURSE')}</Text>
           <Text style={[s.h2, { fontSize: 22, marginTop: 8, paddingRight: 34 }]}>{next.name}</Text>
-          <Text style={[s.muted, { color: '#444', marginTop: 2 }]}>{fmtWhen(next)}{next.location ? ` · ${next.location}` : ''}</Text>
+          <HourLine r={next} big />
           {(() => {
             const left = countdown(new Date(next.first_start), now);
             return left ? (
@@ -179,14 +210,16 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
           const st = status(r); const locked = !raceAccessible(r, now);
           const content = (
             <View style={[s.row, { gap: 14 }]}>
-              <View style={{ width: 50, height: 50, borderRadius: 25, borderWidth: 2, borderColor: C.ink, backgroundColor: r.discipline === 'cx' ? (r.series_key && logos[r.series_key] ? C.card : C.brandSoft) : r.accent, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-                {badge(r)}
-              </View>
+              <CalBadge r={r} bg={finished(r) ? '#BFD8F2' : r.accent} />
               <View style={{ flex: 1, flexShrink: 1 }}>
-                <Text style={s.h3}>{r.name}</Text>
-                <Text style={[s.muted, { color: '#555' }]}>{fmtWhen(r)}</Text>
+                <View style={[s.row, { gap: 6 }]}>
+                  {!!seriesLogo(r) && <XImage source={{ uri: seriesLogo(r) }} style={{ width: 20, height: 20 }} contentFit="contain" cachePolicy="memory-disk" />}
+                  <Text style={[s.h3, { flexShrink: 1 }]}>{r.name}</Text>
+                </View>
+                <HourLine r={r} />
               </View>
               <Pill label={st.t} bg={st.bg} color={(st as any).color} />
+              <Chevron />
             </View>
           );
           return (

@@ -7,7 +7,7 @@ import { Avatar } from '../components/Avatar';
 import { BikeLoader } from '../components/BikeLoader';
 import { IconBack } from '../components/Icons';
 import { Brut, Pill, RoundButton } from '../components/ui';
-import { CLASSIFS, POINTS, placeLabel, supabase, type Race } from '../lib';
+import { CLASSIFS, POINTS, placeLabel, placeStyle, supabase, type Race } from '../lib';
 import { C, F } from '../theme';
 import { s } from '../styles';
 
@@ -90,7 +90,10 @@ export function MemberBets({ member, me, onClose, leagueId }: { member: { user_i
                           <View style={{ flex: 1 }}>
                             {!oneDay && <Text style={s.label}>{label(x.target, oneDay).toUpperCase()}</Text>}
                             <Text style={[s.h3, { marginTop: oneDay ? 0 : 2 }]} numberOfLines={1}>{r ? `${r.first_name} ${r.last_name}` : x.rider_slug}</Text>
-                            {!!res && <Text style={[s.muted, { marginTop: 2 }]}>{placeLabel(data.places[`${x.race_id}|${x.target}`])}</Text>}
+                            {!!res && (() => { const pl = data.places[`${x.race_id}|${x.target}`]; const ps = placeStyle(pl); return (
+                        <View style={{ alignSelf: 'flex-start', marginTop: 4, backgroundColor: ps.bg, borderWidth: 2, borderColor: C.ink, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 2 }}>
+                          <Text style={{ fontFamily: F.bold, fontSize: 12, color: C.ink }}>{ps.icon ? `${ps.icon} ` : ''}{placeLabel(pl)}</Text>
+                        </View>); })()}
                           </View>
                           <Pill label={st.t} bg={st.bg} />
                         </View>

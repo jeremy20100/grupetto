@@ -135,4 +135,10 @@ export const EN: Record<string, string> = {
   "Aujourd'hui": 'Today', 'Demain': 'Tomorrow', 'Cette semaine': 'This week', 'La semaine prochaine': 'Next week', 'Semaine du {d}': 'Week of {d}',
   'Paris fermés dans {d}': 'Picks close in {d}', 'TON PRONO': 'YOUR PICK', 'Changer': 'Change', 'Fait ✓': 'Done ✓', 'À faire': 'To do', 'À venir': 'Upcoming',
   'Résultats': 'Results',
+  "plus tôt que d'habitude": 'earlier than usual', "plus tard que d'habitude": 'later than usual',
+  "La liste officielle n'est pas encore sortie. Elle arrive au plus tard 1 h avant le départ.": "The official list isn't out yet. It arrives 1 hour before the start at the latest.",
+  "Pour l'instant, c'est le top 40 UCI. La vraie liste arrive 1 à 3 h avant le départ.": 'For now, it\'s the UCI top 40. The real list arrives 1 to 3 hours before the start.',
+  '📬 Me prévenir par mail': '📬 Email me', "C'est noté 📬": 'Got it 📬', 'Tu reçois un mail dès que la vraie liste est là.': "You'll get an email as soon as the real list is out.",
+  'Oups': 'Oops', "L'alerte n'a pas pu être enregistrée. Réessaie dans un instant.": "The alert couldn't be saved. Try again in a moment.",
+  'OK': 'OK',
 };

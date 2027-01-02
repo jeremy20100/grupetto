@@ -8,7 +8,7 @@ import { Avatar } from '../components/Avatar';
 import { Confirm } from '../components/Confirm';
 import { BikeLoader } from '../components/BikeLoader';
 import { Brut, Pill } from '../components/ui';
-import { CLASSIFS, POINTS, placeLabel, supabase, type Race } from '../lib';
+import { CLASSIFS, POINTS, placeLabel, placeStyle, supabase, type Race } from '../lib';
 import { C, F } from '../theme';
 import { s } from '../styles';
 
@@ -68,7 +68,10 @@ export function MyBets({ races, userId, leagueId }: { races: Race[]; userId: str
                     <View style={{ flex: 1 }}>
                       {!oneDay && <Text style={s.label}>{label(x.target, oneDay).toUpperCase()}</Text>}
                       <Text style={[s.h3, { marginTop: oneDay ? 0 : 2 }]}>{x.first_name} {x.last_name}</Text>
-                      {!!x.result && <Text style={[s.muted, { marginTop: 2 }]}>{placeLabel(x.place)}</Text>}
+                      {!!x.result && (() => { const pl = x.place; const ps = placeStyle(pl); return (
+                        <View style={{ alignSelf: 'flex-start', marginTop: 4, backgroundColor: ps.bg, borderWidth: 2, borderColor: C.ink, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 2 }}>
+                          <Text style={{ fontFamily: F.bold, fontSize: 12, color: C.ink }}>{ps.icon ? `${ps.icon} ` : ''}{placeLabel(pl)}</Text>
+                        </View>); })()}
                     </View>
                     <Pill label={st.t} bg={st.bg} />
                     {!x.result && (

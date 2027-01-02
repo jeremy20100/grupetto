@@ -114,4 +114,7 @@ export const STARTLIST_DAYS = 2;
 export const provisionalNote = () => t("Liste provisoire : les 40 premiers du classement UCI. Elle sera remplacée par la liste officielle 3 h avant le départ. Si ton coureur n'y est pas, tu reçois un mail pour changer ton prono.");
 
 // Place d'arrivée du coureur pronostiqué (classement publié jusqu'à la 25e place)
+// Couleur de la place d'arrivée : or, argent, bronze, puis top 10
+export const placeStyle = (p?: number | null) => p === 1 ? { bg: '#FFD84D', icon: '🥇' } : p === 2 ? { bg: '#D9DDE3', icon: '🥈' }
+  : p === 3 ? { bg: '#E8B07A', icon: '🥉' } : p && p <= 10 ? { bg: '#DCEBFA', icon: '' } : { bg: '#EFEAE2', icon: '' };
 export const placeLabel = (p?: number | null) => p ? t(p === 1 ? '{n}er' : '{n}e', { n: p }) : t('Hors top 25');

@@ -74,6 +74,7 @@ export function RaceScreen({ race, leagueId, userId, onBack }: { race: Race; lea
   // Liste provisoire : petit pop-up avant d'ouvrir le choix (une fois par phase et par course)
   const [notice, setNotice] = useState<{ s0: Stage; w: WindowState; phase: 'early' | 'late' } | null>(null);
   const seenNotice = useRef(new Set<string>());
+  const [alertMsg, setAlertMsg] = useState<'ok' | 'err' | null>(null);
   const tryPicker = (s0: Stage, w: WindowState) => {
     const left = new Date(race.first_start).getTime() - Date.now();
     const phase = left > 3 * 3600e3 ? 'early' : left > 3600e3 ? 'late' : null;
@@ -346,11 +347,22 @@ export function RaceScreen({ race, leagueId, userId, onBack }: { race: Race; lea
       <Confirm visible={!!notice}
         title={notice?.phase === 'late' ? t('La vraie liste arrive 🏁') : t('Liste provisoire 🚧')}
         message={notice?.phase === 'late'
-          ? t("La liste de départ officielle n'est pas encore publiée. On la met à jour jusqu'à 1 h avant le départ. Si ton coureur n'y est pas, tu reçois un mail pour changer ton prono.")
-          : t("Pour l'instant, ce sont les 40 meilleurs du classement UCI. La vraie liste de départ arrive 3 h avant la course (parfois 1 h avant, selon sa publication). Si ton coureur ne part pas, on te prévient par mail pour que tu changes ton prono.")}
-        confirmLabel={t('Je choisis mon coureur')} cancelLabel={t('Plus tard')}
+          ? t("La liste officielle n'est pas encore sortie. Elle arrive au plus tard 1 h avant le départ.")
+          : t("Pour l'instant, c'est le top 40 UCI. La vraie liste arrive 1 à 3 h avant le départ.")}
+        confirmLabel={t('Je choisis mon coureur')} cancelLabel={null}
+        altLabel={t('📬 Me prévenir par mail')}
+        onAlt={async () => {
+          const n = notice!; seenNotice.current.add(`${race.id}:${n.phase}`); setNotice(null);
+          const { error } = await supabase.from('list_alerts').upsert({ user_id: userId, race_id: race.id }, { onConflict: 'user_id,race_id', ignoreDuplicates: true });
+          setAlertMsg(error ? 'err' : 'ok');
+        }}
         onConfirm={() => { const n = notice!; seenNotice.current.add(`${race.id}:${n.phase}`); setNotice(null); openPicker(n.s0, n.w); }}
         onCancel={() => setNotice(null)} />
+      <Confirm visible={!!alertMsg}
+        title={alertMsg === 'ok' ? t("C'est noté 📬") : t('Oups')}
+        message={alertMsg === 'ok' ? t('Tu reçois un mail dès que la vraie liste est là.') : t("L'alerte n'a pas pu être enregistrée. Réessaie dans un instant.")}
+        confirmLabel={t('OK')} cancelLabel={null}
+        onConfirm={() => setAlertMsg(null)} onCancel={() => setAlertMsg(null)} />
       {pick && (
         <Picker visible onClose={() => setPick(null)} onSaved={d.load}
           raceId={race.id} year={year} target={pick.target} title={pick.title} subtitle={pick.subtitle} win={pick.win}

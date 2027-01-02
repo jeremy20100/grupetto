@@ -4,8 +4,8 @@ import { Button } from './ui';
 import { BORDER, C, F, SHADOW } from '../theme';
 
 // Pop-up de confirmation aux couleurs de Grupetto (remplace l'Alert système)
-export function Confirm({ visible, title, message, confirmLabel = t('Confirmer'), cancelLabel = t('Annuler'), danger, onConfirm, onCancel }: {
-  visible: boolean; title: string; message?: string; confirmLabel?: string; cancelLabel?: string | null; danger?: boolean;
+export function Confirm({ visible, title, message, confirmLabel = t('Confirmer'), cancelLabel = t('Annuler'), danger, altLabel, onAlt, onConfirm, onCancel }: {
+  visible: boolean; title: string; message?: string; confirmLabel?: string; cancelLabel?: string | null; danger?: boolean; altLabel?: string; onAlt?: () => void;
   onConfirm: () => void; onCancel: () => void;
 }) {
   return (
@@ -19,6 +19,7 @@ export function Confirm({ visible, title, message, confirmLabel = t('Confirmer')
               {!!message && <Text style={{ fontFamily: F.medium, fontSize: 15, color: '#444', marginTop: 8, lineHeight: 21 }}>{message}</Text>}
               <View style={{ marginTop: 18, gap: 10 }}>
                 <Button label={confirmLabel} onPress={onConfirm} bg={danger ? C.error : C.brand} />
+                {!!altLabel && onAlt && <Button label={altLabel} onPress={onAlt} bg={C.card} />}
                 {cancelLabel && (
                   <Pressable onPress={onCancel} style={{ height: 44, alignItems: 'center', justifyContent: 'center' }} accessibilityRole="button">
                     <Text style={{ fontFamily: F.bold, fontSize: 15, color: C.ink, textDecorationLine: 'underline' }}>{cancelLabel}</Text>
