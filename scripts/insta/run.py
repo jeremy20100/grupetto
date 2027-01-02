@@ -220,7 +220,7 @@ def main():
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     force = sys.argv[3] if len(sys.argv) > 3 and sys.argv[2] == '--force' else None
     now = datetime.now(timezone.utc)
-    sel = 'id,name,series,location,first_start,weather,past_winners,terrain,results_top'
+    sel = 'id,name,series,location,first_start,weather,past_winners,terrain,results_top,gender'
     since = (now - timedelta(days=150)).isoformat().replace('+00:00', 'Z')
     races = get(f"{SB}/races?select={sel}&discipline=eq.cx&first_start=gte.{since}&order=first_start")
     for r in races: r['dt'] = datetime.fromisoformat(r['first_start'])
@@ -231,7 +231,8 @@ def main():
     have = {q['key'] for q in queue}
     new = []
     for r in races:
-        past = [x for x in races if x['dt'] < r['dt'] and x.get('results_top')]
+        F = r.get('gender') == 'F'
+        past = [x for x in races if x['dt'] < r['dt'] and x.get('results_top') and (x.get('gender') == 'F') == F]   # forme : mêmes courses (hommes ou dames)
         wins = {}
         for x in past: wins[x['results_top'][0]['name']] = wins.get(x['results_top'][0]['name'], 0) + 1
         form = sorted(wins.items(), key=lambda kv: (-kv[1], -max(x['dt'].timestamp() for x in past if x['results_top'][0]['name'] == kv[0])))
@@ -251,8 +252,8 @@ def main():
             loc = (r.get('location') or '').split(' (')[0]
             st = r['dt'].astimezone(PARIS); hh = f"{st.hour}h{st.minute:02d}"
             a, b = last_name(names[0]), last_name(names[1])
-            fn = f"{r['id']}-reel.mp4"; reel.make_reel(f"Aujourd'hui · {loc}", a, b, f"Départ {hh}", os.path.join(out, fn))
-            cap = '\n'.join([f"{a} ou {b} ? 🏁", '', f"{r.get('series') or r['name']} à {loc}, départ {hh}.", 'Ton vainqueur en commentaire 👇 et ton prono dans l’app, lien en bio.', '',
+            fn = f"{r['id']}-reel.mp4"; reel.make_reel(f"Aujourd'hui · {loc}" + (' · Femmes' if F else ''), a, b, f"Départ {hh}", os.path.join(out, fn))
+            cap = '\n'.join([f"{a} ou {b} ? 🏁", '', f"{r.get('series') or r['name']}{' dames' if F else ''} à {loc}, départ {hh}.", 'Ton vainqueur en commentaire 👇 et ton prono dans l’app, lien en bio.', '',
                              'Envoie ça au pote qui croit tout savoir sur le cross 😏', '',
                              ' '.join(t for t in ['#cyclocross', '#veldrijden', series_tag(r.get('series')), place_tag(r), '#cx'] if t)])
             new.append({'key': k, 'video_url': RAW + fn + '?v=' + now.strftime('%Y%m%d%H%M'), 'caption': cap, 'created': now.isoformat()})

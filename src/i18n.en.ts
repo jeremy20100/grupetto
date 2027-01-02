@@ -183,4 +183,9 @@ export const EN: Record<string, string> = {
   "L'avatar n'a pas pu être enregistré. Réessaie dans un instant.": "The avatar couldn't be saved. Try again in a moment.",
   "Choisis ta tête": "Pick your face",
   "Chaque joueur a maintenant un avatar dans la ligue. Va dans Profil et touche le tien pour le changer.": "Every player now has an avatar in the league. Go to Profile and tap yours to change it.",
+  "Mixte": "Mixed",
+  "Hommes": "Men",
+  "Femmes": "Women",
+  "Les courses femmes": "Women's races",
+  "Les élites femmes arrivent dans Grupetto. Filtre Mixte, Hommes ou Femmes sur l’accueil et dans le classement de ta ligue.": "Elite women's races are now in Grupetto. Filter Mixed, Men or Women on the home screen and in your league standings.",
 };

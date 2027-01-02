@@ -6,11 +6,12 @@ import { Button } from './ui';
 import { BORDER, C, F, SHADOW } from '../theme';
 
 // Nouveautés : changer NEWS_VERSION (et NEWS) à chaque lot de modifs pour réafficher la pop-up et le « 1 » sur Profil
-export const NEWS_VERSION = '2027-01-02';
+export const NEWS_VERSION = '2027-01-02b';
 const POPUP_KEY = 'grupetto.news.popup';
 const PROFILE_KEY = 'grupetto.news.profile';
 
 export const NEWS = () => [
+  { icon: '🚴‍♀️', bg: '#F3E1F7', title: t('Les courses femmes'), text: t('Les élites femmes arrivent dans Grupetto. Filtre Mixte, Hommes ou Femmes sur l’accueil et dans le classement de ta ligue.') },
   { icon: '🎨', bg: '#F3E1F7', title: t('Choisis ta tête'), text: t('Chaque joueur a maintenant un avatar dans la ligue. Va dans Profil et touche le tien pour le changer.') },
   { icon: '⏱️', bg: '#FFD84D', title: t('Le compte à rebours'), text: t('Sur la prochaine course, tu vois l’heure de départ et le temps qu’il te reste pour parier. Et ton prono, avec la photo du coureur.') },
   { icon: '✅', bg: '#C8EFC0', title: t('Fait ou À faire'), text: t('Chaque course te dit si ton prono est fait. En orange, il t’en manque un.') },

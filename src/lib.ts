@@ -22,7 +22,7 @@ export type Rider = {
 };
 export type Bet = { user_id: string; race_id?: string; target: string; rider_slug: string };
 export type League = { id: string; name: string; code: string; owner?: string };
-export type Race = {
+export type Race = { gender?: 'M' | 'F';
   id: string; name: string; short: string; discipline: 'road' | 'cx'; kind: 'stage_race' | 'one_day';
   series: string | null; location: string | null; tz: string; accent: string; accent_soft: string; first_start: string;
   category?: 'grand_tour' | 'stage_race' | 'monument' | 'classic' | 'cx' | 'one_day';

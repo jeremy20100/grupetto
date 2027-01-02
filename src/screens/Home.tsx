@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BikeLoader } from '../components/BikeLoader';
 import { IconArrow, IconNotebook, IconTap, IconWave } from '../components/Icons';
 import { Chevron } from '../components/Chevron';
+import { GenderFilter, raceLabel, WomenTag, type Gender } from '../components/GenderFilter';
 import { Pill, PressCard } from '../components/ui';
 import { countdown, raceAccessible, supabase, type Race } from '../lib';
 import { Avatar } from '../components/Avatar';
@@ -90,6 +91,7 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
   const [logos, setLogos] = useState<Record<string, string>>({});
   const [logosReady, setLogosReady] = useState(false);
   // Courses sur lesquelles j'ai déjà un prono → carte jaune avec une coupe
+  const [g, setG] = useState<Gender>('all');
   const [betOn, setBetOn] = useState<Set<string>>(new Set());
   const [myPick, setMyPick] = useState<Record<string, { first_name: string; last_name: string; photo_url: string | null; slug: string }>>({});
   useEffect(() => {
@@ -116,8 +118,9 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
   // Fin estimée : 4 h après le départ pour une course d'un jour, ~23 jours pour un Grand Tour
   const finished = (r: Race) => startMs(r) + (r.kind === 'stage_race' ? 23 * DAY : 4 * 3600e3) < now.getTime();
   // Liste : courses des 4 prochaines semaines (et celles en cours), puis les terminées des 4 dernières semaines en dernier
-  const upcoming = races.filter((r) => !finished(r) && startMs(r) <= now.getTime() + 28 * DAY).sort((a, b) => startMs(a) - startMs(b));
-  const done = races.filter((r) => finished(r) && startMs(r) >= now.getTime() - 28 * DAY).sort((a, b) => startMs(b) - startMs(a));
+  const racesG = g === 'all' ? races : races.filter((r) => (r.gender ?? 'M') === g);
+  const upcoming = racesG.filter((r) => !finished(r) && startMs(r) <= now.getTime() + 28 * DAY).sort((a, b) => startMs(a) - startMs(b));
+  const done = racesG.filter((r) => finished(r) && startMs(r) >= now.getTime() - 28 * DAY).sort((a, b) => startMs(b) - startMs(a));
   const list = [...upcoming, ...done];
   const status = (r: Race) => {
     if (!raceAccessible(r, now)) return { t: t('Ouvre le {d}', { d: new Date(r.access_from!).toLocaleDateString(locale(), { day: 'numeric', month: 'short' }) }), bg: C.card };
@@ -164,6 +167,7 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
         {/* sur ordi : Contact sur la même ligne que le salut */}
         {wide && <><View style={{ flex: 1 }} /><ContactButton name={name} /></>}
       </View>
+      <View style={{ marginTop: 16 }}><GenderFilter value={g} onChange={setG} /></View>
 
       {next && (
         <View style={{ marginTop: betOn.has(next.id) ? 34 : 22 }}>
@@ -176,7 +180,8 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
         <PressCard onPress={() => onOpen(next)} bg={next.accent_soft}>
           {next.discipline === 'cx' && <Mud />}
           <Text style={s.label}>{t('PROCHAINE COURSE')}</Text>
-          <Text style={[s.h2, { fontSize: 22, marginTop: 8, paddingRight: 34 }]}>{next.name}</Text>
+          <Text style={[s.h2, { fontSize: 22, marginTop: 8, paddingRight: 34 }]}>{raceLabel(next.name)}</Text>
+          {next.gender === 'F' && <View style={{ marginTop: 4 }}><WomenTag /></View>}
           <HourLine r={next} big />
           {(() => {
             const left = countdown(new Date(next.first_start), now);
@@ -214,8 +219,9 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
               <View style={{ flex: 1, flexShrink: 1 }}>
                 <View style={[s.row, { gap: 6 }]}>
                   {!!seriesLogo(r) && <XImage source={{ uri: seriesLogo(r) }} style={{ width: 20, height: 20 }} contentFit="contain" cachePolicy="memory-disk" />}
-                  <Text style={[s.h3, { flexShrink: 1 }]}>{r.name}</Text>
+                  <Text style={[s.h3, { flexShrink: 1 }]}>{raceLabel(r.name)}</Text>
                 </View>
+                {r.gender === 'F' && <View style={{ marginTop: 3 }}><WomenTag /></View>}
                 <HourLine r={r} />
               </View>
               <Pill label={st.t} bg={st.bg} color={(st as any).color} />

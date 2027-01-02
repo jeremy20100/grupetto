@@ -9,6 +9,7 @@ import { BikeLoader } from '../components/BikeLoader';
 import { IconArrow, IconEdit, IconShare } from '../components/Icons';
 import { PlayerAvatar, useAvatars } from '../components/PlayerAvatar';
 import { MemberBets } from './MemberBets';
+import { GenderFilter, type Gender } from '../components/GenderFilter';
 import { Brut, Button, PressCard } from '../components/ui';
 import { supabase, type League } from '../lib';
 import { BORDER, C, F } from '../theme';
@@ -36,6 +37,9 @@ export function LeagueScreen({ league, userId, name, leagues, onSwitch, onJoined
   };
   // Progression depuis la dernière course terminée : classement actuel vs classement sans cette course
   const [moves, setMoves] = useState<Record<string, number>>({});
+  const [g, setG] = useState<Gender>('all');
+  const [allPts, setAllPts] = useState<{ user_id: string; race_id: string; points: number }[]>([]);
+  const [genders, setGenders] = useState<Record<string, string>>({});
   const avatarOf = useAvatars(league.id);
   const shown = useRef<string | null>(null);   // ligue déjà affichée : changer de ligue remontre le vélo
   const load = useCallback(async () => {
@@ -45,7 +49,11 @@ export function LeagueScreen({ league, userId, name, leagues, onSwitch, onJoined
     const list = (data as Row[]) ?? [];
     setRows(list); setLoading(false); setLoaded(true);
     const { data: pts } = await supabase.rpc('league_bet_points', { p_league: league.id });
-    const scored = ((pts as { user_id: string; race_id: string; points: number; place: number | null }[]) ?? []).filter((p) => p.place != null);
+    const allP = (pts as { user_id: string; race_id: string; points: number; place: number | null }[]) ?? [];
+    setAllPts(allP);
+    const ids = [...new Set(allP.map((p) => p.race_id))];
+    if (ids.length) supabase.from('races').select('id, gender').in('id', ids).then(({ data: gr }) => setGenders(Object.fromEntries(((gr as { id: string; gender: string }[]) ?? []).map((x) => [x.id, x.gender]))));
+    const scored = allP.filter((p) => p.place != null);
     const raceIds = [...new Set(scored.map((p) => p.race_id))];
     if (!raceIds.length) return setMoves({});
     const { data: rs } = await supabase.from('races').select('id, first_start').in('id', raceIds);
@@ -64,7 +72,12 @@ export function LeagueScreen({ league, userId, name, leagues, onSwitch, onJoined
   useEffect(() => { load(); }, [load]);
 
   if (!loaded) return <View style={[s.screen, { paddingBottom: 80 }]}><BikeLoader /></View>;
-  const podium = [rows[1], rows[0], rows[2]];
+  // Classement Hommes ou Femmes : points recalculés sur les seules courses du filtre
+  const board: Row[] = g === 'all' ? rows : rows.map((r) => {
+    const mine = allPts.filter((p) => p.user_id === r.user_id && (genders[p.race_id] ?? 'M') === g);
+    return { ...r, points: mine.reduce((a, p) => a + (p.points || 0), 0), good_picks: mine.filter((p) => p.points > 0).length };
+  }).sort((a, b) => b.points - a.points || a.display_name.localeCompare(b.display_name));
+  const podium = [board[1], board[0], board[2]];
   const heights = [96, 124, 74];
   const bgs = ['#FFFFFF', '#FFFFFF', '#FFFFFF'];
   const medal = ['#E3E3E3', '#FFD84D', '#E8B98A']; // 2e, 1er, 3e (ordre du podium)
@@ -102,7 +115,8 @@ export function LeagueScreen({ league, userId, name, leagues, onSwitch, onJoined
         </View>}
       </Pressable>
 
-      {rows.length > 0 && (
+      <View style={{ marginTop: 16 }}><GenderFilter value={g} onChange={setG} /></View>
+      {board.length > 0 && (
         <View style={[s.row, { alignItems: 'flex-end', gap: 10, marginTop: 20 }]}>
           {podium.map((r, i) => (
             <View key={i} style={{ flex: 1, alignItems: 'center', gap: 6 }}>
@@ -125,13 +139,13 @@ export function LeagueScreen({ league, userId, name, leagues, onSwitch, onJoined
       <View style={{ height: BORDER, backgroundColor: C.ink }} />
 
       <View style={{ gap: 10, marginTop: 16 }}>
-        {rows.map((r, i) => {
+        {board.map((r, i) => {
           const me = r.user_id === userId;
           const inner = (
             <View style={[s.row, { gap: 12 }]}>
               <View style={{ width: 30, alignItems: 'center' }}>
                 <Text style={{ fontFamily: F.num, fontSize: 16 }}>{i + 1}</Text>
-                {!!moves[r.user_id] && (
+                {g === 'all' && !!moves[r.user_id] && (
                   <Text style={{ fontFamily: F.bold, fontSize: 11, color: moves[r.user_id] > 0 ? '#1E8A4C' : '#C8372D' }}>
                     {moves[r.user_id] > 0 ? `▲${moves[r.user_id]}` : `▼${-moves[r.user_id]}`}
                   </Text>
