@@ -185,11 +185,6 @@ export function Home({ races, name, onOpen, loading, onRefresh, leagueId, userId
               <View style={{ flex: 1, flexShrink: 1 }}>
                 <Text style={s.h3}>{r.name}</Text>
                 <Text style={[s.muted, { color: '#555' }]}>{fmtWhen(r)}</Text>
-                {finished(r) && !!r.results_top?.length && (
-                  <Text style={{ fontFamily: F.semi, fontSize: 13, color: C.ink, marginTop: 3 }} numberOfLines={1}>
-                    1. {r.results_top[0].name}{r.results_top[1] ? `  ·  2. ${r.results_top[1].name}` : ''}{r.results_top[2] ? `  ·  3. ${r.results_top[2].name}` : ''}
-                  </Text>
-                )}
               </View>
               <Pill label={st.t} bg={st.bg} color={(st as any).color} />
             </View>
